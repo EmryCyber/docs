@@ -161,3 +161,14 @@ In the sidebar or settings but not mentioned anywhere in the docs: AI Advisor, C
 
 Mentioned in passing but without a guide of their own: Questionnaires and the answer library, Certifications, Custom Frameworks, Evidence Map, Remediation, Compliance Team, the compliance Calendar, compliance Asset Inventory and Users, Audit Trail and Activity, the PSA Workspace, the CSAT dashboard, PSA Audit Logs, Regentra AI settings, and the AWS and GCP evidence collectors.
 
+### Fourth pass: guides for undocumented areas (November 30)
+
+New pages, each written from the screen's own labels and API and then label-checked against the app: AI Advisor; Vendors & BAAs; Security Questionnaires (with the answer library); Certifications; Custom Frameworks; Remediation Queue; Compliance Team, Users & Assets (with Personnel Tasks); Regulatory Updates; Compliance Calendar & Audit Trail (with recurring compliance work and Activity); Workspace, Chats, CSAT & Audit Logs; Twilio SMS; AWS & Google Cloud; Regentra AI Settings; Data Retention. A Link scan section was added to the tickets guide.
+
+Notes for the owner:
+
+- Data Retention documents periods and legal holds and states, as the app's own page does, that scheduled deletion is not turned on.
+- The Twilio card in the app says a text within 24 hours is added to the existing ticket. The code reopens on a reply to a waiting, resolved or closed ticket and otherwise uses a 30-minute window, so the guide avoids a number. The in-app text may be worth correcting.
+- The Control Tests page tells an organization with no tests to "Create one via the API"; there is no create form and the public API has no such endpoint.
+- Still without a guide: the Evidence Map beyond its existing section, and the Super Admin console (operator only).
+

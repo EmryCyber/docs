@@ -1,0 +1,43 @@
+---
+title: "Compliance Team, Users & Assets"
+description: "See who works in your compliance program, assign personnel tasks, and review the compliance user directory and device inventory."
+---
+
+Four pages in the Compliance module cover the people and devices in scope for your program.
+
+## Compliance Team
+
+**Compliance → Compliance Team** shows two groups:
+
+- **Platform Users** are the people who sign in to Regentra: admins, approvers, analysts and read-only users. The page shows each person's role, whether they have MFA on the platform, and when they were last active. Use **Invite Platform User** to add someone and choose their role.
+- **Workforce** are the people who receive policy campaigns by email. For each person you see their policy attestation status and training status, so you can find policies awaiting attestation and overdue training.
+
+Workforce members are either synced from Entra ID or imported manually, and are labeled accordingly. Roles are described in [Team Management](/settings/team-management#roles).
+
+## Personnel Tasks
+
+**Compliance → Personnel Tasks** assigns compliance tasks to individual employees and tracks them to completion. Click **Assign Compliance Task**, choose one or more people, and pick a task type:
+
+- Complete Training
+- Accept Policy
+- Enable MFA
+- Access Review
+- Device Compliance
+- Background Check
+- Custom
+
+Add a title, an optional description and an optional due date. Filter the list by task type to follow up.
+
+## Users
+
+**Compliance → Users** is the compliance-scoped user directory. Add users manually with **Add User**, or sync them from Microsoft 365 through the Regentra Compliance app. The list shows each user's role, license, devices and status, and lets you send a welcome email or a password reset.
+
+<Note>
+  Active users in this directory drive compliance overage billing and are the population for [access reviews](/compliance/access-reviews).
+</Note>
+
+## Asset Inventory
+
+**Compliance → Asset Inventory** lists the devices synced from Microsoft 365 through the Regentra Compliance app, with each device's assigned user, Intune state, source and status.
+
+This list is separate from PSA **Configurations**. Only devices covered by your compliance Microsoft 365 consent appear here. If the page says "Compliance Microsoft 365 not connected", connect [Microsoft Entra ID](/integrations/microsoft-entra) first; a new connection shows "Initial sync pending" until its first sync completes.

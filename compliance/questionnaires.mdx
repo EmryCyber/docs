@@ -1,0 +1,43 @@
+---
+title: "Security Questionnaires"
+description: "Answer customers' security questionnaires from your own records, reuse approved answers, and send questionnaires to vendors."
+---
+
+**Compliance → Questionnaires** holds security questionnaires: the SIG, CAIQ or due-diligence spreadsheets customers send you, and questionnaires you send to your own vendors.
+
+## Answer a questionnaire
+
+<Steps>
+  <Step title="Create it">
+    Click **New Questionnaire** and enter a title, the vendor or sender, and an optional due date.
+  </Step>
+  <Step title="Add the questions">
+    Use **Add Questions** to type them, or **Import questions** to upload a CSV or Excel (.xlsx) file of up to 2 MB. The import previews the file and detects the question column and an optional category column; choose the columns yourself if it guesses wrong. Up to 1,000 questions are added per import. Only question and category text is kept.
+  </Step>
+  <Step title="Draft answers">
+    Run the AI answering step. **Reuse approved answers** is ticked by default, so a question that closely matches an entry in your answer library takes that answer without any AI call. Optionally tick drafting from your policy text, control notes, evidence titles and Trust Center FAQs; those excerpts are sent to the AI provider for that draft only.
+  </Step>
+  <Step title="Review and approve">
+    Each answer shows where it came from: your library, a draft from your records with its sources, or an AI draft from control and policy titles only. An answer with no basis in your records says so. Every answer must be approved by a person.
+  </Step>
+</Steps>
+
+<Warning>
+  A draft made from titles only carries no citations. Check it before approving; a questionnaire answer is a statement your organization makes to a customer.
+</Warning>
+
+## Answer library
+
+**Answer library** (linked from the Questionnaires page) stores approved answers for reuse. Each entry has a question, the approved answer, tags, sources and when it was last reviewed.
+
+- Add or edit entries directly, or use **Save to library** on an approved answer.
+- **Mark reviewed** records a review; editing an entry also counts as a review. Entries not reviewed in a year are marked.
+- An answer on a questionnaire that was sent to a vendor is the vendor's statement, so it cannot be saved to your library.
+
+## Send a questionnaire to a vendor
+
+A questionnaire can also be sent out for a vendor to complete. Sending produces a **Share URL** for the vendor. When the vendor submits it, review the answers; **Request Changes** returns it to the vendor with a note, and **Resend to Vendor** sends the link again.
+
+## Roles
+
+Creating questionnaires, importing questions and managing the answer library require a manager-level compliance role.

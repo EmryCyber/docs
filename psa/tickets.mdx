@@ -45,7 +45,7 @@ Tickets can be created through these channels:
 | **Email inbound** | Emails sent to your support address automatically create tickets |
 | **Portal** | Customers submit tickets through the branded support portal |
 | **Live chat** | Starting a chat in the customer portal creates a ticket immediately, with the opening message as its first reply |
-| **SMS** | Inbound SMS messages create tickets (requires phone number configuration) |
+| **SMS** | Inbound SMS messages create tickets (requires the [Twilio SMS](/integrations/twilio-sms) integration) |
 | **Microsoft Teams** | Clients message the [Regentra Bot](/integrations/regentra-bot), which opens a ticket and relays replies |
 
 When a technician creates a ticket manually, a [company](/psa/companies-contacts) is required — pick an existing one or create a new one on the spot (creating a new company counts against the Free-Tier client limit, same as adding one from the Companies page). The only exception is a ticket created from a compliance control's remediation link, which legitimately has no customer company. Typing a contact name and email that doesn't match an existing contact creates a real, findable [portal contact](/psa/companies-contacts) record under the resolved company — it's never a free-text stub on the ticket alone.
@@ -147,6 +147,10 @@ Emails sent to the requester alone are unchanged. Removing someone from the save
 Each file can be up to 5 MB. Accepted types are images (PNG, JPG, GIF, WebP), PDF, Word, Excel, PowerPoint, plain text, CSV, ZIP and saved emails (`.eml`, `.msg`). Saved emails are stored as downloads and are never opened in the page.
 
 A file dropped on the reply box is added to the reply as a download link, or shown inline when it is an image, and is listed in the ticket's **Attachments** card. The same file types are kept when they arrive on inbound email.
+
+## Link scan
+
+Where link scanning is enabled, a ticket whose text contains web links shows a scan card with a reputation verdict for each link, drawn from VirusTotal. Results appear after **Analyze with AI**, or click **Run VirusTotal scan** on a ticket that was not analyzed, such as a reported phishing email. The scan also checks text attachments such as email header files. Treat a clean verdict as one signal, not proof that a link is safe.
 
 ## Security events and incidents
 

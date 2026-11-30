@@ -1,0 +1,28 @@
+---
+title: "Regentra AI Settings"
+description: "Control whether new tickets are analyzed automatically and whether AI may reply to customers on its own."
+---
+
+Go to **Settings → Regentra AI** to control how AI is used on tickets. Two settings apply to your organization.
+
+## AI Auto-Analyze
+
+**Automatically analyze new tickets** runs the ticket analysis on each new ticket without a technician clicking **Analyze with AI**. The analysis suggests a priority and a draft reply for a technician to review. A suggested priority is never applied by itself.
+
+## AI Auto-Response
+
+**Enable AI Auto-Response** lets Regentra send an AI reply to the customer without a technician reviewing it first, when the AI's confidence is at or above your **Minimum Confidence**. The slider runs from 50% (aggressive) to 99% (conservative). Below the threshold, the reply stays a draft for a technician.
+
+These safety gates are always active and cannot be turned off:
+
+- Tickets with security concerns are escalated and never auto-responded.
+- Frustrated customers always go to draft mode.
+- VIP contacts always receive human-drafted responses.
+- A technician is always notified when an auto-response is sent.
+- An auto-response carries a footer identifying it as AI-generated.
+
+<Warning>
+  Draft mode is the recommended starting point. Review how technicians rate AI drafts in [AI Reviews](/psa/automations-and-ai#how-admin-review-works-ai-reviews) before letting replies go out unreviewed, and start with a high minimum confidence.
+</Warning>
+
+See [Automations & AI Reviews](/psa/automations-and-ai) for how technicians handle drafts and how managers review them.

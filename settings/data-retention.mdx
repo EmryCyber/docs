@@ -1,0 +1,44 @@
+---
+title: "Data Retention"
+description: "Set how long tickets, incidents and compliance records are kept, and place legal holds."
+---
+
+Go to **Settings → Data retention** to set how long your organization keeps its records. Only administrators can see and change this page. An MSP sets its own periods, and sets a client's after switching into that client.
+
+## Retention periods
+
+By default everything is kept forever. You can set a period in whole years for each record type, or leave it blank to keep that type forever.
+
+A period can never be shorter than the minimum Regentra shows for that type. The minimums come from the frameworks you and your managed clients have adopted:
+
+| Record | Minimum |
+| --- | --- |
+| Incidents | 6 years |
+| Sent evidence reports | 6 years with HIPAA, SEC Regulation S-P, FINRA or CMMC; otherwise 2 years |
+| Tickets whose type is tied to a compliance control | 6 years with those frameworks; otherwise 1 year |
+| Other tickets | 1 year |
+
+Shortening a period requires a recent identity check with a passkey or authenticator code. Every change is audited with the values before and after.
+
+The audit log is not configurable. It is always kept, and the page shows its minimum period.
+
+## Legal holds
+
+A legal hold stops records from being listed for deletion, whatever the retention period. Click **Place legal hold** and choose its scope:
+
+- **Everything** in the organization
+- **One client company** (its tickets and reports)
+- **One ticket**
+- **One incident**
+
+Give the hold a name and a reason, and optionally a matter reference. Placing a hold requires a recent identity check.
+
+**Release** ends a hold. It requires a reason and a recent identity check, and must be done by someone other than the person who placed the hold. A released hold stays on record.
+
+## Deletion review
+
+<Note>
+  Regentra does not currently delete records on a retention schedule. The **Deletion review** list stays empty and nothing is removed, whatever periods you save. When scheduled deletion is introduced, records past their period will be listed here for a second administrator to approve before anything is deleted.
+</Note>
+
+Saving periods now records your policy, so it is in place and audited. It does not shorten how long your data is available today. Regentra's own retention commitments are described in the [Privacy Policy](/privacy-policy).

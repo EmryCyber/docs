@@ -1,0 +1,30 @@
+---
+title: "Twilio SMS"
+description: "Let customers text a phone number to open and update tickets, and reply to them by SMS."
+---
+
+The Twilio SMS integration turns text messages into tickets. A customer texts your Twilio number, a ticket is created, and your technicians' replies go back to the customer as SMS.
+
+## Setup
+
+<Steps>
+  <Step title="Save your Twilio credentials">
+    Sign in to the Twilio Console at console.twilio.com. Your **Account SID** and **Auth Token** are on the dashboard home page. In Regentra, open **Settings → Integrations**, find the **Twilio SMS** card and enter both values.
+  </Step>
+  <Step title="Enter the phone number">
+    Enter the Twilio phone number to use for SMS tickets in international format, for example `+15551234567`. Click **Save**. Your unique **Webhook URL** then appears on the card.
+  </Step>
+  <Step title="Configure the webhook in Twilio">
+    Copy the Webhook URL. In the Twilio Console, go to **Phone Numbers → Manage → Active Numbers** and click the number you entered. Under the setting for when a message comes in, paste the Webhook URL, make sure the method is **HTTP POST**, and click **Save configuration**.
+  </Step>
+</Steps>
+
+## How it works
+
+- When a customer texts your Twilio number, a ticket is created automatically. The customer's phone number becomes the ticket contact.
+- A later text in the same conversation is added to the existing ticket as a reply. When the conversation has lapsed, a new ticket is created.
+- A text on a ticket that is Waiting on Customer, Resolved or Closed reopens it. The customer is not sent a second message announcing their own reopen.
+- Technician replies on an SMS ticket are sent to the customer as SMS.
+- Tickets from SMS can receive the [ticket acknowledgment email](/settings/tickets#ticket-acknowledgment-email) only when the contact has an email address.
+
+Twilio charges for the number and for messages under your own Twilio account. Regentra stores the Auth Token encrypted and does not display it again after saving.

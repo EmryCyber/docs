@@ -1,0 +1,32 @@
+---
+title: "Vendors & BAAs"
+description: "Keep a register of vendors and business associates, record their Business Associate Agreements, and score vendor risk."
+---
+
+**Compliance → Vendors & BAAs** is your register of third parties. For each vendor you record what they do for you, whether they touch protected health information (PHI), their Business Associate Agreements (BAAs) and a risk assessment.
+
+## Add a vendor
+
+Click **Add Vendor / Business Associate** and enter the vendor's name and service type, plus contact details, website, description and internal notes as needed. Under **HIPAA Settings**, record whether the vendor **Has PHI Access** and whether a **BAA** is required.
+
+The form explains when a BAA is needed. A vendor that creates, receives, maintains or transmits PHI on your behalf needs one, including cloud and SaaS providers where PHI may reside even if it is encrypted. Common examples are EHR vendors, billing companies, IT managed service providers with system access, backup providers and shredding services. A BAA is not needed when the vendor has no access to PHI in any form.
+
+<Note>
+  HIPAA §164.308(b)(1) requires a BAA to be executed before you share any PHI with a business associate. A vendor marked as requiring a BAA shows a prompt until you add one.
+</Note>
+
+## Record a BAA
+
+Open a vendor and click **New BAA**. Record its status (Pending, Executed, Expired or Terminated), version, executed date, expiry date, next review date, a document URL and notes. A vendor can have several BAA records over time.
+
+BAA expiry and review dates appear on the [Compliance Calendar](/compliance/calendar-and-audit-trail#compliance-calendar).
+
+## Score vendor risk
+
+Each vendor's risk assessment produces a risk level (Low, Medium, High or Critical) from data handling, availability and financial scores, with findings and recommendations. Record whether the vendor has encryption and access controls, then use **Recalculate** to compute the score. A vendor with no assessment yet shows "Run risk assessment to calculate".
+
+The list page totals your vendors, how many have PHI access, BAAs executed, BAA issues and high-risk vendors.
+
+## Delete a vendor
+
+Deleting a vendor from its **Danger Zone** permanently deletes the vendor and all of its BAA records.
