@@ -110,7 +110,7 @@ Every page was checked by script for broken internal links, missing anchors, nav
 
 ### Left for the owner
 
-- `privacy-policy.mdx` line 203 names **Settings → Notification Preferences**; the page is now **My account → Notifications**. Legal text was not edited.
+- `privacy-policy.mdx` named **Settings → Notification Preferences**; corrected to **My account → Notifications** at the owner's request. No other legal text was changed.
 - Settings → Email says a shared mailbox works as the support mailbox. PSA PR #699 notes this was not tried against a live tenant.
 - A second pass on November 30 re-read the pages that had first been checked only for links and menu paths, and compared them with the application source and its in-app guides. Its corrections are listed under "Second pass" below. Screens were not walked in a browser and nothing was tried against a live tenant or a live provider account.
 - No docs page yet covers Questionnaires and the answer library, record retention settings, or the Compliance Portfolio in depth. They are summarized in the release notes.
@@ -134,3 +134,30 @@ Every page was checked by script for broken internal links, missing anchors, nav
 | msp/overview, msp/clients | "ComplianceClientSwitcher" (a component name) | The client switcher |
 
 Checked and found accurate: Xero, Alternative Payments, payment processors, GitHub, Jira, Teams chat bridge (5-minute poll and scopes), Okta, Google Workspace, Proofpoint, Duo, Huntress and NinjaOne thresholds and schedules, access reviews (quarterly schedule and 30-day window), control tests, risk register, API keys and scopes, public API limits, webhook events, retries and the 25-endpoint cap, import and export limits, sessions and MFA.
+
+### Third pass: every page against the app (November 30)
+
+Method. Every bold label in every guide was extracted by script and looked up in the application source: first across the whole app, then against the source folders of the feature each page documents (51 pages mapped to their folders). Each miss was read in the app and either corrected or confirmed as descriptive text. Where a label check exposed a page that had drifted, the whole page was compared with its screen and API. In the other direction, every sidebar item, settings tile and integration card in the app was looked up in the docs.
+
+Limit. A label check proves that the button or field a page names exists. It does not prove every sentence about behavior. Behavior was verified where a schedule, limit, default, status list or role is stated, and on the pages rewritten below.
+
+| Page | Was | Now |
+| --- | --- | --- |
+| compliance/control-tests | Create a test from a dropdown; click a test for its history; evidence flows to reports | The page lists and runs tests only. No create or edit form and no history screen exist. Manual tests never run by themselves; automated and integration tests are evaluated every four hours from the control's signals |
+| psa/service-catalog | Add Item, Create item, a sync icon, Pick from catalog; restore through support | Add product, Push to Stripe, the product search on a line, the four Stripe statuses, and Restore on the row |
+| compliance/acknowledgment-campaigns | Click Send Campaign | Send immediately or Schedule for later, then Create & Send |
+| psa/tickets | Add Note for internal work | The Internal note tick on the reply box |
+| integrations/ninjaone | A "Sync With NinjaOne" button | The NinjaOne RMM card's Resync now |
+| integrations/duo, huntress-sat | An "Auth Failed" status | "Background sync failed — authentication" |
+| integrations/zoho-books | Tick Zoho Books on new invoices | Send new invoices to Zoho Books by default |
+| risk-trust/risk-register | A "Link Assessment" action | No such action; link controls, and see Framework References |
+| compliance/policies | Adopt as new version | Adopt as a new version… |
+| settings/notification-rules | Only fire for my groups | Only fire for tickets in a technician group I belong to |
+| settings/organization | Show tax ID on invoices; State/Region | Show EIN / tax ID on invoices; State / Region |
+
+### App areas with no guide
+
+In the sidebar or settings but not mentioned anywhere in the docs: AI Advisor, Chat Transcripts, Personnel Tasks, Regulatory Updates, Vendors & BAAs (as a screen), the Twilio SMS integration, Data retention settings, and the ticket page's link scan.
+
+Mentioned in passing but without a guide of their own: Questionnaires and the answer library, Certifications, Custom Frameworks, Evidence Map, Remediation, Compliance Team, the compliance Calendar, compliance Asset Inventory and Users, Audit Trail and Activity, the PSA Workspace, the CSAT dashboard, PSA Audit Logs, Regentra AI settings, and the AWS and GCP evidence collectors.
+

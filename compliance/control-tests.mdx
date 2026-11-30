@@ -3,15 +3,18 @@ title: "Control Tests"
 description: "Define, run, and track compliance tests mapped to your controls — manual, automated, or integration-fed."
 ---
 
-Control Tests let you validate that your security controls are working as designed. Each test is linked to a specific control and can be run manually, on a schedule, or fed by automated tooling — capturing evidence that flows into [Evidence Collection](/compliance/evidence-collection) and [Reports](/compliance/reports).
+Control Tests let you validate that your security controls are working as designed. Each test is linked to a specific control and is either run manually or evaluated automatically on a schedule. Each result is recorded against the test.
 
 ## What you can do
 
-- **Create and link tests** — Map tests to any control in your framework; specify test type (manual, automated, or integration)
-- **Track test results** — Run tests and record Pass / Fail / Warning outcomes with optional notes
-- **Schedule recurring tests** — Set frequency (in days) so tests re-run automatically on your cadence
-- **View test history** — See last run date, next scheduled run, and test status across your control portfolio
-- **Generate audit evidence** — Test results flow into [Evidence Collection](/compliance/evidence-collection) and feed [Reports](/compliance/reports)
+- **See every test at a glance** — summary cards and filters for Passing, Failing, Warning and Not Run
+- **Record a manual result** — run a test and record Pass, Fail or Warning with an optional message
+- **Let automated tests run themselves** — automated and integration tests are evaluated on their frequency from the control's own monitoring signals
+- **Keep an audit trail** — every recorded result is stored with its time and written to the audit log
+
+<Note>
+  The Control Tests page lists and runs tests. It does not yet have a form for creating or editing a test, or a per-test history screen. An organization with no tests sees "No control tests defined yet."
+</Note>
 
 ## How to run a control test
 
@@ -34,10 +37,10 @@ Control Tests let you validate that your security controls are working as design
 
 | Status | Meaning | Action |
 | --- | --- | --- |
-| **Pass** | Control is functioning correctly | No action needed; evidence captured |
+| **Pass** | Control is functioning correctly | No action needed; the result is recorded |
 | **Fail** | Control failed the test | Review and remediate; if you want to track it as a finding, log a [Compliance Issue](/compliance/audit-lifecycle) yourself and tag its source as "Test Failure" |
 | **Warning** | Control has partial or questionable behavior | Investigate further; may escalate |
-| **Not Run** | Test has never been executed | Run the test to collect initial evidence |
+| **Not Run** | Test has never been executed | Run the test to record a first result |
 
 ## Test types
 
@@ -45,29 +48,26 @@ Control Tests let you validate that your security controls are working as design
 - **Automated** — A scheduled check runs and reports back (e.g., "MFA enforcement on all admins")
 - **Integration** — Connected to an external service (RMM, SIEM, identity provider) that feeds results
 
-## Audit-readiness cadence
+## Frequency and automatic runs
 
-Each test has a configurable **frequency** (how often it should run, in days). The dashboard shows:
+Each test has a frequency in days (default 90, shown in the list as "Every 90d"), and the list shows when each test last ran.
 
-- **Last Run At** — when the test was last executed
-- **Next Run At** — when the test is scheduled to run next
-- **Frequency Days** — how often the test repeats (default: 90 days)
-
-For critical [Controls](/compliance/controls), set shorter frequencies (e.g. 7 or 30 days) so evidence is fresh when auditors arrive.
+- **Manual** tests never run by themselves. Recording a result sets the next due date from the frequency.
+- **Automated** and **Integration** tests are checked every four hours. A test that is due is evaluated from the monitoring signals on its control and its result is recorded. When the control has no automated evidence, the result says manual verification is required.
 
 ## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="How do I link a test to a control?">
-    When you create a test, choose the control from the dropdown. If the control doesn't appear, ensure it's been adopted in your framework first (see [Controls](/compliance/controls)).
+  <Accordion title="How do I create a test or link it to a control?">
+    There is no create or edit form on the page yet. Each test is tied to one control when it is created. Contact support if you need tests added or changed.
   </Accordion>
   <Accordion title="What happens when a test fails?">
-    The test's status updates to Fail and the result is logged to its history — nothing is created automatically. If it's worth tracking as a finding, log a [Compliance Issue](/compliance/audit-lifecycle) yourself with source "Test Failure" and link it to the control.
+    The test's status updates to Fail and the result is stored — nothing else is created automatically. If it's worth tracking as a finding, log a [Compliance Issue](/compliance/audit-lifecycle) yourself with source "Test Failure" and link it to the control.
   </Accordion>
   <Accordion title="Is there a default frequency for new tests?">
-    Yes — 90 days (quarterly). You can change it when creating the test or edit it later.
+    Yes — 90 days. A test's frequency can be between 1 and 365 days.
   </Accordion>
   <Accordion title="Can I see a test's history?">
-    Yes. Click any test to see every previous run with timestamp, result, and notes. Useful for SOC 2 Type 2 evidence (proving the control operated throughout the audit period).
+    The list shows each test's latest status and last run. Every result is stored, but there is no screen yet for browsing a test's earlier runs.
   </Accordion>
 </AccordionGroup>
