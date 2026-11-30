@@ -26,6 +26,7 @@ Each time entry includes:
 - **Date** — defaults to today; see [Backdating](#backdating) below.
 - **Work type** — Remote, Onsite, After-hours, Travel, or Internal.
 - **Billable flag** — whether the entry should be invoiced to the client.
+- **Service agreement** — shown on a new entry when the customer has a default agreement. Leave it selected, or choose **No agreement** to price the entry from its product or your default rate instead.
 
 A read-only strip on the modal shows your other entries for that day as positioned blocks, so you can sanity-check for overlaps before saving. All times are shown and interpreted in your organization's configured timezone, labeled at the top of the modal.
 
@@ -93,6 +94,10 @@ The Log Time workspace shows the day's timeline and existing entries. Confirm or
 
 Click **Create invoice** on any group to jump into the [invoice generation flow](/psa/invoices-quotes#how-to-generate-an-invoice), pre-filled with that company, agreement, and time period.
 
+An administrator can use **Change agreement** on a group to move its unbilled time to another of the same company's agreements, or to no agreement. Each entry keeps its hourly rate, product and status, so time moved off an included ($0) agreement stays at $0 until it is priced on the invoice. The move is recorded in the audit log.
+
+Time approved after its month was already billed waits here and is marked **from earlier months**; it is not billed automatically. The exception is an agreement with [One invoice a month](/psa/projects-agreements#one-invoice-a-month) turned on, whose next invoice bills that time. Such a group shows **Goes on the next invoice** and a **Bill now** button.
+
 ## Ticket billed notation and auto-close
 
 When an invoice is generated from time entries, each affected ticket gets a system reply noting what was billed (e.g. "Time billed on invoice INV-2026-0042 ($240.00)."), and its unbilled-time total is updated.
@@ -106,6 +111,7 @@ Under **Settings → Tickets → Billing**:
 - **Auto-close tickets when billed** — default on. When an invoice covers all of a Resolved ticket's time, close it automatically.
 - **Require approval before billing** — default on. Only approved time can be invoiced. Turn this off for a solo shop with no separate approver; submitted time is then auto-approved (and audit-logged) at invoice time.
 - **Default hourly rate** — applied when a time entry has no service agreement rate to inherit. Leave blank for $0.
+- **Show work notes on invoices** and **One invoice a month on new agreements** — see [Tickets settings](/settings/tickets#billing).
 
 ## Service agreements and payment
 

@@ -19,10 +19,10 @@ This is the billing product catalog, not the customer-facing [Request catalog](/
 
 <Steps>
   <Step title="Open the Service Catalog">
-    In the PSA module sidebar, click **Catalog**.
+    In the PSA module sidebar, click **Products**.
   </Step>
   <Step title="Click Add Item">
-    Enter the name, optional SKU, description, price, currency and display unit. Long multiline descriptions can be edited in an expanded, movable editor; closing that editor keeps the draft, while the product's Save action persists it.
+    Enter the name, optional SKU, description, price, currency and display unit. An optional **Customer-facing name** prints on invoices in place of the internal name, and the internal **Vendor** and **Vendor SKU** fields record where you buy the product; customers never see the vendor fields. Long multiline descriptions can be edited in an expanded, movable editor; closing that editor keeps the draft, while the product's Save action persists it.
   </Step>
   <Step title="Save the item">
     Click **Create item**. The item is saved and marked **Not synced** (waiting to be pushed to Stripe).
@@ -89,7 +89,14 @@ Export products to move or audit catalog data. Full descriptions retain line bre
 
 QuickBooks and Zoho Books can import or link sellable items to products. A product-master setting determines which side owns changes; differences that conflict with local edits go to review. QuickBooks hourly product sync is off until an administrator enables it.
 
-Using product-specific accounting items on invoice lines is a separate opt-in from importing products. Sending Regentra product changes to Zoho is another opt-in and requires the appropriate connection permissions. Xero invoices use the mapped sales account; this does not imply Xero product-catalog synchronization.
+Using product-specific accounting items on invoice lines is a separate opt-in from importing products.
+
+### Publish products to QuickBooks
+
+An integration administrator can publish Regentra products to QuickBooks so invoice lines use the matching QuickBooks item instead of a generic service item. It is off by default. In the **Publish products to QuickBooks** card on the QuickBooks mapping page, choose the products (up to 2,000), an active Income account and the tax treatment, then review and approve the preview of items to create, match or update.
+
+Name, SKU, description and selling price follow Regentra. Existing posting accounts, tax, cost and inventory settings stay under QuickBooks' control. After approval, **Sync products now**, **Publish now / retry** and the optional hourly run keep published products current. Archived products are kept in QuickBooks.
+ Sending Regentra product changes to Zoho is another opt-in and requires the appropriate connection permissions. Xero invoices use the mapped sales account; this does not imply Xero product-catalog synchronization.
 
 ## Archiving items
 

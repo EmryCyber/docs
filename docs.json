@@ -36,6 +36,7 @@
               "compliance/acknowledgment-campaigns",
               "compliance/risk-assessment",
               "compliance/gap-analysis",
+              "compliance/gap-assessments",
               "compliance/evidence-collection",
               "compliance/access-reviews",
               "compliance/audit-lifecycle",
@@ -57,6 +58,7 @@
               "psa/companies-contacts",
               "psa/projects-agreements",
               "psa/invoices-quotes",
+              "psa/proposals",
               "psa/service-catalog",
               "psa/assets",
               "psa/password-management",
@@ -146,6 +148,7 @@
               "troubleshooting",
               "faq",
               "changelog",
+              "releases/november-2026",
               "releases/october-2026",
               "releases/september-2026"
             ]

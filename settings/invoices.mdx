@@ -42,12 +42,20 @@ Existing companies remain on their previous workflow until preferences are enabl
 
 ## PDF layouts
 
-Choose **Classic** (formerly **Service details**), **Modern**, **Minimal**, **Bold**, or the original **Standard** in **Settings → Invoices → Invoice design**. Standard defaults to A4; the other designs default to US Letter. You can choose A4 or Letter explicitly, set an accent colour, change the document/customer/items/amount-due labels, and show or hide quantity/rate columns and service periods. Use the sample preview before saving.
+Choose **Classic** (formerly **Service details**), **Modern**, **Minimal**, **Bold**, **Simple**, or the original **Standard** in **Settings → Invoices → Invoice design**. **Simple** follows the arrangement of a Stripe invoice: the amount and due date in one bold line, with each line's dates under its name. Standard defaults to A4; the other designs default to US Letter. You can choose A4 or Letter explicitly, set an accent colour, change the document/customer/items/amount-due labels, and show or hide quantity/rate columns and service periods. Use the sample preview before saving.
 
 Client financial settings and the invoice form can select a particular layout or **Organization default**. The client's layout is copied onto a new invoice. Organization design controls are read whenever a PDF is rendered, so saving them also affects later downloads of older invoices that use those controls. An untouched organization retains its previous appearance.
 
 Classic has boxed account/billing fields, detailed service lines and an itemized balance summary. Its message, client billing instructions and applicable Remit-To instructions print beside the totals; the organization's invoice footer supplies the closing text. The separate **Invoice page footer** card controls company name, phone, website and an optional text line. Page numbers print only on multi-page invoices.
 
-Designs preserve stored totals and product headings. Long descriptions continue onto later pages. Provider-generated PDFs use their own layouts. An existing PDF uploaded to AP is not refreshed solely by a design change; use **Upload again** on the invoice when needed. See [Regentra PDFs in AP](/integrations/alternative-payments#use-regentras-pdf-in-ap).
+Designs preserve stored totals and product headings. Long descriptions continue onto later pages.
+
+November 2026 formatting changes apply to every invoice rendered afterwards, including downloads of older invoices. Amounts, taxes and line order are unchanged.
+
+- The invoice's service period prints once above the table. A date or range typed on a line prints under that line as **Service date** or **Service period**.
+- Only **Monthly** and **Annual** cadence labels print; hand-typed lines no longer show "One-time".
+- A row is split across pages only when it cannot fit, the totals no longer print alone on a last page, and words of up to 20 characters are not hyphenated.
+- An approved invoice's PDF keeps the client's layout, PO, reference, memo, footer and schedule terms.
+ Provider-generated PDFs use their own layouts. An existing PDF uploaded to AP is not refreshed solely by a design change; use **Upload again** on the invoice when needed. See [Regentra PDFs in AP](/integrations/alternative-payments#use-regentras-pdf-in-ap).
 
 Use [Preview PDF and review/release](/psa/invoices-quotes#saved-drafts-and-pdf-preview) to verify the final recipient, amounts and wording. Explicit tax lines print as tax; an unexplained difference is not silently labeled as tax. Confirm non-taxable treatment only for services that are actually non-taxable.

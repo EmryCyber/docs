@@ -1,0 +1,116 @@
+# November 2026 release coverage and full docs review
+
+Scope: November 1–30, 2026, America/New_York, following PSA `main` first-parent merge history as in the October review. Application snapshot: `6010446ba` (the head of `main` on November 30). First November merge: PR #604 (November 2); last: PR #710 (November 26). Docs base: `70dec99`.
+
+Method: each merge was read from its pull request description and "Customer impact" section, then checked against `docs/architecture/` and the application source for labels, limits and defaults. No workflow-run or production evidence was gathered for this review; a merge to `main` deploys to production, but deploys between November 13 and 14 were delayed by a migration and went live with PR #660. Nothing here was tested against a live tenant.
+
+## Not announced
+
+These shipped behind switches that are off, or are operator-only, and are deliberately absent from customer docs: tenant database context and RLS enforcement, MSP transfer, role-based seat changes, compliance-overage V2, subscription lapse V2, record-retention disposal, control status proposals, Level device posture evidence, evidence-expiry reminders, access-review follow-up tickets, the quote tax basis for agreements, and platform operator tools.
+
+## Mainline inventory
+
+- Dependency maintenance: 11
+- Internal, operator-only or switched-off work: 18
+- Product, support or security behavior: 36
+- **Total: 65 merges**, each mapped below. Several are consolidations: #663 carried #664 and #665; #681 carried #658, #679 and #680; #718 carried #698.
+
+| PSA PR | Merge date (New York) | Commit | Disposition | Coverage / guide |
+| --- | --- | --- | --- | --- |
+| [604](https://github.com/EmryCyber/PSA/pull/604) | 2026-11-02 | `917bebfe2` | RLS groundwork; no customer workflow | Not announced; enforcement remains off |
+| [605](https://github.com/EmryCyber/PSA/pull/605) | 2026-11-02 | `46c191953` | Getting started and mailbox reconnect | settings/email, changelog |
+| [607](https://github.com/EmryCyber/PSA/pull/607) | 2026-11-03 | `53e965c3f` | Engineering maintenance | None |
+| [608](https://github.com/EmryCyber/PSA/pull/608) | 2026-11-03 | `b335704ef` | Support mailbox ownership | settings/email, changelog |
+| [609](https://github.com/EmryCyber/PSA/pull/609) | 2026-11-03 | `b06a4f98b` | RLS readiness checks; remembered-device sign-in preserved | Not announced |
+| [610](https://github.com/EmryCyber/PSA/pull/610) | 2026-11-03 | `c75bec031` | Platform operator dialog legibility | None (operator only) |
+| [611](https://github.com/EmryCyber/PSA/pull/611) | 2026-11-03 | `1022b5c77` | Trial banner can be closed | msp/billing |
+| [612](https://github.com/EmryCyber/PSA/pull/612) | 2026-11-03 | `0a18a35d5` | RLS groundwork, former-client cut-offs; MSP transfer stays off | msp/clients, release notes; transfer not announced |
+| [613](https://github.com/EmryCyber/PSA/pull/613) | 2026-11-04 | `24467e64a` | RLS follow-up; former-client Microsoft 365 card | Release notes |
+| [614](https://github.com/EmryCyber/PSA/pull/614) | 2026-11-04 | `292758514` | PSA contacts visible unless hidden | psa/companies-contacts |
+| [615](https://github.com/EmryCyber/PSA/pull/615) | 2026-11-04 | `f8920c969` | Ticket routing fixes | psa/ticket-routing |
+| [618](https://github.com/EmryCyber/PSA/pull/618) | 2026-11-05 | `a1fc3ad98` | Deploy pipeline | None |
+| [619](https://github.com/EmryCyber/PSA/pull/619) | 2026-11-05 | `68a2da3f7` | Deploy pipeline | None |
+| [616](https://github.com/EmryCyber/PSA/pull/616) | 2026-11-05 | `4e48823cb` | Entra/Graph reads, throttling and schedules | integrations/microsoft-entra, compliance/evidence-collection |
+| [617](https://github.com/EmryCyber/PSA/pull/617) | 2026-11-06 | `827812196` | Internal documentation | None |
+| [621](https://github.com/EmryCyber/PSA/pull/621) | 2026-11-06 | `30d5a8799` | Dependency maintenance | Grouped under runtime maintenance |
+| [625](https://github.com/EmryCyber/PSA/pull/625) | 2026-11-06 | `7700c5c41` | SLA: technician-logged tickets | psa/sla-policies |
+| [620](https://github.com/EmryCyber/PSA/pull/620) | 2026-11-06 | `22cb5d4c2` | Deploy pipeline | None |
+| [622](https://github.com/EmryCyber/PSA/pull/622) | 2026-11-06 | `ce9f12e46` | CI and preflight | None |
+| [623](https://github.com/EmryCyber/PSA/pull/623) | 2026-11-06 | `c030728a6` | Compliance content review and control-page templates | compliance/policies, release notes |
+| [626](https://github.com/EmryCyber/PSA/pull/626) | 2026-11-07 | `5bd5322d8` | Zoho Books open to every organization | integrations/zoho-books, integrations/overview, faq |
+| [627](https://github.com/EmryCyber/PSA/pull/627) | 2026-11-08 | `2093f6865` | Description and notes fields | Changelog |
+| [640](https://github.com/EmryCyber/PSA/pull/640) | 2026-11-10 | `8fb13eb18` | Outlook inbound sync, issue dates, QuickBooks product publishing, vendor fields, To/CC/BCC | psa/calendar, psa/invoices-quotes, psa/service-catalog, psa/tickets |
+| [642](https://github.com/EmryCyber/PSA/pull/642) | 2026-11-11 | `6db586f38` | Dependency maintenance | Grouped under runtime maintenance |
+| [654](https://github.com/EmryCyber/PSA/pull/654) | 2026-11-12 | `a5e33ff53` | Dependency and runtime maintenance | Grouped under runtime maintenance |
+| [655](https://github.com/EmryCyber/PSA/pull/655) | 2026-11-12 | `000b39944` | RLS rehearsal tooling | None |
+| [656](https://github.com/EmryCyber/PSA/pull/656) | 2026-11-13 | `417d16fd1` | Agreement on logged time | psa/time-tracking, psa/projects-agreements |
+| [659](https://github.com/EmryCyber/PSA/pull/659) | 2026-11-13 | `af18a41e3` | Dependency advisory | Grouped under runtime maintenance |
+| [657](https://github.com/EmryCyber/PSA/pull/657) | 2026-11-14 | `fdf0a3325` | Risk assessments, payment reminders, CSAT settings, reply box, shared ticket link | compliance/risk-assessment, psa/invoices-quotes, settings/tickets, psa/tickets |
+| [660](https://github.com/EmryCyber/PSA/pull/660) | 2026-11-14 | `1252f39a7` | Migration repair | None |
+| [661](https://github.com/EmryCyber/PSA/pull/661) | 2026-11-14 | `8a2e710d4` | Draft lead time; annual lines billed in full | psa/projects-agreements |
+| [662](https://github.com/EmryCyber/PSA/pull/662) | 2026-11-14 | `068154d0f` | Incidents from tickets; severity factors | compliance/incidents, psa/tickets |
+| [663](https://github.com/EmryCyber/PSA/pull/663) | 2026-11-16 | `adb116e97` | Ticket work as evidence, response targets, Security Evidence report, exceptions, samples, scoping, posture reports; record disposal and status proposals stay off | settings/tickets, psa/reports, compliance/controls, compliance/audit-requests, compliance/frameworks, msp/overview |
+| [679](https://github.com/EmryCyber/PSA/pull/679) | 2026-11-19 | `64bf1567a` | Invoicing review fixes | psa/invoices-quotes, changelog |
+| [681](https://github.com/EmryCyber/PSA/pull/681) | 2026-11-19 | `6f0ebe39e` | Consolidation: automation groups, calendar stages, Teams app, policy review editor, search; subscription lapse, Level evidence and access-review tickets stay off | psa/automations-and-ai, psa/calendar, integrations/regentra-bot, compliance/policies |
+| [667](https://github.com/EmryCyber/PSA/pull/667) | 2026-11-19 | `157a9f07c` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+| [682](https://github.com/EmryCyber/PSA/pull/682) | 2026-11-19 | `265a0116d` | Evidence collection fixes | Changelog |
+| [683](https://github.com/EmryCyber/PSA/pull/683) | 2026-11-19 | `95c266c4e` | RLS groundwork (dark) | Not announced |
+| [685](https://github.com/EmryCyber/PSA/pull/685) | 2026-11-19 | `8bbc56a38` | RLS groundwork (dark) | Not announced |
+| [688](https://github.com/EmryCyber/PSA/pull/688) | 2026-11-19 | `9e1145e72` | RLS groundwork (dark) | Not announced |
+| [687](https://github.com/EmryCyber/PSA/pull/687) | 2026-11-19 | `63f89f9c2` | Invoice review fixes and Simple template | settings/invoices, psa/invoices-quotes |
+| [694](https://github.com/EmryCyber/PSA/pull/694) | 2026-11-19 | `7a034fa3f` | Internal documentation | None |
+| [689](https://github.com/EmryCyber/PSA/pull/689) | 2026-11-19 | `cd1a007ea` | Platform operator password reset link | None (operator only) |
+| [690](https://github.com/EmryCyber/PSA/pull/690) | 2026-11-19 | `bba804c47` | MFA mandate on context change | Release notes |
+| [692](https://github.com/EmryCyber/PSA/pull/692) | 2026-11-19 | `069b83a85` | RLS groundwork (dark) | Not announced |
+| [686](https://github.com/EmryCyber/PSA/pull/686) | 2026-11-19 | `dd94f6902` | Customer policy library | compliance/policies |
+| [691](https://github.com/EmryCyber/PSA/pull/691) | 2026-11-19 | `ecd01d97b` | MFA setup QR binding | settings/mfa, troubleshooting |
+| [671](https://github.com/EmryCyber/PSA/pull/671) | 2026-11-20 | `cd97dd6e2` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+| [695](https://github.com/EmryCyber/PSA/pull/695) | 2026-11-20 | `fa2f17a1b` | Internal documentation | None |
+| [693](https://github.com/EmryCyber/PSA/pull/693) | 2026-11-20 | `ea5f37183` | Portal Knowledge Base, Hudu article import, network diagrams | psa/knowledge-base, psa/portal, psa/networks, integrations/hudu |
+| [696](https://github.com/EmryCyber/PSA/pull/696) | 2026-11-20 | `1d91ee58a` | Internal documentation | None |
+| [684](https://github.com/EmryCyber/PSA/pull/684) | 2026-11-20 | `eeefced03` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+| [699](https://github.com/EmryCyber/PSA/pull/699) | 2026-11-21 | `0d9ec16a4` | Dead links and mailbox help text | Changelog |
+| [714](https://github.com/EmryCyber/PSA/pull/714) | 2026-11-23 | `58c914fcb` | CMMC gap assessments | compliance/gap-assessments |
+| [715](https://github.com/EmryCyber/PSA/pull/715) | 2026-11-24 | `f9e174b94` | Unit price fields; unseen ticket badge | psa/tickets, changelog |
+| [716](https://github.com/EmryCyber/PSA/pull/716) | 2026-11-24 | `61c05622c` | Gap assessments for every framework; requirement corrections | compliance/gap-assessments, changelog |
+| [717](https://github.com/EmryCyber/PSA/pull/717) | 2026-11-25 | `7393bc722` | Ticket @mentions | psa/tickets |
+| [697](https://github.com/EmryCyber/PSA/pull/697) | 2026-11-26 | `bf5d329c2` | Policy library, uploads, framework references | compliance/policies |
+| [719](https://github.com/EmryCyber/PSA/pull/719) | 2026-11-26 | `b2505bea2` | One invoice a month | psa/projects-agreements, settings/tickets, psa/time-tracking |
+| [718](https://github.com/EmryCyber/PSA/pull/718) | 2026-11-26 | `93936eb4d` | Attachments (#698) and dependency maintenance | psa/tickets |
+| [720](https://github.com/EmryCyber/PSA/pull/720) | 2026-11-26 | `4be2d102d` | Ticket acknowledgment email | settings/tickets |
+| [713](https://github.com/EmryCyber/PSA/pull/713) | 2026-11-26 | `cfa57f7be` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+| [712](https://github.com/EmryCyber/PSA/pull/712) | 2026-11-26 | `0ee773f87` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+| [711](https://github.com/EmryCyber/PSA/pull/711) | 2026-11-26 | `4e7bc9946` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+| [710](https://github.com/EmryCyber/PSA/pull/710) | 2026-11-26 | `6010446ba` | Dependency maintenance; no customer setup change | Grouped under runtime maintenance |
+
+## Full docs review
+
+Every page was checked by script for broken internal links, missing anchors, navigation entries, front matter and unbalanced components (0 problems after this change). Pages were then checked against the application for the claims most likely to drift: menu paths, schedules, limits, counts and defaults. Legal pages were read for consistency only and not edited.
+
+### Corrections to existing pages
+
+| Page | Was | Now |
+| --- | --- | --- |
+| concepts, faq, introduction, quickstart | Eleven frameworks listed | 13, including CIS Controls and CIS Microsoft 365 |
+| integrations/microsoft-entra, psa/portal, troubleshooting | Identity sync every 4 hours | Hourly at :25; compliance directory sync twice daily |
+| integrations/level-rmm, troubleshooting | Level sync every 6 hours | Hourly |
+| integrations/ninjaone | Offset from the identity sync at :00 | :25 |
+| psa/knowledge-base | Document uploads up to 50 MB | 10 MB |
+| psa/portal, psa/knowledge-base | Knowledge Base always on the portal | Off until enabled; per-client rule described |
+| psa/calendar | Outlook calendar is not imported | Two-way sync described |
+| psa/automations-and-ai | All conditions must match; no groups | AND/OR groups and limits |
+| compliance/risk-assessment, controls, frameworks | SRA Tool v3.6.1; Low × Moderate = Low | v3.7; Low × Moderate = Moderate |
+| integrations/zoho-books, integrations/overview | Available only where enabled | Available to every organization |
+| psa/service-catalog, integrations/stripe | Sidebar item "Catalog" | "Products" |
+| settings/notification-rules | Settings → Notification Preferences | My account → Notifications |
+| settings/organization, troubleshooting | Timezone & Display | Timezone & Onboarding |
+| troubleshooting, faq | Passkey-first MFA setup; fixed 12-hour session cap | Choice of method; 4, 8 or 12 hour maximum |
+| faq | Accounting sync is QuickBooks or Xero | Adds Zoho Books |
+| psa/projects-agreements | Annual lines never bill yearly | Optional once-a-year billing |
+
+### Left for the owner
+
+- `privacy-policy.mdx` line 203 names **Settings → Notification Preferences**; the page is now **My account → Notifications**. Legal text was not edited.
+- Settings → Email says a shared mailbox works as the support mailbox. PSA PR #699 notes this was not tried against a live tenant.
+- Depth varied. Sync schedules (Okta, Duo, Google Workspace, Huntress, Proofpoint, NinjaOne), API rate limits, webhook retries, export expiry, upload sizes, session and lockout rules were verified against the source. The following pages had only their links, anchors and menu paths checked and were not re-read against the app: Stripe, Xero, Alternative Payments, payment processors, GitHub, Jira, Microsoft 365 SSO, Teams chat bridge, privacy, risk register, trust center, access reviews, acknowledgment campaigns, audit lifecycle, control tests, compliance reports, assets, password management and request catalog.
+- No docs page yet covers Questionnaires and the answer library, record retention settings, or the Compliance Portfolio in depth. They are summarized in the release notes.

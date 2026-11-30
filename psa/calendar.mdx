@@ -17,7 +17,27 @@ In **My account → Calendar**, connect your own Microsoft 365 calendar. This is
 
 When booking a customer appointment, use the connected-calendar delivery option when offered and optionally add a Teams meeting. Review the customer attendee and appointment details before sending invitations. A disconnected calendar must be reconnected before it can receive further updates.
 
-This connection sends supported Regentra appointments to the technician's calendar. It does not import the technician's entire Microsoft calendar into Regentra or provide customer self-booking on the portal. Inspect an appointment's sync status when a provider update fails.
+This connection works in both directions. Regentra appointments are sent to the technician's Outlook calendar, and events on that Outlook calendar appear in Regentra. It does not provide customer self-booking on the portal. Inspect an appointment's sync status when a provider update fails.
+
+### Outlook events in Regentra
+
+Outlook events sync every few minutes, covering the past 30 days and the next 180 days. Use **Sync Outlook** on the calendar to sync now. Existing connections start syncing without reconnecting or new consent.
+
+- Events created in Outlook are read-only in Regentra and link back to Outlook. Change them in Outlook.
+- Private and confidential events show as **Busy**, without a location or meeting link. Event bodies and external attendee lists are not imported.
+- Changes, cancellations and attendee responses made in Outlook to a Regentra appointment are brought back into Regentra.
+
+The PSA dashboard has a **View calendar** link beside **New Ticket**.
+
+### Technician availability
+
+When you book from a ticket, the form shows the availability of the technicians you are inviting, read from Outlook through your own connection. Colleagues appear as busy blocks only; their subjects and locations are not shown. Non-administrators see their own availability.
+
+### Invitations without Outlook
+
+If the assigned technician has not connected Outlook, the booking form offers **Send it by email (your Outlook isn't connected)**. It is unticked until you tick it, so nothing reaches the customer unless you choose it. Email invitations are for single meetings; a repeating meeting or a Teams meeting needs a connected calendar. A meeting sent by email stays on email even if the technician connects Outlook later.
+
+A customer who was sent an invitation also sees the appointment on their [portal ticket](/psa/portal#appointments-on-a-ticket).
 
 ## Repeating meetings and reminders
 

@@ -54,6 +54,16 @@ A daily schedule can send yesterday's report at a chosen organization-local hour
 
 Open **PSA Reports → Ticket distribution** for group assignments, overflow, waiting work and why automatic routing passed over members. Review current open and priority-weighted load. **Release tickets** previews work that will be returned to queues before confirmation. See [Ticket routing](/psa/ticket-routing).
 
+## Security Evidence report
+
+**PSA Reports → Security Evidence** shows a client or its assessor that security work was done. Choose one client company and a period, then view it on screen or download the PDF. It has three parts, all from your own PSA data for that company:
+
+1. **Incidents declared from the company's tickets**, with severity (P1 to P4), status, the source ticket and the times between opening, declaration, containment and resolution, measured against your [incident response targets](/settings/tickets#incident-response-targets) when you have set them.
+2. **Security events reviewed and recorded as not an incident**, by outcome.
+3. **Ticket work by control**, for [ticket types tied to compliance controls](/settings/tickets#ticket-types-as-compliance-evidence): opened, resolved, open and median time to resolve.
+
+The report covers at most 5,000 tickets and 500 incidents and says when a limit was reached.
+
 ## Lifecycle metrics and exports
 
 Response, first/full resolution, reopen, assignment/group-change, on-hold and SLA outcomes are available through ticket metrics/history surfaces and supported exports. Internal notes do not count as a customer first response. Recurring maintenance and fulfilment tasks do not inflate customer SLA performance.
@@ -96,7 +106,7 @@ All reports respect your organization's configured timezone.
 
 ## Scheduled reports
 
-Regentra can generate and email two kinds of monthly reports automatically, from the **Scheduled Reports** panel at the top of the Reports page.
+Regentra can generate and email monthly reports automatically, from the **Scheduled Reports** panel at the top of the Reports page.
 
 <Tabs>
   <Tab title="Client monthly report">
@@ -110,6 +120,8 @@ Regentra can generate and email two kinds of monthly reports automatically, from
 Each schedule shows its next and last send date, and can be paused or deleted at any time without losing its configuration.
 
 Client reports are white-label branded with your organization's logo and accent color, and include hours billed against each client's included agreement hours where a [Service Agreement](/psa/projects-agreements) applies. A month with no reportable activity is skipped rather than sending an empty report.
+
+MSPs can also schedule a monthly **Compliance posture** report for one managed client and its chosen contacts. This is available only after you turn on [Compliance posture reports to clients](/settings/tickets#sharing-with-managed-clients). Each send checks again that the client is still managed, sharing is still on and the recipients are still active contacts of that company; otherwise that month is skipped.
 
 <Note>
   Scheduled Reports requires a Manager-level role or above to view and manage — it isn't available to plain technicians.

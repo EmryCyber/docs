@@ -37,7 +37,7 @@ Tickets are the core unit of work in Regentra's PSA. Every client interaction �
 
 ## Creating tickets
 
-Tickets can be created through five channels:
+Tickets can be created through these channels:
 
 | Channel | How it works |
 | --- | --- |
@@ -46,8 +46,11 @@ Tickets can be created through five channels:
 | **Portal** | Customers submit tickets through the branded support portal |
 | **Live chat** | Starting a chat in the customer portal creates a ticket immediately, with the opening message as its first reply |
 | **SMS** | Inbound SMS messages create tickets (requires phone number configuration) |
+| **Microsoft Teams** | Clients message the [Regentra Bot](/integrations/regentra-bot), which opens a ticket and relays replies |
 
 When a technician creates a ticket manually, a [company](/psa/companies-contacts) is required — pick an existing one or create a new one on the spot (creating a new company counts against the Free-Tier client limit, same as adding one from the Companies page). The only exception is a ticket created from a compliance control's remediation link, which legitimately has no customer company. Typing a contact name and email that doesn't match an existing contact creates a real, findable [portal contact](/psa/companies-contacts) record under the resolved company — it's never a free-text stub on the ticket alone.
+
+To tell requesters that their request arrived, turn on the optional [ticket acknowledgment email](/settings/tickets#ticket-acknowledgment-email). It is off until an administrator enables it.
 
 ## Ticket detail page
 
@@ -59,6 +62,8 @@ Each ticket includes:
 - **SLA badge** — Real-time SLA status (On Track, At Risk, Breached, Met)
 - **Linked Asset** — One [asset](/psa/assets#linking-assets-to-tickets) associated with the ticket, scoped to the ticket's company
 - **AI draft** — AI-generated reply suggestion based on ticket context and knowledge base articles
+- **People on this ticket** — The requester and the saved To and CC recipients for customer email; see [Email recipients](#email-recipients)
+- **Attachments** — Files added to the ticket, including files dropped on a reply
 
 <Tip>
   The AI draft pulls from your knowledge base using RAG. The more KB articles you maintain, the better the draft quality.
@@ -95,7 +100,7 @@ Filter tickets by status, priority, assignee, client, SLA status, or date range.
 
 Use **Me**, **Unassigned**, **Team**, or **My groups** to choose a queue. The assignee filter also supports Unassigned, so combine it with a company or group filter. Personal and organization saved defaults determine the opening view. Custom statuses add a Status detail filter, and SLA filters can distinguish response and resolution breaches.
 
-Select rows to assign tickets, take them yourself or move them to a group. See [Ticket routing](/psa/ticket-routing) for availability, overflow and support tiers.
+Select rows to assign tickets, take them yourself, move them to a group, or use **Set company…** to give up to 100 selected tickets a company (or none). Setting a company follows the same rules as changing it on the ticket: a contact who belongs to a different company is cleared, and no customer email is sent. See [Ticket routing](/psa/ticket-routing) for availability, overflow and support tiers.
 
 The **All Tickets** stat card at the top of the list always shows your organization's total ticket count, regardless of any filters you have active. Clicking it clears every filter and the search box, taking you back to the fully unfiltered list. When filters are applied, a small "N matching" line under the card shows how many tickets match your current view.
 
@@ -116,6 +121,41 @@ The ticket's **Contact method** identifies how the request arrived, separately f
 Use **Add Note** for internal work and the public reply controls for customer messages. Status changes and approval discussions do not expose internal notes to customers. Inline images imported from email are retained as ticket evidence; failed attachment imports are reported rather than silently omitted.
 
 The bell acts as an inbox for assignments, mentions, customer replies and new-ticket alerts. Opening an item marks that item read; reading a policy-review or SLA alert does not dismiss its underlying issue. Sound and desktop alerts are controlled in **My account → Notifications**. Unassigned customer work can also trigger [unanswered-ticket alerts](/settings/tickets#unanswered-ticket-alerts).
+
+The sidebar ticket badge, the bell's new-ticket groups and the **New!** ribbon count tickets you have not opened in the last 30 days. Resolved and Closed tickets are not counted.
+
+To notify a colleague, type `@` in a reply, internal note or new-ticket description and **pick the person from the list**. A name typed as plain text notifies nobody. Only users of the ticket's own organization can be mentioned.
+
+## Email recipients
+
+The contact in the ticket header is the **Requester**. The **People on this ticket** card in the sidebar holds the saved **To** and **CC** recipients used for public replies and status emails. Add company contacts from the suggestions or paste addresses; a ticket can have up to 50 distinct addresses.
+
+The reply box shows one line that summarizes who will be emailed. Use **Edit** on that line to change To, CC or BCC for a single message; **Reset** returns to the saved recipients. BCC is per message only and is never saved. An internal note is never emailed. The same line appears in the Resolve/Close dialog once you type a message to the customer.
+
+- A saved To or CC recipient can reply by email on that ticket, subject to the usual sender checks. This does not give them portal access. A BCC recipient is not enrolled.
+- If the saved recipients change while you are writing, the reply is not sent and you are asked to review the recipients first.
+- A send that the mail provider did not confirm is held in the ticket's staff-only **Email delivery** panel for you to retry or acknowledge, so a customer is not emailed twice.
+
+### Shared ticket link
+
+An email that goes to more than the requester carries a **View Ticket** link that every recipient can use. The page asks for the visitor's email address and sends a one-time code to it. Only the requester and approved To/CC recipients receive a code. After entering it, that person can read the ticket's public conversation, reply as themselves and attach files. They do not see internal notes.
+
+Emails sent to the requester alone are unchanged. Removing someone from the saved To/CC recipients ends their access through the shared link.
+
+## Attachments
+
+Each file can be up to 5 MB. Accepted types are images (PNG, JPG, GIF, WebP), PDF, Word, Excel, PowerPoint, plain text, CSV, ZIP and saved emails (`.eml`, `.msg`). Saved emails are stored as downloads and are never opened in the page.
+
+A file dropped on the reply box is added to the reply as a download link, or shown inline when it is an image, and is listed in the ticket's **Attachments** card. The same file types are kept when they arrive on inbound email.
+
+## Security events and incidents
+
+When your organization or the ticket's client uses the Compliance module, a ticket shows a security card with two outcomes:
+
+- **Declare incident** creates a compliance [incident](/compliance/incidents#declare-an-incident-from-a-ticket) from the ticket. It starts with the ticket's title, description, reporter and opened time; you rate its severity from recorded factors.
+- **Not an incident** records that the event was reviewed, with one of three outcomes (an attempt with no impact, handled below your incident criteria, or not a security event) and a required note of what was checked.
+
+A reviewed ticket can still be declared an incident later. Neither action changes the ticket's status, priority or SLA, and the review is visible to staff only.
 
 ## Master and child tickets
 

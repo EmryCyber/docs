@@ -43,6 +43,15 @@ The creation form includes Notes and Terms. Terms start from the organization's 
 
 Picking a product copies its description, price and default quote cadence. You can edit the copied line without changing the catalog item. **Save to Products** explicitly creates a product from a new line; it does not happen automatically. Product links survive cloning and conversion to an invoice, while quoted amounts remain the agreed amounts. The quote picker offers USD products; the catalog itself supports other currencies.
 
+## Discounts, revisions and decisions
+
+- **Add discount** turns an amount ("50") or a percentage ("10%") into a negative quote line on the cadence that carries the most money. Edit it like any other line. No cadence's lines can total below zero, and tax is calculated on the discounted subtotal. A discount prints on the PDF and customer page and becomes its own negative line when the quote is converted to an invoice.
+- **Revise** creates a new draft linked to the quote; **Duplicate** creates an independent copy to send beside the original. When you send a revision whose original is still open to the customer, **Withdraw … when this is sent** is ticked by default and closes the original's link. An accepted, declined, converted or expired original is never changed.
+- When a customer accepts or declines a quote, its creator receives an email with the signer's name or the decline reason. Turn it off with the **Quote Accepted or Declined** email preference in **My account → Notifications**.
+- Unit prices keep up to four decimal places, so a price such as $0.045 is stored and printed exactly. Line and invoice totals stay in cents.
+
+For fixed-price project work with a signed scope and an automatic invoice draft, use [Proposals](/psa/proposals).
+
 ## Quote recipient (Bill to)
 
 Every quote has its own **Recipient / Bill to** block, independent of the company and contact you pick. This is what actually appears on the public quote page, the quote PDF, and the quote email — so even a quote with no company attached still has somewhere to put a full billing address.
@@ -82,6 +91,27 @@ The generation form supports saved drafts so you can return to unfinished work. 
 
 Use **Preview PDF** on the live draft to review current lines, periods, recipient, terms and totals without issuing a number or marking time billed. Products can be created inline, and their long descriptions can be edited in an expanded, movable editor. Product headings print above the description; saved invoice lines preserve their heading snapshot.
 
+## Invoice issue date
+
+Generate Invoice and unapproved review invoices have an **Invoice issue date**. It defaults to today in your organization's time zone and can be backdated. Automatic payment terms count from that day, while a specific due date stays fixed. The date prints on the PDF and is sent to QuickBooks, Xero, Zoho Books and Stripe.
+
+The issue date cannot be changed after approval, or once the invoice exists in a connected provider. Earlier invoices keep the dates they had.
+
+## Correct or delete an unreleased draft
+
+On a draft that has not been approved or released, you can pick a different product for a line or use **Refresh product names** when a product was renamed after the draft was written. Only the product and its printed name change; quantities, prices, dates and totals stay. A time line follows its time entry's product, and a review draft is corrected in its review editor.
+
+A draft can be deleted or voided unless a provider push is in progress or its result is uncertain. In that case Regentra holds the draft until the original provider invoice is found, so a remote copy is not orphaned.
+
+## Send a payment reminder
+
+On a sent invoice with an open balance, **Send payment reminder** opens a confirmation showing the recipient, sender, subject, amount due, due date and whether the PDF and payment link are included. Reminders are manual: nothing is sent without that click.
+
+- The reminder uses your configured [invoice email method](/settings/invoices#invoice-email-delivery). Regentra and Microsoft 365 send a branded reminder; Stripe and QuickBooks resend their own invoice email.
+- If the address the invoice was released to differs from the current billing contact, you choose between the two.
+- A second reminder within 10 minutes is refused unless the provider definitely rejected the first.
+- Invoices that Alternative Payments delivers are not eligible; AP sends its own notices.
+
 ## Review and release
 
 Enable a company's **Financial settings** and select **Review and release before sending or syncing** to opt new invoices into review. Existing companies keep their current flow until opted in.
@@ -104,7 +134,7 @@ Reviewed releases use the delivery owner configured in [Invoice email settings](
 
 Client financial settings can override payment terms, a third-Monday due rule, PO/reference, message/footer, PDF layout and review defaults. A specific due date overrides its calculated rule. Service periods must end on or after their start date and print with the line details.
 
-Choose **Organization default**, **Classic** (formerly Service details), **Modern**, **Minimal**, **Bold** or **Standard** for the PDF layout. Classic provides boxed recipient/account fields and a detailed balance summary. Organization design controls can affect later PDF downloads, including older invoices. A due date schedules when payment is owed; it does not authorize a charge. See [Invoice settings](/settings/invoices).
+Choose **Organization default**, **Classic** (formerly Service details), **Modern**, **Minimal**, **Bold**, **Simple** or **Standard** for the PDF layout. Classic provides boxed recipient/account fields and a detailed balance summary. Organization design controls can affect later PDF downloads, including older invoices. A due date schedules when payment is owed; it does not authorize a charge. See [Invoice settings](/settings/invoices).
 
 ## Payment processors
 

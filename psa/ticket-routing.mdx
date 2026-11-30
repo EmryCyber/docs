@@ -12,7 +12,7 @@ Technician groups give tickets a team queue as well as an individual assignee. A
 3. Set member assignment limits and whether automatic assignment respects blocked calendar time.
 4. Choose an organization default group, or set defaults for companies, ticket types, templates and request catalog items.
 
-**Queue only** leaves work unassigned for someone to take. **Round robin** chooses the eligible member who has gone longest without an automatic assignment. **Fewest open tickets** considers each eligible member's open workload, with round robin breaking ties.
+**Queue only** leaves work unassigned for someone to take. **Round robin** chooses the eligible member who has gone longest without an automatic assignment, and stays even when several tickets are routed at the same moment. **Fewest open tickets** considers each eligible member's open workload, with round robin breaking ties.
 
 For Fewest open tickets, optional priority weighting counts Critical as 3, High as 2, and Medium or Low as 1. A member's assignment limit still counts tickets rather than weighted points.
 
@@ -38,9 +38,9 @@ Groups can also have a support-tier label and a **Next tier**. These are escalat
 
 On a ticket, use **Group**, **Assigned**, **Assign to me**, and **Auto-assign**. The routing **Why?** view explains who was considered and why candidates were passed over. Changing groups keeps an assignee only if they belong to the new group, unless the action explicitly hands off the ticket.
 
-The ticket list supports **My groups**, group filters, **Unassigned**, and bulk assignment or movement. A ticket can belong to a group while still having no individual assignee.
+The ticket list supports **My groups**, group filters, **Unassigned**, and bulk assignment or movement. A ticket can belong to a group while still having no individual assignee. A bulk move into a queue-only group leaves the tickets waiting for someone to take them, and a Resolved or Closed ticket keeps its assignee when moved.
 
-If nobody is eligible, work stays queued. Automatic queues are checked again in the background. A reopened ticket keeps an active assignee; an inactive assignee is cleared so it can be routed again.
+If nobody is eligible, work stays queued. Automatic queues are checked again every five minutes, up to 50 tickets per organization on each check, so a backlog clears over several checks. A reopened ticket keeps an active assignee; an inactive assignee is cleared so it can be routed again.
 
 ## Alerts and distribution
 

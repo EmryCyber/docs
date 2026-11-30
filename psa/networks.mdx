@@ -16,7 +16,7 @@ Networks is Regentra's IPAM (IP address management) module — a dedicated inven
 
 ## Networks, VLANs, and VLAN zones
 
-The Networks page has three tabs:
+The Networks page has tabs for networks, VLANs and VLAN zones, plus a **Diagrams** tab described [below](#network-diagrams):
 
 <Tabs>
   <Tab title="Networks">
@@ -49,6 +49,17 @@ Rather than storing a credential directly on a network, link out to an existing 
 ## IP address inventory
 
 Each network's detail page has an **IP Addresses** panel where you can track individual addresses within that subnet. Add an address with a status of Unassigned, Assigned, Reserved, Deprecated, DHCP, or SLAAC, plus an optional FQDN and description. This is what drives the utilization percentage shown on the network.
+
+## Network diagrams
+
+Use the **Diagrams** tab, or the Diagrams block on a network's page, to upload the diagram files you already have. Each diagram has a title, an optional description, an optional client and an optional network.
+
+- Accepted files: Visio (`.vsdx`, `.vsd`, `.vdx`), draw.io (`.drawio`), PDF, images (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`) and CAD (`.dwg`, `.dxf`), up to 10 MB each. SVG and HTML files are refused; export an SVG diagram as PDF or PNG.
+- PDFs and images are shown in the page. Other files are downloads.
+- A diagram attached to a network takes that network's client and follows the network if it moves to another client. Deleting a network keeps its diagrams under the client.
+- Diagrams are visible to the roles that can read networks, and are deleted with the client's networks when a company is permanently deleted.
+
+Regentra stores and shows diagram files; it does not draw a topology from your network records.
 
 ## CSV import and export
 

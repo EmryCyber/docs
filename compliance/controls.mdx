@@ -67,6 +67,14 @@ Attach evidence that proves the control is implemented. Evidence can be:
 - **Links** — URLs to dashboards, monitoring tools, or external systems
 - **Automated signals** — evidence pulled automatically from connected integrations
 
+The card shows a freshness line when the control's current evidence is expiring within 30 days or has all expired. Freshness is informational and does not change the control's status. New manual evidence defaults to a one-year expiry, or to a shorter interval when a framework you adopted sets one for that control.
+
+A **Ticket work** card above the evidence shows counts and timings, for the last 90 days, of tickets whose [type is tied to the control](/settings/tickets#ticket-types-as-compliance-evidence).
+
+### Exceptions and not-applicable reasons
+
+Record an **exception** (not met, risk accepted for a time), a **compensating control** (met another way) or a **not applicable** decision on a control, each with a justification. Exceptions and compensating controls need an expiry date no more than 12 months out. A user with an approver role approves their own record at once; anyone else's waits for an approver. Setting a control to Not Applicable now records the reason as well.
+
 ### Assignment
 
 Assign the control to a specific team member who is responsible for implementation and ongoing maintenance.
@@ -84,7 +92,7 @@ Throughout the controls list and dashboard, the domain grouping Regentra uses (e
 These citations aren't on the standalone control detail page above — they
 show up on the **Controls (SRA)** tab of an individual [Risk
 Assessment](/compliance/risk-assessment), where each control card shows an
-**Also referenced as** panel sourced from the HHS/ONC SRA Tool v3.6.1. For
+**Also referenced as** panel sourced from the HHS/ONC SRA Tool v3.7. For
 every HIPAA §ref the control covers, the panel lists:
 
 - **NIST CSF 2.0** subcategory IDs (e.g., `ID.RA`, `PR.AC-7`, `DE.CM-7`)
@@ -95,7 +103,7 @@ These cross-references mean a customer reviewing a control sees every external f
 
 ## SRA Tool question reference
 
-Also on that same **Controls (SRA)** tab: for each control whose `hipaaRef` matches a question in the HHS/ONC SRA Tool v3.6.1 workbook, the control card shows a collapsible **HHS SRA Tool questions for §164.xxx** panel listing every SRA question that probes that §ref. Each question renders:
+Also on that same **Controls (SRA)** tab: for each control whose `hipaaRef` matches a question in the HHS/ONC SRA Tool v3.7 workbook, the control card shows a collapsible **HHS SRA Tool questions for §164.xxx** panel listing every SRA question that probes that §ref. Each question renders:
 
 - The question text and its `SRA-S{section}-Q{n}` code
 - HHS's `Required` flag (when present)

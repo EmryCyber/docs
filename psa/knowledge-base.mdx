@@ -3,7 +3,7 @@ title: "Knowledge Base"
 description: "Create and organize support articles for your team and customers. KB content powers AI-assisted ticket replies."
 ---
 
-The knowledge base is a shared article library that serves two purposes: it gives your customers self-service answers through the portal, and it provides context for Regentra's AI-powered ticket draft feature.
+The knowledge base is a shared article library that serves two purposes: it can give your customers self-service answers through the portal, once you turn that on, and it provides context for Regentra's AI-powered ticket draft feature.
 
 ## Creating articles
 
@@ -16,9 +16,9 @@ The knowledge base is a shared article library that serves two purposes: it give
   </Step>
   <Step title="Choose visibility">
     Pick one of three audiences:
-    - **Internal (staff only)** — visible only to your team. Hidden from the customer portal.
-    - **Customer (specific company)** — visible to a single client's portal users. Used for client-specific runbooks or onboarding docs.
-    - **Global (all staff + portal)** — visible to your team and to every customer in the portal.
+    - **Internal (staff only)** — visible only to your team. Never shown on the customer portal.
+    - **Customer (specific company)** — for a single client. With the portal Knowledge Base on, that client's contacts can read it once it is published.
+    - **Global (all staff + portal)** — visible to your team and, with the portal Knowledge Base on, to every customer once it is published.
   </Step>
   <Step title="Assign to a folder">
     Organize the article into a folder for easier navigation.
@@ -37,11 +37,13 @@ Folders group related articles into logical categories. Common structures includ
 - **Network & Connectivity** — VPN, Wi-Fi, DNS troubleshooting
 - **Applications** — Per-application how-tos and known issues
 
-Folders appear in the portal sidebar, letting customers browse by topic.
+A folder can belong to a client company. A Customer article created in, moved into, or changed to Customer inside a client's folder is assigned to that client automatically; a company chosen on the article itself wins over the folder's. On the portal, articles are listed under their folder path.
+
+Customer articles filed in a client's folder before November 2026 are not reassigned automatically. The Knowledge Base list counts them and offers **Assign them to the folder's client**, an audited action for administrators.
 
 ## Document attachments
 
-Beyond markdown articles, the Knowledge Base can also hold uploaded files — PDFs, Office documents, Visio diagrams, and images, up to 50 MB each. Click **Upload** in the Documents panel, give the file a title (defaults to the file name), optionally scope it to a specific client, and it appears alongside the folder's articles for browsing or download.
+Beyond markdown articles, the Knowledge Base can also hold uploaded files — PDFs, Office documents, Visio diagrams, and images, up to 10 MB each. Click **Upload** in the Documents panel, give the file a title (defaults to the file name), optionally scope it to a specific client, and it appears alongside the folder's articles for browsing or download.
 
 Use document attachments for internal reference material that doesn't make sense as a markdown article — vendor-supplied PDFs, network diagrams, or signed client documents you want your team to find alongside your written articles. Document uploads are a staff-facing tool; they don't appear in the customer portal the way visibility-tagged markdown articles do.
 
@@ -57,13 +59,25 @@ There's no persistent link stored between the ticket and the article it was gene
 
 ## Portal-facing KB
 
-Customers access the knowledge base through the [support portal](/psa/portal). They can:
+The portal's Knowledge Base section is off until an administrator turns on the **Knowledge base** card under **PSA → Support Portal**. Once it is on, a signed-in contact can:
 
-- Browse articles by folder
-- Search across all public articles
-- View articles without opening a ticket
+- Browse published articles by folder
+- Search titles, summaries, body text and tags
+- Read **Global** articles and the **Customer** articles assigned to their own company
+
+Internal articles, drafts and other companies' articles are never shown. A Customer article with no company is shown to nobody, so assign it to a client or file it in that client's folder. The match is to the contact's own company, not a parent or child company.
 
 A well-maintained KB reduces ticket volume by enabling self-service resolution.
+
+## Import articles from Hudu
+
+If your documentation lives in Hudu, **Import from Hudu** on the Knowledge Base page brings its articles and folders in. An integration administrator starts the import; nothing runs on a schedule.
+
+- Articles are matched to clients through your existing [Hudu company mappings](/integrations/hudu#mapping-hudu-companies-to-regentra-companies), never by name. An article whose Hudu company is not mapped is not imported and is counted on the import page.
+- By default every article arrives as an **Internal draft** with its client set, so nothing reaches a customer until you change its visibility.
+- Two options, both off by default, are shown in the preview's counts before anything is written: **Share what Hudu shares** and **Publish on import**.
+- An article that looks like it contains a password or key always arrives as an Internal draft.
+- Each run creates and updates up to 500 articles; run it again to continue.
 
 ## AI-powered ticket drafts
 

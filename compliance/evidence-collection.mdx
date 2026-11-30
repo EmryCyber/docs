@@ -124,8 +124,9 @@ Evidence does not last forever. Auditors expect to see current proof, not year-o
 
 Regentra manages evidence freshness through:
 
-- **Expiration dates** — set an expiration on any piece of evidence. When it expires, the associated control is flagged for review.
+- **Expiration dates** — set an expiration on any piece of evidence. When all of a control's current evidence has expired, the control page says so and MSPs see it in **Needs Attention**. Expiry alone does not change the control's status.
 - **Automated refresh** — evidence from connected integrations is refreshed automatically on a fixed schedule (currently every 6 hours; not user-configurable).
+- **Manual evidence** — new manual evidence expires after one year by default, or sooner when an adopted framework sets a shorter interval for that control. Existing evidence keeps its dates. The control page shows when evidence is expiring or expired.
 - **Review reminders** — the dashboard highlights controls with stale or expired evidence so your team knows where to focus.
 
 <Tip>

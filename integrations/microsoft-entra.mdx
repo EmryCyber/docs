@@ -43,9 +43,12 @@ The Microsoft Entra ID integration connects your Azure AD tenant to Regentra for
 
 ## Sync frequency
 
-- **Identity sync** (users, contacts, devices) runs every **4 hours** on the hour
+- **Identity sync** (users, contacts, devices) runs **every hour**, at 25 minutes past
+- **Compliance directory sync** runs twice a day, at 02:50 and 14:50 (`America/New_York` clock)
 - **Evidence collection sync** (conditional access policies, MFA status, device compliance signals) runs every **6 hours** (`America/New_York` clock)
 - **Manual sync** can be triggered at any time from the integration settings page
+
+When Microsoft throttles a tenant, Regentra waits as Microsoft asks and retries, so a scheduled run or **Collect Now** can take up to a minute longer.
 
 <Info>
   The initial sync may take several minutes depending on the size of your Entra directory. Subsequent syncs are incremental and faster.

@@ -12,7 +12,7 @@ Risk assessment is the process of identifying, analyzing, and evaluating risks t
     Open the **Compliance** module and select **Risk Assessment** from the sidebar.
   </Step>
   <Step title="Start a new assessment (Setup)">
-    Click **New Assessment**. Name the assessment, note who's conducting it, choose a **Methodology** — NIST SP 800-30 Rev 1 (recommended), NIST SP 800-66 Rev 2, HHS SRA Tool v3.6, ISO 27001 / ISO 27005, or a custom Qualitative Analysis — and set the next review date.
+    Click **New Assessment**. Name the assessment, note who's conducting it, choose a **Methodology** — NIST SP 800-30 Rev 1 (recommended), NIST SP 800-66 Rev 2, HHS SRA Tool v3.7, ISO 27001 / ISO 27005, or a custom Qualitative Analysis — and set the next review date.
   </Step>
   <Step title="Define scope & assets">
     Describe which systems, applications, and locations are in scope (the default text is written for a HIPAA ePHI scope and can be edited for other frameworks), list the asset inventory, and optionally note any threats already known.
@@ -29,15 +29,23 @@ Risk assessment is the process of identifying, analyzing, and evaluating risks t
   For HIPAA-covered entities and business associates, the Security Risk Assessment is not optional. The HHS Office for Civil Rights (OCR) cites failure to conduct an SRA as one of the most common HIPAA violations.
 </Note>
 
+## Evidence, controls and the report
+
+- **Framework evidence.** Creating, completing or deleting an assessment updates the evidence for the Risk Analysis, Risk Management Plan and Periodic Security Evaluation controls within about a minute. An assessment in progress records a warning; one marked Completed or Reviewed records a pass. The assessment's Overview tab shows these controls and their current status.
+- **Safeguards.** On the Controls tab, each HIPAA safeguard shows the framework controls behind its citation, with their status and automated checks. Safeguards are labeled **Required** or **Addressable**, as the Security Rule designates them. Your own rating of a safeguard does not change the framework control.
+- **Report.** **Download PDF** and **Print** produce a formatted assessment report.
+
+The **Gap Assessment** page beside Risk Assessment holds requirement-by-requirement [gap assessments](/compliance/gap-assessments) for any framework.
+
 ## Risk Scoring Methodology
 
-Regentra uses a **3×3 likelihood × impact lookup** calibrated against the HHS/ONC SRA Tool v3.6.1 `Risk_Logic` matrix. A customer running both Regentra and the SRA Tool workbook sees consistent scores.
+Regentra uses a **3×3 likelihood × impact lookup** calibrated against the HHS/ONC SRA Tool v3.7 `Risk_Logic` matrix. A customer running both Regentra and the SRA Tool workbook sees consistent scores.
 
 ### The matrix
 
 |  | **Low impact** | **Moderate impact** | **High impact** |
 | --- | --- | --- | --- |
-| **Low likelihood** | Low | Low | High |
+| **Low likelihood** | Low | Moderate | High |
 | **Moderate likelihood** | Low | Moderate | **Critical** |
 | **High likelihood** | Moderate | High | **Critical** |
 
@@ -46,6 +54,7 @@ Each cell is the inherent risk for that combination. Notable cells that surprise
 - **Moderate × High = Critical** (high-impact events deserve immediate attention even at moderate likelihood)
 - **High × High = Critical**
 - **Low × High = High** (a low-probability but catastrophic event is still a high-priority finding)
+- **Low × Moderate = Moderate**, matching SRA Tool v3.7. Findings rated before November 6, 2026 keep the rating they were given.
 
 <Note>
   Regentra also accepts a fourth "Critical" tier on both likelihood and impact (for findings the operator wants to flag as effectively-certain, or catastrophic). Any row/column using Critical produces a result at least as high as the corresponding High row/column, never lower.
@@ -57,7 +66,7 @@ Each cell is the inherent risk for that combination. Notable cells that surprise
 
 ## Alignment with the HHS/ONC SRA Tool
 
-For HIPAA-covered entities, Regentra is structured to map 1:1 against the [HHS/ONC SRA Tool](https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool) v3.6.1 workbook. The alignment touches every layer of the risk-assessment surface:
+For HIPAA-covered entities, Regentra is structured to map 1:1 against the [HHS/ONC SRA Tool](https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool) v3.7 workbook. The alignment touches every layer of the risk-assessment surface:
 
 - **All 60 SRA Tool §refs are covered** by Regentra's HIPAA 2026 framework requirements. The 5 sub-clauses the SRA Tool checks but the prior version of Regentra hadn't surfaced (§164.316(b)(2)(i/ii/iii) for documentation hygiene, §164.314(a)(2)(i)(A) and §164.314(a)(2)(iii) for BA contract clauses) are now present.
 - **Canonical 40-entry threat catalog.** When you create a Finding, the Threat Library picker has two tabs: a generic NIST/OCR-derived catalog and the HHS SRA Tool catalog. Threats picked from the SRA tab carry a stable code (e.g., `SRA-S4-T1`) and surface in audit-package exports as "X of Y findings came from the SRA Tool catalog."
