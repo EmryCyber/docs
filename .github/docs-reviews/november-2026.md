@@ -187,3 +187,48 @@ Corrections:
 - `concepts.mdx`, `compliance/controls.mdx`: example framework references used retired numbering (NIST CSF 1.1 `PR.AC-1`, `PR.AC-7`, `DE.CM-7`; ISO 27001:2013 `A.9.2.1`, `A.16.1.1`). The app ships NIST CSF 2.0 and ISO 27001:2022, so the examples now read `PR.AA-01`, `PR.AA-03`, `A.5.15`, `A.5.24`.
 
 Limits: read against source only. Nothing was run in a browser or a live tenant.
+
+## Sixth pass (2026-11-30)
+
+Method: read every guide outside the release notes, changelog and legal pages, and checked its behavior statements against the app at `6010446ba`: what is available, what a control does, limits, roles, defaults and schedules. Earlier passes checked names; this one checked claims.
+
+Read sentence by sentence: all of `psa/`, `compliance/`, `privacy/`, `risk-trust/`, `msp/`, `settings/`, the top-level pages, and the smaller integration guides (Entra, Microsoft 365 SSO, Level, Okta, Google Workspace, Proofpoint, GitHub, Jira, Hudu, Xero, Zoho Books, Teams Chat Bridge, Regentra Bot routing, Twilio, AWS/GCP, overview).
+
+Checked for limits, thresholds and schedules but not re-read line by line in this pass: QuickBooks, Stripe, Alternative Payments, Payment processors, NinjaOne, Duo, Huntress.
+
+### Corrections
+
+Availability:
+
+- **Twilio SMS** is hard-coded **Coming Soon** in the app with no setup form. The guide gave setup steps. Rewritten as a coming-soon page; SMS removed or marked coming soon in `psa/tickets.mdx`, `psa/overview.mdx` and the integrations overview.
+- **Teams Chat Bridge** is in private testing and new connections are blocked. Warning added; overview card corrected.
+- **Hudu**: removed the note saying the card may show Coming Soon. It does not.
+- **GitHub and Jira** overview cards claimed change-management evidence. They store and validate a credential only.
+
+Behavior:
+
+- **Password vault breach check**: the guide promised alerts to vault admins, a "Breached" flag and acknowledgment. The app checks on save and weekly, and shows a **Pwned** badge. No alert is sent.
+- **Managed clients are compliance-only.** `msp/overview.mdx`, `msp/clients.mdx`, `settings/sso.mdx` and `concepts.mdx` described per-client portals, PSA views in a client's context and a portal URL per client. There is one portal per MSP; PSA stays in the MSP organization.
+- **Incident notifications**: removed the SEC 8-K row, which the app no longer proposes; noted that GDPR individual notice is tracked on the 72-hour clock.
+- **Compliance score**: In Progress counts half and required controls weigh more; the guide said only implemented controls count.
+- **Microsoft 365 SSO** does not create users; an unknown Microsoft account is refused.
+- **Auditor portal** has no password; the invite link opens it directly until it expires or is revoked.
+- **Regentra Bot** also routes for a PSA company with a connected Microsoft 365 tenant; a managed organization is not required.
+- **Roles**: a user has one account, one organization and one role. Analyst (EMPLOYEE) does compliance work but cannot approve; two pages called it view-only.
+- **Evidence on a control**: the card is **Evidence & Attachments**, with a drop area and **Add Link**. There is no **Add Evidence** button or description field.
+- **Compliance reports**: the Generate form has a type, an optional title and sections. No date range or assignee filter.
+- **Invoice lines**: there is a **Date** column with an optional end date, not a "Supply date" toggle.
+- **Team members**: an admin can resend access with **Reset Password** on the member's row.
+- **Access reviews**: **Sync Settings** opens the evidence collection settings; it does not sync.
+- **Risk register**: a control's page does not list linked risks.
+- **Entra**: per-company buttons are **Connect Microsoft 365** and **Resync now**; the wait is the hourly sync, not four hours; groups are used for contact visibility and campaign targeting.
+- **Board view**: shows up to 200 tickets and hides Closed until a filter is set. Replaced a "known issue" entry.
+- **Regentra Bot**: a Teams message within 7 days of resolution reopens the ticket.
+- Smaller fixes: ticket timer button is **Timer**; work type **After hours**; session setting is **Sign out after inactivity**; PSA dashboard cards; icon size; device matching rule; 30-day unopened-ticket wording; Automations path.
+
+### App issues noticed (not changed)
+
+- **Add Asset** on the Asset Inventory page links to `/psa/assets/new`, which has no page.
+- The Twilio card's text and the Control Tests empty state, noted in earlier passes.
+
+Limits: read against source only. Nothing was run in a browser or a live tenant.

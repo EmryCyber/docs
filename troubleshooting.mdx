@@ -10,8 +10,8 @@ Solutions for the most common issues encountered in Regentra. If your problem is
     The sidebar navigation caches the framework list. After adopting a new compliance framework, refresh the page or click away and back to the compliance section. The framework will appear in the sidebar after the page reloads.
   </Accordion>
 
-  <Accordion title="Tickets aren't showing in board view after filtering">
-    This is a known issue when filters are applied and then modified without clearing. Clear all filters first, then reapply the ones you need. The board view will reload with the correct results.
+  <Accordion title="Tickets aren't showing in board view">
+    The board shows up to 200 tickets and has no further pages. With no filters set it also leaves out Closed tickets; once you apply a filter, matching Closed tickets are included. If a ticket you expect is missing, narrow the filters so fewer than 200 match, or switch to the list view, which is paged.
   </Accordion>
 
   <Accordion title="SLA shows breached but I responded on time">
@@ -19,7 +19,7 @@ Solutions for the most common issues encountered in Regentra. If your problem is
   </Accordion>
 
   <Accordion title="Entra sync shows duplicate assets">
-    If you have both the Entra ID and Level.io RMM integrations enabled, devices may temporarily appear as duplicates after the first sync. Regentra deduplicates by matching serial number and hostname. Duplicates are merged automatically on the next sync cycle (the Entra identity sync and the Level.io sync each run every hour), or you can trigger a manual sync from **Settings → Integrations**.
+    If you have both the Entra ID and Level.io RMM integrations enabled, devices may temporarily appear as duplicates after the first sync. Regentra matches devices within the same company by serial number, or by device name when a device has no usable serial. Duplicates are merged automatically on the next sync cycle (the Entra identity sync and the Level.io sync each run every hour), or you can trigger a manual sync from **Settings → Integrations**.
   </Accordion>
 
   <Accordion title="Email notifications are not sending">
@@ -48,7 +48,7 @@ Solutions for the most common issues encountered in Regentra. If your problem is
   </Accordion>
 
   <Accordion title="Logging out unexpectedly / session expired">
-    Regentra sessions use a sliding inactivity window — staying active keeps you signed in — sized by your organization's **Session Duration** setting (**Settings → Authentication & SSO**): 1 hour by default, or 4 or 12 hours if an admin has changed it. Regardless of that setting, every session also has a **maximum lifetime** from when you first logged in, whatever your activity: 12 hours by default, or 4 or 8 hours if your organization chose a shorter one. If you hit that cap mid-task, you'll be signed out and need to log back in; there's currently no in-app warning before this happens, so if you're mid-way through a long session, save your work periodically.
+    Regentra sessions use a sliding inactivity window — staying active keeps you signed in — sized by your organization's **Sign out after inactivity** setting (**Settings → Authentication & SSO**): 1 hour by default, or 4 or 12 hours if an admin has changed it. Regardless of that setting, every session also has a **maximum lifetime** from when you first logged in, whatever your activity: 12 hours by default, or 4 or 8 hours if your organization chose a shorter one. If you hit that cap mid-task, you'll be signed out and need to log back in; there's currently no in-app warning before this happens, so if you're mid-way through a long session, save your work periodically.
   </Accordion>
 
   <Accordion title="After a failed SSO login I'm stuck on a broken screen">
