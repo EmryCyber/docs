@@ -112,5 +112,25 @@ Every page was checked by script for broken internal links, missing anchors, nav
 
 - `privacy-policy.mdx` line 203 names **Settings → Notification Preferences**; the page is now **My account → Notifications**. Legal text was not edited.
 - Settings → Email says a shared mailbox works as the support mailbox. PSA PR #699 notes this was not tried against a live tenant.
-- Depth varied. Sync schedules (Okta, Duo, Google Workspace, Huntress, Proofpoint, NinjaOne), API rate limits, webhook retries, export expiry, upload sizes, session and lockout rules were verified against the source. The following pages had only their links, anchors and menu paths checked and were not re-read against the app: Stripe, Xero, Alternative Payments, payment processors, GitHub, Jira, Microsoft 365 SSO, Teams chat bridge, privacy, risk register, trust center, access reviews, acknowledgment campaigns, audit lifecycle, control tests, compliance reports, assets, password management and request catalog.
+- A second pass on November 30 re-read the pages that had first been checked only for links and menu paths, and compared them with the application source and its in-app guides. Its corrections are listed under "Second pass" below. Screens were not walked in a browser and nothing was tried against a live tenant or a live provider account.
 - No docs page yet covers Questionnaires and the answer library, record retention settings, or the Compliance Portfolio in depth. They are summarized in the release notes.
+- `privacy-policy.mdx` lists database backups as kept "up to 30 days"; the application's restore point history is 7 days. The statement is an upper bound and was left alone.
+
+### Second pass (November 30)
+
+| Page | Was | Now |
+| --- | --- | --- |
+| integrations/stripe | Subscribe to 10 webhook events; "one of three" processors | 12 events, adding `customer.updated` and `customer.deleted`, as the app's setup steps list; processor count removed |
+| integrations/microsoft365-sso | Toggle SSO on, type a Tenant ID; a "Force SSO" setting disables passwords | **Connect with Microsoft** detects the tenant; no setting disables password sign-in |
+| compliance/acknowledgment-campaigns | Filter recipients by department, location or role; send reminders by hand; integrate DocuSign | Entra groups, individuals and manual entries; reminders are automatic; no third-party e-signature integration |
+| compliance/audit-lifecycle | Issues are always created manually | Some overdue reviews and control degradation open issues automatically |
+| compliance/reports | PDFs carry the Regentra logo | Your logo; a "Powered by Regentra" credit unless attribution is off |
+| compliance/overview, compliance/frameworks | The 2026 HIPAA NPRM described as new mandatory controls and the coming audit standard | A proposal that is not final; today's baseline is the current Security Rule |
+| compliance/gap-analysis | Addressable gaps are "good-to-have, but not required" | Addressable is not optional under HIPAA |
+| privacy/data-subject-requests, impact-assessments, notices | Eight policy template names that do not match the library; 84 templates; Compliance → Privacy | The library's titles; 105 templates; Compliance → Privacy Rule |
+| risk-trust/trust-center | FAQs ordered by drag-and-drop | No reordering control |
+| psa/assets | Level sync runs nightly | Hourly |
+| psa/password-management | No expiry setting; on the roadmap | **Rotation Reminder** on each entry |
+| msp/overview, msp/clients | "ComplianceClientSwitcher" (a component name) | The client switcher |
+
+Checked and found accurate: Xero, Alternative Payments, payment processors, GitHub, Jira, Teams chat bridge (5-minute poll and scopes), Okta, Google Workspace, Proofpoint, Duo, Huntress and NinjaOne thresholds and schedules, access reviews (quarterly schedule and 30-day window), control tests, risk register, API keys and scopes, public API limits, webhook events, retries and the 25-endpoint cap, import and export limits, sessions and MFA.
