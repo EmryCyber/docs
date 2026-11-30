@@ -232,3 +232,7 @@ Behavior:
 - The Twilio card's text and the Control Tests empty state, noted in earlier passes.
 
 Limits: read against source only. Nothing was run in a browser or a live tenant.
+
+## Twilio SMS goes live (2026-11-30)
+
+Pairs with the PSA change that removes the card's Coming Soon flag. Merge this only after that change is deployed. The setup guide is restored and corrected against the code: a later text from the same number joins the same ticket at any age and reopens it from Waiting on Customer, Resolved or Closed; one confirmation text per new ticket; STOP-style opt-out; 200 outbound texts a day per organization. The "30 minutes" and "conversation lapsed" wording in `psa/tickets.mdx` and `faq.mdx` is removed because that rule only applies to conversations with no active ticket.
