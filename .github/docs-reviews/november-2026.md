@@ -172,3 +172,18 @@ Notes for the owner:
 - The Control Tests page tells an organization with no tests to "Create one via the API"; there is no create form and the public API has no such endpoint.
 - Still without a guide: the Evidence Map beyond its existing section, and the Super Admin console (operator only).
 
+
+## Fifth pass (2026-11-30)
+
+Method: four angles not used before, against the app at `6010446ba`.
+
+1. **Identifiers the docs quote.** Every backticked value in the guides was looked up in the app source. 28 had no match; all but the ones below are placeholders or values from another vendor's API.
+2. **Status and role lists.** Lists in the guides were compared with the schema enums for roles, controls, policies, BAAs, incidents, agreements, time entries, invoices, tickets, assets, ticket channels, knowledge base visibility, audit requests and network records. No differences.
+3. **Schedules and limits across pages.** Every "every N", hourly and daily statement (70 lines on 24 pages) was compared with the job triggers. All agree, and no two pages contradict each other.
+4. **Behavior claims in the pages written on 2026-11-29.** Limits and rules in Data Retention, Regentra AI, Twilio SMS, Gap Assessments, Questionnaires, Certifications and AWS/GCP were checked against constants and route code. All agree.
+
+Corrections:
+
+- `concepts.mdx`, `compliance/controls.mdx`: example framework references used retired numbering (NIST CSF 1.1 `PR.AC-1`, `PR.AC-7`, `DE.CM-7`; ISO 27001:2013 `A.9.2.1`, `A.16.1.1`). The app ships NIST CSF 2.0 and ISO 27001:2022, so the examples now read `PR.AA-01`, `PR.AA-03`, `A.5.15`, `A.5.24`.
+
+Limits: read against source only. Nothing was run in a browser or a live tenant.
