@@ -36,7 +36,7 @@ Acknowledgment Campaigns let you send one or more [Policies](/compliance/policie
     Pick the date by which you need all acknowledgments — typically 2-4 weeks from send date.
   </Step>
   <Step title="Send the campaign">
-    Click **Send Campaign**. The system emails each recipient a personalized link.
+    Under **When to Send**, choose **Send immediately** or **Schedule for later**, then click **Create & Send**. The system emails each recipient a personalized link.
   </Step>
 </Steps>
 
@@ -95,7 +95,7 @@ This builds a clear chain of evidence: Policy v1 → Acknowledgments (Jan) → P
 
 1. **Plan ahead** — send campaigns 4-6 weeks before audit so you have time to follow up on stragglers
 2. **Set realistic due dates** — give employees 2-4 weeks; many will procrastinate
-3. **Send reminders** — when due date is a week away, ping unsigned recipients
+3. **Watch the reminders** — Regentra reminds unsigned recipients automatically; follow up personally with anyone still pending near the due date
 4. **Document non-compliance** — if someone refuses to sign, escalate and document the exception
 5. **Archive evidence** — after the campaign closes, document the recipient list for your audit package
 
@@ -103,16 +103,16 @@ This builds a clear chain of evidence: Policy v1 → Acknowledgments (Jan) → P
 
 <AccordionGroup>
   <Accordion title="Can I send a campaign to just part of my organization?">
-    Yes. Filter recipients by department, location, role, or upload a custom list — useful for targeted policy updates.
+    Yes. Leave **All workforce users** off and build the list from Microsoft Entra security groups (include or exclude), individuals, and people you add manually.
   </Accordion>
   <Accordion title="What happens if someone doesn't sign before the due date?">
-    Their status shows **Pending** or **Overdue**. Send a reminder email. If they still don't sign, document the exception and escalate.
+    Their status shows **Pending** or **Overdue**. Reminder emails go out automatically on a fixed schedule before and after the due date; see [Campaign tracking and reminders](/compliance/policies#campaign-tracking-and-reminders). If they still don't sign, document the exception and escalate.
   </Accordion>
   <Accordion title="Can I edit a policy while a campaign is active?">
     You can update the policy content, but the campaign remains tied to the version it was sent with. Existing sign-offs are locked to that version. New campaigns will use the new version.
   </Accordion>
   <Accordion title="Is click-to-sign sufficient for compliance?">
-    Yes for most frameworks (SOC 2, ISO 27001, HIPAA). If you need advanced e-signatures, you can integrate DocuSign or similar.
+    Click-to-sign acknowledgment with a recorded identity and timestamp is commonly accepted as evidence for SOC 2, ISO 27001 and HIPAA; confirm with your auditor. Regentra does not integrate with a third-party e-signature service for campaigns.
   </Accordion>
   <Accordion title="How long should I keep acknowledgment records?">
     Typically 6 years. Store in your secure archive and reference during audits.

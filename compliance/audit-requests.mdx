@@ -18,7 +18,7 @@ The Compliance sidebar is long. Audit Requests sits below the controls
 section under a small uppercase caption that reads
 **EVIDENCE & REPORTING** — the caption is a visual divider, not a
 clickable group. The siblings under the same caption are
-*Control Tests*, *Audit Periods*, *Issues*, *Reports*,
+*Control Tests*, *Audit Periods*, *Audit Samples*, *Issues*, *Reports*,
 *Evidence Collection*, *Questionnaires*, and *Audit Trail*.
 
 If you can't see Audit Requests at all, you're probably in the **PSA**
@@ -190,6 +190,16 @@ The audit-package ZIP they download is the same artifact your team
 can generate from the admin side (the **Export Audit Package** button
 on the [Reports](/compliance/reports) page), scoped to the auditor's
 token.
+
+## Audit samples
+
+Auditors testing operating effectiveness ask for a population and a sample of it. **Audit Samples**, beside Audit Requests in the sidebar, provides both.
+
+1. **Define a population** with a name, an audit period and a definition: tickets of chosen types (or of every type tied to chosen controls) opened or resolved in a window, or incidents discovered in a window.
+2. **Lock it.** Locking records the list of records once, with a hash of that list. A locked population never changes. A population can hold up to 20,000 records.
+3. **Draw a sample** of up to 250 records. A random sample records its seed, so anyone can reproduce the selection; a picked sample takes records you choose from the locked list.
+
+A sample can be attached to a TEST audit request. The auditor sees it on the **Samples** tab of their portal and can open each sampled record. Defining, locking and sampling are administrator actions and are audited.
 
 ## Status dashboard
 

@@ -32,7 +32,7 @@ Reduce manual work with automation rules that react to ticket events. Review AI-
     Choose a ticket event, including movement to a group, or the available SLA, invoice, CSAT and quote events. A ticket-only action is skipped when the event has no ticket.
   </Step>
   <Step title="Add conditions (optional)">
-    Click **+ Add Condition**. For each, choose a field (e.g. Priority), operator (Equals), and value (CRITICAL). All conditions must match for the rule to execute.
+    Click **+ Add Condition**. For each, choose a field (e.g. Priority), operator (Equals), and value (CRITICAL). Choose **All of these (AND)** or **Any of these (OR)** for the list. Use **+ Add Group** to build several groups and set AND or OR between them. A condition must have a value; an empty one is refused when you save.
   </Step>
   <Step title="Add actions">
     Click **+ Add Action** and configure its target. Actions run in order; a failed action stops the remaining actions in that rule. Earlier successful changes are not rolled back.
@@ -75,7 +75,7 @@ Choose **All tickets** to preview and process every matching ticket in the organ
 
 Open a rule's log or a ticket's **Automation activity** card to see condition evaluations, action outcomes, source and rule version. Filters can show failed runs, a particular ticket or rules that did not match. An edited-since marker explains when the current rule differs from the one that ran.
 
-Actions later in the same rule see earlier changes. Other rules evaluate the event snapshot, so do not assume that a later rule automatically re-reads every changed field. Nested condition groups, draft backtesting and time-based rules are not part of the current rule builder.
+Actions later in the same rule see earlier changes. Other rules evaluate the event snapshot, so do not assume that a later rule automatically re-reads every changed field. A rule can have up to 10 condition groups, 20 conditions in a group and 50 in total. Rules created before condition groups existed are a single AND group and behave as before. Groups inside groups, draft backtesting and time-based rules are not part of the current rule builder.
 
 ## How a technician handles an AI draft
 
@@ -132,7 +132,7 @@ Every automation signal Regentra ships has a platform default — a reasonable e
 - Click **Override** to set your own **manual minutes equivalent** for your organization, plus an optional **fixed hourly rate** (otherwise the client's own agreement rate is used).
 - Overridden signals show an **Overridden** badge; remove an override at any time to fall back to the platform default.
 
-If a signal has no override and no platform default, Regentra falls back to a global default shown at the top of the page. Per-rule automations you build yourself (Settings → Automations) set their own minutes directly on the rule rather than through this page.
+If a signal has no override and no platform default, Regentra falls back to a global default shown at the top of the page. Per-rule automations you build yourself (**PSA → Automations**) set their own minutes directly on the rule rather than through this page.
 
 ## Frequently asked questions
 

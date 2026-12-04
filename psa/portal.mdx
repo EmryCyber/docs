@@ -18,7 +18,7 @@ Each client gets a dedicated support portal — a white-label interface where th
     Real-time messaging with your technicians. Starting a chat creates a ticket immediately, with the opening message as its first reply.
   </Card>
   <Card title="Knowledge base" icon="book">
-    Public KB articles are searchable and browsable from the portal.
+    When you turn it on, contacts can search and read published Global articles and the Customer articles assigned to their own company.
   </Card>
   <Card title="Asset view" icon="laptop">
     Customers see devices associated with their account, synced from Entra ID, Level.io, and NinjaOne.
@@ -50,6 +50,19 @@ Under Support Portal settings, customize the home headline, supporting text, til
 Customize the three urgency answers to language customers understand. This changes wording rather than the urgency/impact priority matrix; customers still cannot set Critical directly. Labels that masquerade as a priority are refused.
 
 Logo backgrounds can use system, white, black or transparent presentation. Preview narrow screens as well as desktop; the portal is shared across your MSP's client companies, not a separate branding configuration for each one.
+
+## Knowledge Base on the portal
+
+The portal's Knowledge Base section is **off until you turn it on** for your organization. Once on, a signed-in contact can read:
+
+- published **Global** articles; and
+- published **Customer** articles assigned to that contact's own company.
+
+Internal articles, drafts and another client's articles are never shown. See [Portal-facing KB](/psa/knowledge-base#portal-facing-kb) for assigning articles to clients.
+
+## Appointments on a ticket
+
+A contact who was invited to a meeting about their ticket sees up to three upcoming appointments on the portal ticket page, with the time, technician, location and join link. A meeting appears only after its invitation was actually sent.
 
 ## Custom domain setup
 
@@ -92,5 +105,5 @@ Portal contacts are the end users who can access the portal. Contacts can be:
 - **Synced from Microsoft Entra ID** — Users from the client's Entra tenant are automatically imported as portal contacts
 
 <Info>
-  Synced contacts update automatically every 4 hours. Changes to user attributes in Entra (name, email, department) are reflected in the portal on the next sync.
+  Synced contacts update automatically every hour. Changes to user attributes in Entra (name, email, department) are reflected in the portal on the next sync.
 </Info>

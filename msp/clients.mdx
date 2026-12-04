@@ -3,7 +3,7 @@ title: "Managing Clients"
 description: "Add new clients, switch between client contexts, and configure per-client compliance and portal settings."
 ---
 
-Each client you manage in Regentra operates as an independent tenant with its own compliance controls, tickets, portal, and contacts. This page covers how to onboard clients and work within their context.
+Each client you manage in Regentra operates as an independent compliance tenant with its own controls, policies, evidence and users. Its tickets, contacts and portal access live in your MSP's PSA, under the client's company. This page covers how to onboard clients and work within their context.
 
 ## Your own organization as a tenant
 
@@ -30,8 +30,8 @@ Clicking **New Client** on **MSP → Clients** opens a chooser with two distinct
   <Step title="Adopt frameworks (after provisioning)">
     Frameworks are not selected during provisioning. Once the client tenant exists, switch into the client's context and adopt frameworks from **Compliance → Frameworks** — each Adopt click seeds that framework's controls into the tenant.
   </Step>
-  <Step title="Configure portal (optional)">
-    Switch into the client's context and open **PSA → Support Portal** to brand the support portal, attach a custom domain, and enable Microsoft SSO.
+  <Step title="Link the PSA company (optional)">
+    If you also support this client through the service desk, keep or create its [company](/psa/companies-contacts) in your own PSA. The support portal is configured once for your MSP under **PSA → Support Portal** and is shared by all your client companies.
   </Step>
 </Steps>
 
@@ -41,13 +41,13 @@ Clicking **New Client** on **MSP → Clients** opens a chooser with two distinct
 
 ## Context switching
 
-Use the **ComplianceClientSwitcher** in the sidebar to move between client contexts. The switcher lists all your managed clients and shows which one is currently selected.
+Use the client switcher in the sidebar to move between client contexts. The switcher lists all your managed clients and shows which one is currently selected.
 
 <Tip>
   You can search the client list by name to quickly find the right tenant. The switcher is available on every page.
 </Tip>
 
-When you switch clients, all compliance and PSA views update to show that client's data. Your MSP-level settings (team management, billing, integrations) are not affected by client selection.
+When you switch clients, the compliance views update to show that client's data. PSA work stays in your MSP organization. Your MSP-level settings (team management, billing, integrations) are not affected by client selection.
 
 ## Per-client compliance
 
@@ -60,18 +60,9 @@ Each client tenant includes:
 
 Compliance data is fully isolated between clients. Work in one client's tenant has no effect on another.
 
-## Per-client portal
+## Support portal
 
-Each client gets their own support portal instance:
-
-- Separate branding (logo, colors, CSS)
-- Optional custom domain (e.g., `support.clientname.com`)
-- Independent contact list (manual or synced from the client's Entra ID)
-- Isolated ticket queue — end users only see their own organization's tickets
-
-<Info>
-  Portal configuration is managed within each client's context. Switch to the client, then go to **PSA → Support Portal** (or click the **Support Portal** tile on the main Settings page) to customize.
-</Info>
+There is one support portal for your MSP, not one per client. Every client company's contacts sign in to the same branded portal and see only their own company's tickets. Branding, the custom domain and Microsoft sign-in are set once under **PSA → Support Portal** in your MSP organization. See [Customer Portal](/psa/portal).
 
 ## Ending MSP management
 

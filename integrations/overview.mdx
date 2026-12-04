@@ -39,10 +39,10 @@ Regentra integrates with the tools MSPs already use. Each integration runs at th
     Workforce coverage and phishing-simulation evidence.
   </Card>
   <Card title="GitHub" icon="github" href="/integrations/github">
-    Change-management evidence from repository activity.
+    Stores and validates a GitHub token. Evidence collection from GitHub is not available yet.
   </Card>
   <Card title="Jira" icon="ticket" href="/integrations/jira">
-    Issue tracking integration for change management.
+    Stores and validates a Jira Cloud API token. Evidence collection from Jira is not available yet.
   </Card>
   <Card title="Stripe" icon="credit-card" href="/integrations/stripe">
     Per-org PSA invoicing and platform subscription billing.
@@ -51,7 +51,7 @@ Regentra integrates with the tools MSPs already use. Each integration runs at th
     Explicit customer linking, invoice delivery/import, products, payment reconciliation and change review.
   </Card>
   <Card title="Zoho Books" icon="book" href="/integrations/zoho-books">
-    Customer and open-invoice import, mapped invoice delivery, products and payments where enabled.
+    Customer and open-invoice import, mapped invoice delivery, products and payments.
   </Card>
   <Card title="Xero" icon="book" href="/integrations/xero">
     Accounting contacts, mapped invoices and payment reconciliation.
@@ -60,18 +60,23 @@ Regentra integrates with the tools MSPs already use. Each integration runs at th
     Card and ACH collection through your accounting system or direct invoice sending, with payment notifications and reconciliation.
   </Card>
   <Card title="Microsoft Teams — Chat Bridge" icon="comments" href="/integrations/teams-chat-bridge">
-    Bidirectional bridge between Teams chats and PSA tickets.
+    In private testing, not yet available to connect: a two-way bridge between Teams chats and PSA tickets.
   </Card>
   <Card title="Regentra Bot — Teams" icon="robot" href="/integrations/regentra-bot">
-    Compliance + ticket commands inside Teams.
+    Clients open and follow support tickets from a Teams chat.
+  </Card>
+  <Card title="Twilio SMS" icon="message" href="/integrations/twilio-sms">
+    Coming soon: customers text your Twilio number to open and update tickets. Not available to connect yet.
+  </Card>
+  <Card title="AWS & Google Cloud" icon="cloud" href="/integrations/aws-gcp">
+    Read-only compliance evidence from your cloud accounts, collected every 6 hours.
   </Card>
 </CardGroup>
 
 <Note>
-  AWS and GCP **evidence collection** runs on a separate code path from the
-  Settings → Integrations card list — it's configured under
-  **Compliance → Settings → Evidence Collection**. The cards above are the
-  ones surfaced on the per-org Integrations page.
+  AWS and Google Cloud are not cards on the Integrations page. Set them up
+  on the **Evidence Collection** settings page, as described in
+  [AWS & Google Cloud](/integrations/aws-gcp).
 </Note>
 
 ## Payment processor roles
@@ -82,7 +87,7 @@ Regentra keeps at most one **payment processor** and one **accounting sync** act
 
 Each integration stores encrypted credentials at the organization level. Regentra uses **AES-256-GCM** encryption for all stored secrets (API keys, OAuth tokens, client secrets). Credentials are decrypted only at the moment of use and never logged.
 
-Integrations sync data on a schedule (typically every 6 hours) and can also be triggered manually. Some integrations support real-time updates via webhooks.
+Each integration syncs on its own schedule, given in its guide, and most can also be triggered manually. Some integrations support real-time updates via webhooks.
 
 ## Connecting an integration
 

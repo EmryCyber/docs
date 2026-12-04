@@ -162,6 +162,8 @@ QuickBooks and Zoho Books can hold collection and accounting roles. Stripe/AP ca
 - **Payments** — created automatically for settled Stripe or direct Alternative Payments collections and the Mark Paid manual action. AP collection through its own QuickBooks connection posts to QuickBooks through AP instead.
 - **Voids** — propagated to QB invoice voids.
 - **Credit Memos** — created via the **Issue Credit Memo** button on PAID/VOID invoices.
+- **Discounts** — a discount line from a quote reaches QuickBooks as a discount line when the QuickBooks company accepts discounts.
+- **Issue date** — the [invoice issue date](/psa/invoices-quotes#invoice-issue-date) you choose is sent as the QuickBooks transaction date.
 
 ### QuickBooks → Regentra
 
@@ -173,11 +175,15 @@ QuickBooks and Zoho Books can hold collection and accounting roles. Stripe/AP ca
 
 The Products card supports an explicit item sync, product-master selection and a review queue for conflicting changes. **Keep products in step with QuickBooks every hour** is off until enabled. Using a product's linked accounting item on invoice lines is another opt-in; existing default-item mapping continues otherwise.
 
+To create missing QuickBooks items from your Regentra products, use [Publish products to QuickBooks](/psa/service-catalog#publish-products-to-quickbooks). It is off until an integration administrator approves a preview.
+
 **Import invoices created in QuickBooks** is off by default. Once enabled, new provider-created invoices can be linked/imported; use the explicit backfill for older invoices and continue partial runs as instructed. Unmatched customers need linking rather than a second invoice pushed back into QuickBooks.
 
 Voids and deletions from the books enter an administrator review queue. Apply or dismiss them after checking local payments. Switching QuickBooks companies clears old accounting identities; review links and mappings before sending into the new company.
 
 **Also send monthly agreement invoices** is separate from the main auto-push option and applies from its enablement cutover. Reviewed invoices wait for approval and release. See [Invoices](/psa/invoices-quotes).
+
+**Email via QuickBooks** on a draft marks the invoice sent and completes the same follow-up steps as **Send**. It is not offered for a draft that Stripe collects or that Alternative Payments sends itself: QuickBooks' copy of such an invoice has no way to pay, so use **Send** to email the payable invoice once. A sent invoice can still be emailed through QuickBooks as a copy.
 
 ## Troubleshooting
 

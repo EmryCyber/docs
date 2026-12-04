@@ -1,0 +1,134 @@
+---
+title: "November 2026 Release Notes"
+sidebarTitle: "November 2026 release"
+description: "Everything that shipped in Regentra during November 2026: gap assessments, proposals, ticket email recipients and acknowledgments, invoicing, agreements, compliance evidence from tickets, policy uploads, calendar sync and integrations."
+---
+
+November connected ticket work to compliance, added gap assessments for every framework, and reworked much of invoicing. This page rounds up the month's releases, grouped by area. For dated changes and anything you need to do, see the [Changelog](/changelog).
+
+<Note>
+  **Things to check after this release**
+
+  - **Invoice PDFs:** formatting changes apply to every invoice rendered from now on, including new downloads of older invoices. Amounts, taxes and line order are unchanged. Preview an invoice in your layout before your next batch.
+  - **Shared ticket emails:** an email that goes to more than the requester now carries a **View Ticket** link that asks for the recipient's address and a one-time code. Emails to the requester alone are unchanged.
+  - **Contacts:** Microsoft 365 contacts that were hidden because of their license type are visible again. Contacts you hid yourself stay hidden.
+  - **Framework requirements:** PCI DSS gained four requirement rows, SOC 2 CC6.5 changed its control mapping, and adopted policies may show template update banners. A PCI DSS or SOC 2 coverage figure can move in either direction.
+  - **SLA reporting:** a ticket a technician logs no longer needs a first response, so SLA percentages count those tickets on resolution alone from November 6.
+  - **Zoho Books:** the Zoho Books card is now shown to every organization under Settings → Integrations → Accounting.
+</Note>
+
+Ticket acknowledgment emails, the portal Knowledge Base, one invoice a month, annual lines billed in full, QuickBooks product publishing, sharing ticket work or posture reports with clients, and incident response targets are all off until you turn them on. Availability also depends on your products, role and connected providers.
+
+## Ticketing
+
+- **Recipients on ticket email**: public replies and resolve/close messages support several To and CC recipients and a per-message BCC. The **People on this ticket** card holds the saved To/CC recipients, and the reply box shows one line saying who will be emailed.
+- **Shared ticket link**: recipients other than the requester can open the ticket with a one-time code, read the public conversation, reply and attach files.
+- **Ticket acknowledgment email** (opt-in): one "We received your request" email per new ticket, with an optional message of your own. Only verified senders are acknowledged.
+- **Customer satisfaction survey settings**: when to ask, how often, a sample rate, a per-contact limit, the built-in survey or a link to your own, and a closure message.
+- **Attachments**: saved emails (`.eml`, `.msg`) are accepted, files a browser labels incorrectly are no longer refused, and a file dropped on the reply box appears as a link and in the Attachments card.
+- **Bulk company**: **Set company…** in the ticket list changes up to 100 selected tickets at once.
+- **Automation rules**: AND/OR condition groups, shown by group in the rule list, run logs, dry run and the ticket's Automation activity card. A condition with no value is now refused instead of silently stopping the rule.
+- **Routing fixes**: round robin stays even when tickets are routed at the same moment; a group can be edited after its overflow group or next tier is retired; bulk moves keep the assignee on resolved and closed tickets; the background check reaches tickets it previously missed.
+- **Fixes**: the @mention picker opens reliably and accepts accented names, apostrophes and hyphens; the sidebar badge no longer counts resolved and closed tickets; description and notes fields stay readable and can be resized.
+
+[Tickets](/psa/tickets) · [Ticket settings](/settings/tickets) · [Ticket routing](/psa/ticket-routing) · [Automations](/psa/automations-and-ai)
+
+## Service levels
+
+- **Technician-logged tickets** need no first response. Their response target is recorded as met at creation and only resolution is timed. Earlier tickets and recorded breaches are unchanged.
+- **Proposal tickets** are planned project work and carry no customer SLA.
+
+[SLA policies](/psa/sla-policies)
+
+## Tickets and compliance
+
+- **Declare an incident from a ticket**, or record a security event as **Not an incident** with an outcome and a note.
+- **Severity from recorded factors**: incident severity is derived from functional impact, data impact, recoverability and asset criticality, with a rationale and an optional recorded override.
+- **Ticket types as evidence**: tie a ticket type to compliance controls, add 18 suggested types, and require fields or an approval before an evidence ticket is resolved. Control pages show a **Ticket work** card.
+- **Incident response targets** (opt-in): your own contain, resolve and triage targets by severity, with optional bell alerts.
+- **Declared Incidents** list and the **Security Evidence** report for one client company and a period.
+- **Sharing with clients** (opt-in, MSPs): show your ticket work as evidence on a managed client's controls, and schedule a monthly compliance posture report to a client's contacts.
+
+[Incidents](/compliance/incidents) · [Tickets](/psa/tickets#security-events-and-incidents) · [PSA reports](/psa/reports#security-evidence-report)
+
+## Compliance
+
+- **Gap assessments for all 13 frameworks**: a requirement-by-requirement worksheet with objectives, plain-language questions, evidence, a PDF report and plan-of-action CSV, remediation tickets, reassessment and a before-and-after comparison. CMMC adds the Level 2 score, the SSP rule and POA&M eligibility. Assess a client, a prospect or your own organization, and send the assessment to people at the assessed company to answer.
+- **Policies**: a searchable **Policy Library** in the New Policy dialog; Word and PDF upload from the dialog, the Canonical Library, checklist items and a policy's own page; a **Control mapping** card to add or remove framework references and control links at any time; an option to hide framework references on the document.
+- **Policy fixes**: **Publish Version** and in-place template updates no longer fail on a version number that was already used; the editor keeps spacing between formatted runs and the first number of an ordered list; review highlights no longer alter the policy's text.
+- **Check your scope**: answer questions about your data and regulators to get recommended frameworks and profiles.
+- **Control exceptions**: record an exception, a compensating control or a not-applicable decision with a justification and expiry. Setting a control to Not Applicable now records a reason.
+- **Evidence freshness**: control pages show when evidence is expiring or expired, and new manual evidence takes a shorter default expiry where a framework requires it.
+- **Audit samples**: define and lock an audit population of tickets or incidents, draw a random or picked sample, and share it with the auditor.
+- **Questionnaires**: import questions from CSV or Excel and reuse approved answers from an answer library.
+- **Risk assessments**: assessments update framework evidence within about a minute, safeguards show the controls behind them and are labeled Required or Addressable, and **Download PDF** produces a formatted report. Aligned to HHS SRA Tool v3.7; Low × Moderate is now rated Moderate for new findings.
+- **Compliance content**: control-page templates outside HIPAA use framework-neutral wording; framework checklists list required documents only; requirement wording was corrected against primary sources across nine frameworks; PCI DSS has four added rows (267 in total); 17 HIPAA rows are marked covered-entity only; eight dead reference links were replaced.
+- **Entra evidence**: four signals that Microsoft Graph had been rejecting are collected again, throttling is honored, and a missing service principal shows an actionable message in Evidence Collection settings.
+
+[Gap assessments](/compliance/gap-assessments) · [Policies](/compliance/policies) · [Controls](/compliance/controls) · [Risk assessment](/compliance/risk-assessment)
+
+## Invoicing and quotes
+
+- **Proposals**: fixed-price offers that the client accepts online, creating a populated technician ticket and, on completion, an invoice draft.
+- **Invoice issue date**: choose or backdate the issue day; terms count from it and connected providers receive it.
+- **Payment reminders**: send a manual reminder for a sent, unpaid invoice from the invoice page.
+- **Simple template**: a new PDF layout in the arrangement of a Stripe invoice.
+- **PDF formatting**: three review passes across every template fixed page breaks, stranded totals, hyphenation, the Classic layout's borders and the details lost on an approved invoice's PDF.
+- **Draft corrections**: change or refresh a line's product on an unreleased draft; a draft whose provider push is uncertain is held instead of being deleted.
+- **Quotes**: **Add discount**, **Revise** and **Duplicate**; sending a revision can withdraw the original; the quote's creator is emailed when a customer accepts or declines; accepted quote links no longer expire.
+- **Unit prices to four decimals**, with totals still in cents. Price fields show two decimals.
+- **Products**: an optional customer-facing name for invoices, and internal Vendor and Vendor SKU fields.
+
+[Invoices & quotes](/psa/invoices-quotes) · [Proposals](/psa/proposals) · [Invoice settings](/settings/invoices) · [Products](/psa/service-catalog)
+
+## Agreements and time
+
+- **One invoice a month** (opt-in per agreement): approved time is billed on the agreement's own invoice with its recurring charges.
+- **Annual lines billed in full** (opt-in per line): give an annual line a renewal date to bill the whole amount once a year instead of one twelfth a month.
+- **Create drafts early**: a billing schedule can create its draft up to 14 days ahead while keeping the selected day for the service month and due date.
+- **Agreement on logged time**: the Log Time form shows the customer's default agreement and offers **No agreement**; **Change agreement** in Ready to Bill moves unbilled time to another agreement.
+- **Ready to Bill** marks time from earlier months and shows which groups go on the next automatic invoice.
+- **Currency**: an agreement's invoice is written in the agreement's currency.
+
+[Projects & agreements](/psa/projects-agreements) · [Time tracking](/psa/time-tracking)
+
+## Calendar, Knowledge Base and networks
+
+- **Outlook sync in both directions**: Outlook events appear in Regentra as read-only entries, and changes made in Outlook to Regentra appointments are brought back. **Sync Outlook** syncs on demand.
+- **Technician availability** in the booking form, **emailed invitations** when Outlook is not connected, and **upcoming appointments** on the customer's portal ticket.
+- **Knowledge Base on the portal** (opt-in): contacts read published Global articles and the Customer articles assigned to their own company. A client's folder assigns its Customer articles to that client.
+- **Hudu article import**: bring Hudu Knowledge Base articles and folders in, matched to clients through your Hudu company mappings.
+- **Network diagrams**: upload Visio, draw.io, PDF, image and CAD files for a client or a network.
+- **Search**: retrieval for AI reply drafts now uses full-text search inside Regentra's own database.
+
+[Calendar](/psa/calendar) · [Knowledge Base](/psa/knowledge-base) · [Networks](/psa/networks) · [Portal](/psa/portal)
+
+## Integrations
+
+- **Zoho Books** is open to every organization, with fixes to the payment poll, invoice push, customer sync and reconnect.
+- **QuickBooks product publishing** (opt-in): publish Regentra products to QuickBooks so invoice lines use the matching item. Quote discounts reach QuickBooks as a discount line.
+- **Email via QuickBooks** now completes the same follow-up steps as **Send**, and is refused for a draft that Stripe or Alternative Payments collects, so a customer is not emailed an invoice they cannot pay.
+- **Microsoft 365 contacts** are visible unless you hide them.
+- **Level**: alert tickets find their company through the device when its group is not mapped yet, and unmapped groups are listed with suggested matches.
+- **Teams app**: a "New reply on ticket" notice for the ticket's contact, sign-in that renews on expiry, clearer errors, and support for Outlook and Microsoft 365 hosts.
+- **Support mailbox**: disconnecting keeps your mailbox settings for reconnecting to the same tenant, the two actions are labeled **Disconnect and release mailbox** and **Remove connection and forget saved settings**, and email settings are configured only in the organization you are signed in to.
+
+[Integrations](/integrations/overview) · [QuickBooks](/integrations/quickbooks) · [Zoho Books](/integrations/zoho-books) · [Email](/settings/email)
+
+## MSP management and billing
+
+- **Needs Attention** and **Compliance Portfolio** pages across the clients you manage.
+- **Former clients**: after management ends, the former MSP's company page shows the Microsoft 365 connection as cut off, and its feeds into the client stop.
+- **Trial banner**: any user can close it; a line returns only when it has something new to say.
+- **Getting started**: the guide no longer reappears after a Microsoft 365 reconnect. Bring it back from **Settings → Timezone & Onboarding** if you want it.
+
+[MSP overview](/msp/overview) · [Managing clients](/msp/clients) · [Billing](/msp/billing)
+
+## Sign-in and security
+
+- **MFA setup**: a pending authenticator QR code is shown again only to the session that first saw it. If you return in a new session before entering the code, scan the new QR code.
+- **MFA requirement changes** take effect when a user next switches client, returns to the MSP or finishes onboarding, not only at the next background check.
+- **Dependency and runtime updates** kept the production runtime patched throughout the month.
+- **Public API**: time logged on a proposal ticket through the API is non-billable, and validation errors are easier to read.
+
+[MFA](/settings/mfa) · [Sessions](/settings/sessions) · [Public API](/settings/public-api)

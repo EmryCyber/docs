@@ -49,7 +49,7 @@ When creating an [Invoice](/psa/invoices-quotes), optionally link a Service Agre
 Each agreement is built from individual line items rather than a single flat monthly fee. For each line item you set a description, quantity, unit price, and **billing cadence**:
 
 - **Monthly** — recurs every billing cycle.
-- **Annual** — an annual-priced line with a monthly equivalent used in the rollup and monthly billing; it does not create a separate anniversary-charge scheduler.
+- **Annual** — by default, **Monthly, 1/12 on each invoice**: one twelfth of the annual price is billed each month. Choose **Once a year, in full** and set a renewal date to bill the whole amount once, on the invoice whose period reaches that date. The date then moves on a year; voiding that invoice moves it back.
 - **One-time** — bills exactly once. After it's charged on an invoice, its cadence can no longer be changed.
 
 Line items can be picked from your [Service Catalog](/psa/service-catalog) — which pre-fills the description and price — or entered as a custom description. The agreement shows a running rollup of monthly, annual, and one-time totals, plus an **effective monthly** figure that combines them for easy comparison across agreements.
@@ -66,9 +66,23 @@ Pause or cancel stops future automatic billing while the agreement is inactive. 
 
 ### Monthly billing and schedules
 
-The normal monthly run bills only periods inside an active agreement's effective/end dates and only the recurring amount still unbilled for that month. An annual line's monthly equivalent contributes to the monthly billing calculation; its annual label is not a separate yearly charge scheduler.
+The normal monthly run bills only periods inside an active agreement's effective/end dates and only the recurring amount still unbilled for that month. An annual line billed monthly contributes one twelfth to each month; an annual line set to bill once a year contributes nothing between renewals.
 
 An optional agreement billing schedule supports a day or weekday, service-month selection and due terms, including advance billing. It queues drafts rather than emailing or charging customers. Enabling it does not create a historical catch-up batch. [Review and release](/psa/invoices-quotes#review-and-release) and the selected accounting integration's opt-in delivery settings still apply.
+
+A custom schedule can also **create its draft early**, up to 14 days before the day its rule selects, so you have time to review it. The selected day still sets the service month and the due date, and the invoice prints the schedule's own terms (for example "Due upon receipt") rather than counting from the day the draft was created.
+
+Invoices are written in the agreement's currency. New agreements bill their lines in the order you entered them; agreements created before the November 2026 release keep their earlier line order.
+
+### One invoice a month
+
+Tick **One invoice a month: put approved time on this invoice** on an agreement to bill its approved, unbilled time on the agreement's own invoice with its recurring charges. It is off on every agreement until you turn it on.
+
+- The first invoice after you turn it on picks up all approved, unbilled time on the agreement, including earlier months, up to 1,000 entries per invoice (oldest first).
+- For an agreement with a billing schedule, the first-of-month run no longer creates a separate time-only invoice while the schedule has a coming invoice.
+- In [Ready to Bill](/psa/time-tracking#billing-review-ready-to-bill), such a group shows **Goes on the next invoice** with its date, and its button reads **Bill now** if you prefer not to wait.
+
+Set what new agreements start with under [Settings → Tickets → Billing](/settings/tickets#one-invoice-a-month-on-new-agreements).
 
 ### Import recurring items
 
@@ -82,7 +96,7 @@ Upload the signed Statement of Work, contract, or other supporting document dire
 
 A company can have one of its agreements marked as its **default agreement**. When a technician logs billable time without explicitly picking a Service Agreement, Regentra resolves the rate through the ticket or project's company and, if the company has a default agreement set, uses its hourly rate automatically.
 
-Set or clear a company's default from the agreement's detail page ("Make default for `<company>`"). Explicitly choosing a different agreement on a time entry always wins over the default.
+Set or clear a company's default from the agreement's detail page ("Make default for `<company>`"). Explicitly choosing a different agreement on a time entry always wins over the default. The Log Time form shows the default under **Service agreement** and offers **No agreement** when the work should not be billed under it.
 
 <Warning>
   If a company's default agreement is Paused, Cancelled, or Expired, time entries simply won't pick up a rate from it — there's no error or warning at the point of logging time. Review a company's default agreement status if unbilled time is showing up at $0 unexpectedly.

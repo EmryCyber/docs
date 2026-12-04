@@ -1,0 +1,99 @@
+---
+title: "Gap Assessments"
+description: "Assess a client, a prospect or your own organization against a framework requirement by requirement, then report, remediate and reassess."
+---
+
+A gap assessment is a requirement-by-requirement worksheet for one framework. Use it to run an on-site or remote assessment, present the findings, turn the gaps into work, and show the before and after once the work is done.
+
+Gap assessments are available for all 13 frameworks Regentra ships. Custom frameworks are not assessed here.
+
+<Note>
+  A gap assessment is a record of what an assessor found. Saving a finding does not change any control's status, your framework coverage or your compliance score. [Gap Analysis](/compliance/gap-analysis) remains the live view of your control implementation.
+</Note>
+
+## Where to find it
+
+| You are | Open |
+| --- | --- |
+| A compliance customer assessing your own organization | **Compliance → Gap Assessment** |
+| An MSP assessing a client company or a prospect | **MSP → Gap Assessments** |
+
+An MSP needs the Compliance module to run gap assessments. A prospect does not need a company record: name the prospect when you start the assessment.
+
+## The workflow
+
+<Steps>
+  <Step title="Assess">
+    Start an assessment and choose the framework. Each requirement shows its objectives with what to examine, who to interview and what to test, plus a plain-language question. Mark each objective or requirement **Met**, **Not met** or **N/A**, and add notes and a plan of action.
+  </Step>
+  <Step title="Present">
+    Download the PDF report, with the assessed company on the cover and your organization as preparer, and the plan-of-action CSV.
+  </Step>
+  <Step title="Copy to the client">
+    After the company becomes a compliance client you manage, copy the assessment into that client's workspace. The copy is a button you press, it happens once, and it is available only for a client you manage now.
+  </Step>
+  <Step title="Fix">
+    In the client's workspace the worksheet links to the Frameworks page to adopt the framework, then shows each requirement's controls and their status. Create remediation tickets for the gaps.
+  </Step>
+  <Step title="Reassess">
+    A completed assessment can start a reassessment from its findings.
+  </Step>
+  <Step title="Show before and after">
+    The reassessment's worksheet and the first page of its report compare it with the earlier assessment: gaps closed, still open, slipped and first found.
+  </Step>
+</Steps>
+
+## How findings are decided
+
+Once any objective of a requirement is answered, the objectives decide the finding: one **Not met** objective makes the requirement Not met; all objectives answered makes it Met, or N/A when every objective is N/A. With no objective answered, your mark for the whole requirement stands.
+
+The readiness percentage counts only binding requirements. Recommended rows and requirements from a proposed rule, such as the proposed HIPAA Security Rule changes, are assessed and listed separately and never count toward the percentage or the outcome.
+
+### CMMC scoring
+
+CMMC assessments use the objectives of NIST SP 800-171A word for word, and add the rules of 32 CFR Part 170:
+
+- **Level 2 score.** The score starts at 110 and subtracts the point value (5, 3 or 1) of each requirement that is Not met.
+- **System security plan.** While the SSP requirement is Not met, the summary shows no score.
+- **POA&M eligibility.** The summary shows whether the open items could be placed on a plan of action and milestones. Level 1 allows none.
+- **Conditional status.** A Level 2 assessment is Conditional when the score is at least 88 and every open item is POA&M-eligible, with a 180-day close-out counted from the Conditional status date.
+
+Other frameworks are assessed requirement by requirement and summarized as counts and a readiness percentage.
+
+## Evidence
+
+Attach a file, a written reference (for example "Entra admin center > Users, exported 20 Nov") or both to a requirement or to one of its objectives. Under **Assessment details and scope**, choose whether evidence is required for Met findings, Not met findings, both, or neither (the default). An assessment cannot be completed while a finding that needs evidence has none.
+
+Files can be up to 5 MB each, with at most 30 pieces of evidence on a requirement. This evidence belongs to the assessment only; it is separate from the evidence on your compliance controls.
+
+## Send to people to fill out
+
+A manager can invite people at the assessed company to answer the assessment themselves and attach evidence while the assessor works on the same assessment.
+
+1. On the worksheet, open **Send to people to fill out**.
+2. Add email addresses by typing, pasting several at once, or picking the company's contacts. Up to ten people can be sent to at a time, and 25 per assessment.
+3. Choose the sections they should see, add an optional note and send.
+
+Each person receives their own link. They sign in with a one-time code emailed to the invited address, and their answers and evidence are saved as they go. The link works for 30 days from when it was last sent; **Send a new link** gives another 30 days, and you can revoke a link at any time without losing what was answered.
+
+## Remediation tickets
+
+On a requirement found Not met, **Create a ticket** opens a PSA ticket linked to the assessment. **Create a ticket for each** in the summary does this for every gap that has no ticket in progress, up to 50 at a time. This requires the PSA module.
+
+The ticket carries the requirement, the objectives not met, your notes and plan of action, and a link back to the worksheet. When a ticket is resolved after the finding was last saved, the requirement is flagged **Ticket resolved: re-check**. Regentra never changes a finding for you: check the requirement and save the finding again.
+
+## Who can do what
+
+| Action | Roles |
+| --- | --- |
+| Start an assessment or reassessment of a client or prospect; record findings and details | MSP technicians and managers |
+| Complete, reopen, delete, change the company, copy to a client | Managers |
+| Send the assessment to people at the assessed company | Managers |
+
+A client's or prospect's assessment held in your MSP organization is visible only to the people who may work on it.
+
+## Related
+
+- [Gap Analysis](/compliance/gap-analysis) for the live view of control implementation
+- [Frameworks](/compliance/frameworks) to adopt the framework you assessed
+- [Risk Assessment](/compliance/risk-assessment) for security risk assessments

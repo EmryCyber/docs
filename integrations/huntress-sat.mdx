@@ -36,7 +36,7 @@ maps to the incident-reporting control, not to anti-malware tooling.
 
 The Huntress API Client must grant exactly these five read-only scopes.
 If any is missing, the token call returns `invalid_scope` and Regentra
-flags the credential as **Auth Failed** until you reissue it.
+flags the credential as **Background sync failed — authentication** until you reissue it.
 
 | Scope | What it unlocks in Regentra |
 | --- | --- |
@@ -233,7 +233,7 @@ per-org rather than rolling them out globally.
     parents). Copy one of the listed account IDs, paste it into the
     **Account ID** field, and Test again.
   </Accordion>
-  <Accordion title="Last Sync shows 'Auth Failed' but credentials look right">
+  <Accordion title="The card shows 'Background sync failed — authentication' but credentials look right">
     The Client Secret was probably rotated in Huntress and the old
     value is still in Regentra. Paste the new secret, Test, then Save.
     The 24-hour backoff clears on the next successful sync.

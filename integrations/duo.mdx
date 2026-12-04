@@ -216,7 +216,7 @@ Two consequences worth knowing:
 
 If a sync fails with a 401-range error, missing-permission error, or a
 clock-skew error (`40103` / `40104`), Regentra flags the credential as
-**Auth Failed** and **skips it on subsequent scheduled runs for 24
+**Background sync failed — authentication** and **skips it on subsequent scheduled runs for 24
 hours**. Rationale: a revoked Secret key, a clock-skew problem, or a
 removed permission produces persistent failures, and we do not want the
 scheduled sync to keep burning your Duo API budget on a known-broken
@@ -290,7 +290,7 @@ per-org.
     nothing else, and the credentials must come from an Admin API
     application.
   </Accordion>
-  <Accordion title="Last Sync shows 'Auth Failed' after rotating the Secret key">
+  <Accordion title="The card shows 'Background sync failed — authentication' after rotating the Secret key">
     Paste the new Secret key, click **Test Connection**, then **Save**.
     The 24-hour backoff clears on the next successful sync — you do
     not need to wait the full 24 hours.

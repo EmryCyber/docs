@@ -6,11 +6,136 @@ rss: true
 
 What's shipped in Regentra, newest first. Entries group related releases by date or period, with monthly summaries for earlier releases. Use the filters to show only the areas you care about.
 
-Every entry starts with anything you need to do, or anything that now looks different, and then lists what's **New**, **Improved** and **Fixed**. For a monthly overview, see [October 2026 release notes](/releases/october-2026) or [September 2026 release notes](/releases/september-2026).
+Every entry starts with anything you need to do, or anything that now looks different, and then lists what's **New**, **Improved** and **Fixed**. For a monthly overview, see the [November 2026](/releases/november-2026), [October 2026](/releases/october-2026) or [September 2026](/releases/september-2026) release notes.
 
 <Info>
   Want product news without the marketing emails? In **My account → Notifications**, choose **Changelog only**. You can also follow this page's RSS feed.
 </Info>
+
+<Update label="November 26, 2026" description="November 22–26: gap assessments for every framework, one invoice a month, ticket acknowledgment email, policy library" tags={["PSA", "Compliance", "Billing"]}>
+  **What to review**
+
+  - **Framework requirements:** PCI DSS gained four requirement rows (3.7.9, 9.4.5.1, 9.5.1.2.1 and 10.4.2.1) and SOC 2 CC6.5 dropped one of its mapped controls. A PCI DSS coverage percentage or the CC6.5 status can move in either direction. 17 HIPAA rows are now marked covered-entity only.
+  - **Ticket badge:** the sidebar ticket badge and **New!** ribbon no longer count resolved or closed tickets, so the number drops for most technicians.
+  - **Opt-in features:** the ticket acknowledgment email and One invoice a month are off until you turn them on.
+
+  ### New
+
+  - **Gap assessments:** assess a client, a prospect or your own organization against any of the 13 frameworks, requirement by requirement, with objectives, plain-language questions and evidence. Download the report and plan-of-action CSV, create remediation tickets, reassess and compare before and after. CMMC adds the Level 2 score and POA&M eligibility. [Gap assessments](/compliance/gap-assessments)
+  - **Send an assessment to the client:** invite people at the assessed company to answer and attach evidence through their own link and a one-time code. [Send to people to fill out](/compliance/gap-assessments#send-to-people-to-fill-out)
+  - **One invoice a month:** put an agreement's approved time on its own invoice with its recurring charges. [Agreements](/psa/projects-agreements#one-invoice-a-month)
+  - **Ticket acknowledgment email:** tell a requester their ticket was opened, with its number, a link and an optional message. [Ticket settings](/settings/tickets#ticket-acknowledgment-email)
+  - **Policy library and uploads:** a searchable Policy Library in the New Policy dialog, document upload from more places, and removing or hiding framework references on a policy. [Policies](/compliance/policies#bringing-your-own-policies)
+  - **Saved emails as attachments:** `.eml` and `.msg` files are accepted on tickets and kept from inbound email. [Attachments](/psa/tickets#attachments)
+
+  ### Improved
+
+  - A file dropped on the reply box is added as a download link and listed in the ticket's Attachments card.
+  - Files that a browser labels incorrectly, such as a Windows `.zip` or a `.csv` on a PC with Excel, are no longer refused.
+
+  ### Fixed
+
+  - The @mention picker opens when the technician list loads after the reply box, and accepts accented names, apostrophes and hyphens.
+  - Unit price fields on agreements and quotes keep two decimals ("6.60", not "6.6").
+</Update>
+
+<Update label="November 21, 2026" description="November 17–21: portal Knowledge Base, policy uploads, the Simple invoice template, condition groups and calendar invitations" tags={["PSA", "Compliance", "Billing", "Integrations", "Security", "Account"]}>
+  **What to review**
+
+  - **Invoice PDFs:** formatting fixes apply to every invoice rendered from now on, including new downloads of older invoices. No amount, line or total changes. Only **Monthly** and **Annual** cadence labels print, and a date typed on a line prints under it.
+  - **MFA setup:** a pending authenticator QR code is re-shown only to the session that first saw it. If you scanned a code but did not finish, scan the new one.
+  - **Portal Knowledge Base:** it is off until you turn it on under **PSA → Support Portal**. Articles filed in a client's folder earlier are not assigned to that client automatically; use **Assign them to the folder's client**.
+
+  ### New
+
+  - **Knowledge Base on the support portal:** contacts read published Global articles and the Customer articles assigned to their own company. [Portal-facing KB](/psa/knowledge-base#portal-facing-kb)
+  - **Hudu article import** and **network diagrams**. [Knowledge Base](/psa/knowledge-base#import-articles-from-hudu) · [Networks](/psa/networks#network-diagrams)
+  - **Bring your own policies:** upload Word or PDF documents, map a policy to controls at any time, and import content by CSV. [Policies](/compliance/policies#bringing-your-own-policies)
+  - **Simple invoice template**, in the arrangement of a Stripe invoice. [PDF layouts](/settings/invoices#pdf-layouts)
+  - **AND/OR condition groups** on automation rules. [Automations](/psa/automations-and-ai#how-to-create-an-automation-rule)
+  - **Calendar:** technician availability in the booking form, emailed invitations when Outlook is not connected, and upcoming appointments on the portal ticket. [Calendar](/psa/calendar)
+  - **Teams app:** a "New reply on ticket" notice, and support for Outlook and Microsoft 365. [Regentra Bot](/integrations/regentra-bot)
+  - **MSP pages:** Needs Attention and Compliance Portfolio. [MSP overview](/msp/overview#work-across-clients)
+
+  ### Improved
+
+  - Email Integration's two actions are now **Disconnect and release mailbox** and **Remove connection and forget saved settings**, with help text saying which mailbox types work. [Email](/settings/email)
+  - Policy review highlights no longer change the policy's text, and accepting a suggestion applies it only where the quoted text still matches.
+  - Retrieval for AI reply drafts uses full-text search inside Regentra's own database.
+
+  ### Fixed
+
+  - An approved invoice's PDF keeps the client's layout, PO, reference, memo, footer and schedule terms.
+  - Totals no longer print alone on a last page, and a paragraph-length row no longer splits across pages unnecessarily.
+  - **Publish Version** and in-place template updates no longer fail on a version number that was already used.
+  - A provider's definite refusal releases a draft invoice so it can be deleted, voided or sent elsewhere.
+  - Evidence collection sends a locale Microsoft Graph accepts, and a missing Entra service principal shows an actionable message.
+  - Eight dead reference links in control guidance and two policy templates were replaced.
+</Update>
+
+<Update label="November 16, 2026" description="November 9–16: ticket email recipients, incidents from tickets, proposals, Outlook sync and invoice dates" tags={["PSA", "Compliance", "Billing", "Integrations"]}>
+  **What to review**
+
+  - **Shared ticket emails:** an email sent to more than the requester now carries a **View Ticket** link that asks for the recipient's email address and a one-time code. Emails to the requester alone are unchanged.
+  - **Reply box:** saved To and CC recipients moved to the **People on this ticket** card in the ticket sidebar. The reply box shows one line with an **Edit** panel for a single message.
+  - **Opt-in features:** incident response targets, sharing ticket work with clients, annual lines billed in full, early drafts and QuickBooks product publishing do nothing until you configure them.
+
+  ### New
+
+  - **To, CC and BCC on ticket replies**, with saved defaults and a shared ticket link for the other recipients. [Email recipients](/psa/tickets#email-recipients)
+  - **Incidents from tickets:** declare an incident or record "Not an incident" on a ticket; severity is derived from recorded factors. [Incidents](/compliance/incidents#declare-an-incident-from-a-ticket)
+  - **Ticket work as compliance evidence**, the **Security Evidence** report and the **Declared Incidents** list. [Ticket settings](/settings/tickets#ticket-types-as-compliance-evidence) · [PSA reports](/psa/reports#security-evidence-report)
+  - **Proposals:** fixed-price offers that become a populated ticket and then an invoice draft. [Proposals](/psa/proposals)
+  - **Outlook events in Regentra:** inbound sync and **Sync Outlook**, with **View calendar** on the PSA dashboard. [Calendar](/psa/calendar#outlook-events-in-regentra)
+  - **Invoice issue date** and **payment reminders**. [Invoices](/psa/invoices-quotes#invoice-issue-date)
+  - **Agreements:** annual lines billed in full once a year, and schedules that create drafts up to 14 days early. [Agreements](/psa/projects-agreements#line-items)
+  - **Quotes:** Add discount, Revise and Duplicate, and an email to the creator when a customer decides. [Quotes](/psa/invoices-quotes#discounts-revisions-and-decisions)
+  - **Customer satisfaction survey settings.** [Ticket settings](/settings/tickets#customer-satisfaction-survey)
+  - **QuickBooks product publishing**, and internal Vendor and Vendor SKU fields on products. [Products](/psa/service-catalog#publish-products-to-quickbooks)
+  - **Compliance:** Check your scope, control exceptions with not-applicable reasons, evidence freshness, audit samples and a questionnaire answer library. [Controls](/compliance/controls#exceptions-and-not-applicable-reasons)
+
+  ### Improved
+
+  - The Log Time form shows the customer's default service agreement and offers **No agreement**; **Change agreement** in Ready to Bill moves unbilled time. [Time tracking](/psa/time-tracking#billing-review-ready-to-bill)
+  - Risk assessments update framework evidence within about a minute and download as a formatted PDF report. They follow HHS SRA Tool v3.7, and Low × Moderate is rated Moderate for new findings.
+  - Unit prices keep up to four decimals; an agreement's invoice is written in the agreement's currency; products can have a customer-facing name.
+  - **Email via QuickBooks** completes the same follow-up steps as **Send** and is refused for a draft that Stripe or Alternative Payments collects.
+
+  ### Fixed
+
+  - The Classic invoice no longer cuts long descriptions at 24 lines, prints even box lines and shows the schedule's own terms instead of "Net 1".
+  - Risk assessment findings save without every optional field filled, and the Risk Matrix tab agrees with stored ratings.
+</Update>
+
+<Update label="November 8, 2026" description="November 1–8: Zoho Books for everyone, visible contacts, SLA for technician-logged tickets, routing and Entra fixes" tags={["PSA", "Compliance", "Billing", "Integrations", "Account"]}>
+  **What to review**
+
+  - **Zoho Books:** its card is now shown to every organization under **Settings → Integrations → Accounting**. Nothing is pushed until you connect and send.
+  - **Contacts:** Microsoft 365 contacts hidden because of their license type are visible again. Contacts you hid yourself stay hidden. [Contacts](/psa/companies-contacts#organization--relationships)
+  - **SLA percentages:** from November 6, a ticket a technician logs needs no first response and is scored on resolution alone. Earlier tickets and recorded breaches are unchanged. [SLA policies](/psa/sla-policies#what-slas-track)
+  - **Policy templates:** adopted policies can show update banners after a full review of the policy library. Adopting an update is your choice.
+
+  ### New
+
+  - **Zoho Books for every organization.** [Zoho Books](/integrations/zoho-books)
+  - **Set company…** on selected tickets in the ticket list. [Tickets](/psa/tickets#filtering-and-search)
+  - **Close the trial banner** with its X. [Billing](/msp/billing#extending-your-trial)
+
+  ### Improved
+
+  - Level alert tickets find their company through the device when its Level group is not mapped, and unmapped groups are listed with suggested matches. [Level](/integrations/level-rmm)
+  - Entra reads honor Microsoft's throttling, and the identity and compliance syncs moved off the evidence run's schedule. [Microsoft Entra](/integrations/microsoft-entra#sync-frequency)
+  - Control-page templates outside HIPAA use framework-neutral wording, and framework checklists list required documents only.
+  - Description and notes fields stay readable and can be resized.
+
+  ### Fixed
+
+  - Round robin stays even when tickets are routed at the same moment; a group can be edited after its overflow group or next tier is retired; a bulk move keeps the assignee on resolved and closed tickets.
+  - Four Entra evidence signals that Microsoft Graph had been rejecting are collected again.
+  - Getting started no longer reappears after a Microsoft 365 reconnect, and disconnecting keeps your mailbox settings for the same tenant.
+  - A support mailbox can no longer be configured on the wrong organization while working in another context.
+  - Zoho Books: the payment poll no longer stalls after a throttle, part payments on overdue invoices are recorded, and reconnecting no longer turns product sending off.
+</Update>
 
 <Update label="October 30, 2026" description="Invoice designs, quote previews and Regentra PDFs in Alternative Payments" tags={["PSA", "Billing", "Integrations", "Branding", "Account"]}>
   **What to review**
@@ -206,7 +331,7 @@ Every entry starts with anything you need to do, or anything that now looks diff
   **What looks different**
 
   - Customers no longer pick a priority on the portal. They say how urgent the issue is, and your technicians set the final priority. A customer can no longer raise a ticket to Critical.
-  - The Regentra bot in Teams now works only in one-to-one chats. In a channel or group chat it asks people to message it directly. For group conversations, use the [Teams Chat Bridge](/integrations/teams-chat-bridge). [Regentra bot](/integrations/regentra-bot)
+  - The Regentra bot in Teams now works only in one-to-one chats. In a channel or group chat it asks people to message it directly. For group conversations, the [Teams Chat Bridge](/integrations/teams-chat-bridge) is the intended route, but it is still in private testing and cannot be connected yet. [Regentra bot](/integrations/regentra-bot)
   - Adding an existing organization as a managed client now sends an approval request to that organization's admins.
 
   ### New

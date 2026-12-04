@@ -1,0 +1,26 @@
+---
+title: "Twilio SMS"
+description: "Coming soon: let customers text a phone number to open and update tickets, and reply to them by SMS."
+---
+
+<Warning>
+  Twilio SMS is not available to connect yet. Its card on **Settings → Integrations** shows **Coming Soon** and has no setup form. This page describes how SMS ticketing is designed to work so you can plan for it; nothing here can be configured today.
+</Warning>
+
+The Twilio SMS integration turns text messages into tickets. A customer texts your Twilio number, a ticket is created, and your technicians' replies go back to the customer as SMS.
+
+## What you will need
+
+- A Twilio account with an SMS-capable phone number. Twilio charges for the number and for messages under your own account.
+- The account's **Account SID** and **Auth Token**, and the phone number in international format, for example `+15551234567`.
+- Access to the number's messaging settings in the Twilio Console, where an inbound-message webhook is pointed at Regentra.
+
+## How it is designed to work
+
+- When a customer texts your Twilio number, a ticket is created automatically. The customer's phone number becomes the ticket contact.
+- A later text in the same conversation is added to the existing ticket as a reply. When the conversation has lapsed, a new ticket is created.
+- A text on a ticket that is Waiting on Customer, Resolved or Closed reopens it, within 30 minutes of the ticket's last update. After that, the text starts a new ticket.
+- Technician replies on an SMS ticket are sent to the customer as SMS.
+- Tickets from SMS can receive the [ticket acknowledgment email](/settings/tickets#ticket-acknowledgment-email) only when the contact has an email address.
+
+Other guides mention SMS as a ticket channel. Those statements apply once this integration can be connected.

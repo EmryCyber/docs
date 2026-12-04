@@ -10,16 +10,16 @@ Solutions for the most common issues encountered in Regentra. If your problem is
     The sidebar navigation caches the framework list. After adopting a new compliance framework, refresh the page or click away and back to the compliance section. The framework will appear in the sidebar after the page reloads.
   </Accordion>
 
-  <Accordion title="Tickets aren't showing in board view after filtering">
-    This is a known issue when filters are applied and then modified without clearing. Clear all filters first, then reapply the ones you need. The board view will reload with the correct results.
+  <Accordion title="Tickets aren't showing in board view">
+    The board shows up to 200 tickets and has no further pages. With no filters set it also leaves out Closed tickets; once you apply a filter, matching Closed tickets are included. If a ticket you expect is missing, narrow the filters so fewer than 200 match, or switch to the list view, which is paged.
   </Accordion>
 
   <Accordion title="SLA shows breached but I responded on time">
-    SLA timers run only during configured business hours. If your business hours or timezone are misconfigured, the SLA calculation may not match your expectations. Verify your business hours in **PSA → SLA Policies → [policy name]** and check the timezone in **Settings → Timezone & Display**.
+    SLA timers run only during configured business hours. If your business hours or timezone are misconfigured, the SLA calculation may not match your expectations. Verify your business hours in **PSA → SLA Policies → [policy name]** and check the timezone in **Settings → Timezone & Onboarding**.
   </Accordion>
 
   <Accordion title="Entra sync shows duplicate assets">
-    If you have both the Entra ID and Level.io RMM integrations enabled, devices may temporarily appear as duplicates after the first sync. Regentra deduplicates by matching serial number and hostname. Duplicates are merged automatically on the next sync cycle (Entra identity sync runs every 4 hours; Level.io runs every 6 hours), or you can trigger a manual sync from **Settings → Integrations**.
+    If you have both the Entra ID and Level.io RMM integrations enabled, devices may temporarily appear as duplicates after the first sync. Regentra matches devices within the same company by serial number, or by device name when a device has no usable serial. Duplicates are merged automatically on the next sync cycle (the Entra identity sync and the Level.io sync each run every hour), or you can trigger a manual sync from **Settings → Integrations**.
   </Accordion>
 
   <Accordion title="Email notifications are not sending">
@@ -31,14 +31,14 @@ Solutions for the most common issues encountered in Regentra. If your problem is
   </Accordion>
 
   <Accordion title="MFA / passkey setup fails">
-    MFA setup is **passkey-first** — you'll be prompted to register a passkey (Face ID, Windows Hello, a security key, or your phone) before you're offered the authenticator-app (TOTP) fallback.
+    The MFA setup screen offers **Set up an authenticator app** or **Set up a passkey** (Face ID, Windows Hello, a security key, or your phone). You can set up both.
 
     If passkey registration fails:
     - Make sure you're using a supported browser and that your device has a platform authenticator available (Face ID/Touch ID/Windows Hello) or a security key plugged in.
     - A "relying party" or origin mismatch error usually means you're accessing Regentra from a URL other than the one you registered the passkey against (for example, a custom portal domain vs. the main app URL) — register the passkey again from the same URL you normally sign in at.
-    - Passkeys aren't currently supported in every browser/OS combination; fall back to the authenticator-app option shown below the passkey prompt.
+    - Passkeys aren't currently supported in every browser/OS combination; use the authenticator-app option instead.
 
-    If you're using the TOTP fallback instead: codes are time-based and require your authenticator app's clock to be accurate. Ensure your device's clock is synced with an NTP server (most devices do this automatically). If the code is still rejected, generate a new QR code from **Settings → Authentication & SSO → Multi-Factor Authentication** and re-register in your authenticator app.
+    If you're using an authenticator app instead: codes are time-based and require your authenticator app's clock to be accurate. Ensure your device's clock is synced with an NTP server (most devices do this automatically). If the code is still rejected, generate a new QR code from the **Multi-Factor Authentication** card in **My account → Security** and re-register in your authenticator app. A QR code you scanned but never confirmed is replaced if you come back in a new session, so scan the code currently on screen.
   </Accordion>
 
   <Accordion title="I can't skip MFA setup as an admin">
@@ -48,7 +48,7 @@ Solutions for the most common issues encountered in Regentra. If your problem is
   </Accordion>
 
   <Accordion title="Logging out unexpectedly / session expired">
-    Regentra sessions use a sliding inactivity window — staying active keeps you signed in — sized by your organization's **Session Duration** setting (**Settings → Authentication & SSO**): 1 hour by default, or 4 or 12 hours if an admin has changed it. Regardless of that setting, every session also has a **hard 12-hour cap** from when you first logged in, regardless of activity. If you hit that cap mid-task, you'll be signed out and need to log back in; there's currently no in-app warning before this happens, so if you're mid-way through a long session, save your work periodically.
+    Regentra sessions use a sliding inactivity window — staying active keeps you signed in — sized by your organization's **Sign out after inactivity** setting (**Settings → Authentication & SSO**): 1 hour by default, or 4 or 12 hours if an admin has changed it. Regardless of that setting, every session also has a **maximum lifetime** from when you first logged in, whatever your activity: 12 hours by default, or 4 or 8 hours if your organization chose a shorter one. If you hit that cap mid-task, you'll be signed out and need to log back in; there's currently no in-app warning before this happens, so if you're mid-way through a long session, save your work periodically.
   </Accordion>
 
   <Accordion title="After a failed SSO login I'm stuck on a broken screen">

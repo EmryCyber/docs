@@ -1,6 +1,6 @@
 ---
 title: "Tickets Settings"
-description: "Configure ticket types, templates, statuses, groups, custom fields, unanswered alerts and billing behavior."
+description: "Configure ticket types, templates, statuses, groups, custom fields, customer emails and surveys, incident targets and billing behavior."
 ---
 
 Go to **Settings → Tickets** to configure organization-wide ticket behavior. Administrators manage these settings; ticket users see the resulting types, queues, fields and status choices.
@@ -10,6 +10,14 @@ Go to **Settings → Tickets** to configure organization-wide ticket behavior. A
 Create ticket types to classify work, attach default checklists, and choose default groups. Templates provide reusable ticket defaults and can also be used by recurring schedules and request catalog items. Review defaults when changing a template used in several workflows.
 
 Checklist templates can warn or block before resolution. Custom fields can be scoped to ticket types and exposed as editable or read-only fields on the customer portal. AND/OR show-when rules make individual fields conditional; retired fields stop appearing on new forms.
+
+### Ticket types as compliance evidence
+
+A ticket type can be tied to up to eight compliance controls, so that work on tickets of that type counts as evidence the control operated. The link is by type: technicians choose the type and never pick a control. A panel on the ticket types card offers 18 suggested types, each with its controls and a checklist of what the ticket must record. Adding them creates only the ones your organization does not already have, for technicians only; existing types are left as they are, and added types can be renamed, retired or re-mapped.
+
+For an evidence type, **Before resolving** can require chosen custom fields to be filled and an approval to have been granted. These follow the type's own checklist mode: off, warn or block. When a person resolves such a ticket, Regentra records whether its evidence was complete, overridden or incomplete. Tickets resolved earlier, or by an automation, are not assessed.
+
+The related control page shows a **Ticket work** card with counts and timings for the last 90 days. No ticket title, text or person is shown there.
 
 ## Ticket statuses
 
@@ -34,6 +42,57 @@ Choose **Alert after** and **Count waiting time**: business hours or **24/7 (ela
 The alert covers recent customer tickets that have neither an assignee nor a staff reply/note. It excludes monitoring, RMM, imports, recurring work and staff-created tickets. Group members receive the first bell/email alert; at twice the threshold, they and administrators receive one reminder. Tickets with no active group members alert administrators first.
 
 Checks run every five minutes, so delivery can follow the threshold by a few minutes. Business time uses the ticket's SLA policy, or Monday–Friday 08:00–17:00 in the organization time zone when none applies. The 24/7 option counts nights and weekends independently of the SLA.
+
+## Contact method
+
+Choose the default **Contact method** recorded on tickets a technician logs, such as Phone or Walk-in. Technicians can change it on each ticket.
+
+## Ticket acknowledgment email
+
+Turn on **Email the requester when a ticket is opened** to send one "We received your request" email for each new ticket. It is off for every organization until an administrator turns it on, and it applies only to tickets created after that.
+
+The email shows the ticket title and number, the customer's usual ticket link, and an optional message of your own (plain text, up to 2,000 characters). It does not quote the request back.
+
+| Acknowledged | Not acknowledged |
+| --- | --- |
+| Tickets from email, the portal, Teams, chat and SMS | Monitoring and RMM alerts; compliance, recurring, proposal and imported tickets; project tasks |
+| Tickets a technician creates for a customer | A technician's own ticket, your own mailboxes and group aliases, and no-reply addresses |
+| A live chat that ended unanswered | A live chat still running, or one a technician answered |
+| | A ticket created already resolved, or more than 24 hours old |
+
+For emailed requests, only a sender Regentra can verify is acknowledged: the message passed sender authentication, or it came from a known contact and did not fail it. Automatic replies, mailing-list mail and unverified senders still open a ticket but receive no acknowledgment. One address receives at most 5 acknowledgments an hour and 10 a day.
+
+## Customer satisfaction survey
+
+The **Customer satisfaction survey** card controls when customers are asked how a ticket went. Every default matches the behavior before the card existed, so nothing changes until an administrator saves it.
+
+| Setting | Default |
+| --- | --- |
+| **Send a survey when a ticket is resolved** | On |
+| Hours after resolving (1–168) | 2 |
+| **Also survey tickets closed without being resolved** | Off |
+| Share of tickets surveyed (1–100%) | 100% |
+| Limit per contact (a number of surveys in a number of days) | Off |
+| **Built-in survey** or **Link to your own survey** | Built-in |
+| **Show the ticket number** in customer emails | Off |
+| Closure message | None |
+
+The built-in survey asks for one to five stars and an optional comment; results appear on the ticket and the CSAT dashboard. A link to your own survey can carry the ticket number. Do not put a password or secret key in the link, because it appears in every email that carries it.
+
+Tickets resolved by automations, monitoring or live chat are not surveyed. "Closed without being resolved" includes your own statuses in the Closed category, such as Spam or Duplicate, and closes made through the public API. Use **Preview with sample values** to check an email before saving.
+
+## Incident response targets
+
+Set your own target times to contain and resolve a security incident for each severity (P1 to P4), plus an optional target for triaging a security ticket. Regentra has no built-in targets; the card offers suggested starting values that only fill the form. With no targets set, nothing is measured.
+
+Targets are measured from when the incident was declared, in elapsed hours unless you choose one of your business calendars. Results appear against each incident you [declare from a ticket](/psa/tickets#security-events-and-incidents), on **PSA → Declared Incidents**, and in the [Security Evidence report](/psa/reports#security-evidence-report). You can also turn on bell alerts for targets that are at risk.
+
+## Sharing with managed clients
+
+MSP organizations have two further cards. Both are off by default and can be overridden for each client company.
+
+- **Ticket work shown to clients** lets a client you manage see your ticket work as evidence on its compliance controls. The client sees counts and timings only, never your ticket titles, text or people.
+- **Compliance posture reports to clients** lets you schedule a monthly compliance posture report to a managed client's contacts from **PSA Reports**.
 
 ## Ticket numbering
 
@@ -82,3 +141,11 @@ Turn this off for a solo shop with no separate approver — submitted time is au
 Applied when a time entry has no service agreement rate to inherit from. Leave this blank and unrated time bills at $0 — set a default here so time on a ticket with no agreement still has a sensible rate.
 
 This is the last fallback in the rate order: an explicit rate override always wins first, then a service agreement's rate, then this organization default, then $0.
+
+### Show work notes on invoices
+
+When this is on, invoice time lines also carry the technician's work notes, which customers then see on the invoice, its PDF and the copies sent to your payment and accounting providers. Leave it off to keep work notes internal.
+
+### One invoice a month on new agreements
+
+**Default: off.** When on, each new service agreement starts with **One invoice a month** ticked, so approved time is billed on the agreement's own invoice with its recurring charges. Existing agreements do not change. See [One invoice a month](/psa/projects-agreements#one-invoice-a-month).

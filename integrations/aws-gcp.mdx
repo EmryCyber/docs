@@ -1,0 +1,39 @@
+---
+title: "AWS & Google Cloud"
+description: "Collect read-only compliance evidence from your AWS and Google Cloud accounts."
+---
+
+Regentra can collect compliance evidence from Amazon Web Services and Google Cloud. Both collectors are read-only: no resources are created or modified. Set them up under **Settings → Evidence Collection**, which is available to organizations with the Compliance module.
+
+## AWS
+
+Connect with either of:
+
+- an **IAM user access key** (Access Key ID and Secret Access Key) with the AWS-managed `SecurityAudit` policy; or
+- a **cross-account IAM role**, by pasting the Role ARN and External ID.
+
+Both fields of whichever option you choose are required. After saving, Regentra tests the connection.
+
+Evidence collected includes:
+
+| Area | Checks |
+| --- | --- |
+| Identity | Root MFA, user MFA, password policy, access key age, unused credentials |
+| Logging and monitoring | CloudTrail, AWS Config recorder, GuardDuty, Security Hub, VPC flow logs |
+| Data protection | EBS encryption, KMS key rotation, RDS security |
+
+## Google Cloud
+
+Paste the JSON key for a service account that has `roles/iam.securityReviewer` on the project or organization, and enter the **Project ID**. Both are required. After saving, Regentra tests the connection.
+
+The collector runs 12 checks covering IAM, networking, storage, SQL, encryption, logging and monitoring.
+
+## Schedule
+
+Evidence collection runs every 6 hours. Click **Collect Now** for an immediate sweep. The page shows each connection's status, its frequency, the last collection time and the total evidence collected.
+
+Collected evidence appears on the controls it supports and can change a control's status through its monitoring signals. See [Evidence Collection](/compliance/evidence-collection#monitoring-signals-and-compliance-status).
+
+<Warning>
+  If a saved connection reports that its test failed, check the permissions first: the AWS keys need STS access, and the Google service account needs access to the project you named.
+</Warning>

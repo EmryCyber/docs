@@ -68,7 +68,7 @@ Regentra uses Stripe webhooks to receive real-time invoice, refund, and dispute 
     In the Stripe Dashboard → **Developers → Webhooks → Add endpoint**, paste the URL.
   </Step>
   <Step title="Subscribe to the events">
-    Subscribe the endpoint to all 10 events Regentra handles:
+    Subscribe the endpoint to all 12 events Regentra handles:
 
     ```
     invoice.paid
@@ -81,6 +81,8 @@ Regentra uses Stripe webhooks to receive real-time invoice, refund, and dispute 
     charge.dispute.created
     charge.dispute.updated
     charge.dispute.closed
+    customer.updated
+    customer.deleted
     ```
   </Step>
   <Step title="Paste the Signing Secret back into Regentra">
@@ -88,7 +90,7 @@ Regentra uses Stripe webhooks to receive real-time invoice, refund, and dispute 
   </Step>
 </Steps>
 
-`invoice.paid` is the one that flips a Regentra invoice to PAID and triggers the QuickBooks payment bridge if QB is connected. `invoice.finalized`, `invoice.voided`, and `invoice.marked_uncollectible` keep an invoice's status in step with what happened in Stripe, and are also what powers importing invoices created directly in the Stripe Dashboard (see below). `invoice.payment_succeeded` and `invoice.payment_failed` are recorded for the audit log only. The four `charge.*` events track refunds and disputes — see [Refunds, chargebacks, and payouts](#refunds-chargebacks-and-payouts) below.
+`invoice.paid` is the one that flips a Regentra invoice to PAID and triggers the QuickBooks payment bridge if QB is connected. `invoice.finalized`, `invoice.voided`, and `invoice.marked_uncollectible` keep an invoice's status in step with what happened in Stripe, and are also what powers importing invoices created directly in the Stripe Dashboard (see below). `invoice.payment_succeeded` and `invoice.payment_failed` are recorded for the audit log only. The two `customer.*` events keep a linked company in step when its Stripe customer is renamed or deleted in the Stripe Dashboard. The four `charge.*` events track refunds and disputes — see [Refunds, chargebacks, and payouts](#refunds-chargebacks-and-payouts) below.
 
 In hourly reconciliation, Regentra also calls `invoices.retrieve` for any PSA invoice flagged as Sent or Partial to catch the case where Stripe delivered `invoice.paid` while Regentra was briefly unreachable. This makes the integration self-healing — a missed webhook does not strand the invoice.
 
@@ -144,13 +146,13 @@ Regentra also runs a background job that matches your Stripe payouts to the indi
 
 ## Switching payment processors
 
-Stripe is one of three integrations that can hold the **payment processor** role — see [Payment Processors](/integrations/payment-processors) for how connecting a second processor while Stripe is active works, and what switching away from Stripe does to invoices you've already sent.
+Stripe is one of the integrations that can hold the **payment processor** role — see [Payment Processors](/integrations/payment-processors) for how connecting a second processor while Stripe is active works, and what switching away from Stripe does to invoices you've already sent.
 
 ## Auto-sync of Stripe products to the Service Catalog
 
 Saving a Stripe Secret Key queues a background catalog import. Supported items can be created or linked to exact compatible existing products; review the summary for skips rather than assuming every Stripe product imported. Use **Sync from Stripe** for a deliberate refresh or recovery.
 
-You can also re-trigger the sync any time from **PSA → Catalog**, clicking **Sync from Stripe** at the top of the page, to pick up products you've added on the Stripe side since the last sync.
+You can also re-trigger the sync any time from **PSA → Products**, clicking **Sync from Stripe** at the top of the page, to pick up products you've added on the Stripe side since the last sync.
 
 ## Fee reconciliation with QuickBooks
 

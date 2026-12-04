@@ -116,7 +116,7 @@ reconnecting NinjaOne doesn't force you to re-map every customer.
 
 | | |
 | --- | --- |
-| Cadence | Every 4 hours at **:15** (offset from the Microsoft 365 identity sync at **:00**) |
+| Cadence | Every 4 hours at **:15** (offset from the hourly Microsoft 365 identity sync at **:25**) |
 | Trigger | A scheduled sync, plus a per-company manual sync button |
 | Scope | Every mapped NinjaOne organization for the credential |
 | Writes | Device records on your PSA account, sourced from NinjaOne and linked to the bound PSA company |
@@ -131,9 +131,8 @@ customer manually.
 
 ### Per-company sync
 
-The PSA Company detail page (when bound to a NinjaOne org) exposes a
-**Sync With NinjaOne** button next to the existing **Sync With M365**
-button. It triggers a sync scoped to just that one mapping so a single
+The PSA Company detail page (when bound to a NinjaOne org) shows a
+**NinjaOne RMM** card with a **Resync now** button. It triggers a sync scoped to just that one mapping so a single
 customer can be refreshed on demand without waiting for the next
 4-hour sync.
 

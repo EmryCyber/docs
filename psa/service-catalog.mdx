@@ -18,17 +18,17 @@ This is the billing product catalog, not the customer-facing [Request catalog](/
 ## How to add a catalog item
 
 <Steps>
-  <Step title="Open the Service Catalog">
-    In the PSA module sidebar, click **Catalog**.
+  <Step title="Open Products">
+    In the PSA module sidebar, click **Products**.
   </Step>
-  <Step title="Click Add Item">
-    Enter the name, optional SKU, description, price, currency and display unit. Long multiline descriptions can be edited in an expanded, movable editor; closing that editor keeps the draft, while the product's Save action persists it.
+  <Step title="Click Add product">
+    Enter the name, optional SKU, description, price, currency and display unit. An optional **Customer-facing name** prints on invoices in place of the internal name, and the internal **Vendor** and **Vendor SKU** fields record where you buy the product; customers never see the vendor fields. Long multiline descriptions can be edited in an expanded, movable editor; closing that editor keeps the draft, while the product's Save action persists it.
   </Step>
-  <Step title="Save the item">
-    Click **Create item**. The item is saved and marked **Not synced** (waiting to be pushed to Stripe).
+  <Step title="Save the product">
+    Click **Add product**. The product is saved and marked **Not synced** until it is pushed to Stripe.
   </Step>
-  <Step title="Sync to Stripe">
-    Click the **sync** icon next to the item. It's pushed to your Stripe account as a Product and Price; status changes to **Synced**.
+  <Step title="Push to Stripe">
+    If you use Stripe, click the **Push to Stripe** icon on the product's row. It is created in your Stripe account as a Product and Price, and its status changes to **Synced**. A product you edit afterwards shows **Changed here** until you push it again.
   </Step>
 </Steps>
 
@@ -54,8 +54,8 @@ This is the billing product catalog, not the customer-facing [Request catalog](/
 
 When creating or editing an [Invoice](/psa/invoices-quotes), for each line item you can:
 
-1. Click **Pick from catalog**
-2. Select an item from the dropdown
+1. Click into the line's product search (**Search products by name or SKU…**)
+2. Select a product; your favorites are listed first
 3. The description and unit price auto-fill
 4. Review and edit the copied description and applied rate for this invoice. These snapshots do not change the product's default price or a customer's agreement.
 
@@ -89,11 +89,18 @@ Export products to move or audit catalog data. Full descriptions retain line bre
 
 QuickBooks and Zoho Books can import or link sellable items to products. A product-master setting determines which side owns changes; differences that conflict with local edits go to review. QuickBooks hourly product sync is off until an administrator enables it.
 
-Using product-specific accounting items on invoice lines is a separate opt-in from importing products. Sending Regentra product changes to Zoho is another opt-in and requires the appropriate connection permissions. Xero invoices use the mapped sales account; this does not imply Xero product-catalog synchronization.
+Using product-specific accounting items on invoice lines is a separate opt-in from importing products.
+
+### Publish products to QuickBooks
+
+An integration administrator can publish Regentra products to QuickBooks so invoice lines use the matching QuickBooks item instead of a generic service item. It is off by default. In the **Publish products to QuickBooks** card on the QuickBooks mapping page, choose the products (up to 2,000), an active Income account and the tax treatment, then review and approve the preview of items to create, match or update.
+
+Name, SKU, description and selling price follow Regentra. Existing posting accounts, tax, cost and inventory settings stay under QuickBooks' control. After approval, **Sync products now**, **Publish now / retry** and the optional hourly run keep published products current. Archived products are kept in QuickBooks.
+ Sending Regentra product changes to Zoho is another opt-in and requires the appropriate connection permissions. Xero invoices use the mapped sales account; this does not imply Xero product-catalog synchronization.
 
 ## Archiving items
 
-Click **Archive** to hide an item from the invoice picker. The item is marked Archived and won't appear in new invoices. Historical invoices continue to reference it.
+Click **Archive** to hide a product from the invoice picker. It is marked Archived and won't appear in new invoices; historical invoices continue to reference it. **Restore** brings it back. The row actions also include **Duplicate product** and a star that lists a favorite first on invoices.
 
 ## Frequently asked questions
 
@@ -108,6 +115,6 @@ Click **Archive** to hide an item from the invoice picker. The item is marked Ar
     Yes. **Sync from Stripe** reads supported products/prices, updates provider-linked records and can link exact compatible existing products. Review skipped items and conflicts; a sync is not a guarantee every Stripe price is suitable for an invoice line.
   </Accordion>
   <Accordion title="What if I archive a catalog item by mistake?">
-    Create a new item with the same details, or contact support to restore the archived item.
+    Find the archived product in the Products list and click **Restore** on its row.
   </Accordion>
 </AccordionGroup>

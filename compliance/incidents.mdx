@@ -17,7 +17,7 @@ Click **Report Incident** from the Incidents page to open the intake form. It ca
 
 - **Title** and **What happened** — a free-text description (minimum 10 characters)
 - **Type** — Breach, Security Incident, Privacy Violation, Near Miss, or Suspected Breach
-- **Severity** — Low, Medium, High, or Critical
+- **Severity** — Low, Medium, High, or Critical (shown beside P4 to P1), derived from recorded factors; see [Severity from recorded factors](#severity-from-recorded-factors)
 - **When was it discovered** and **How was it detected** (user report, automated monitoring, vendor/third party, customer, or other)
 - **Who detected it** (name/role)
 - **Affected systems** — free text
@@ -27,6 +27,25 @@ Click **Report Incident** from the Incidents page to open the intake form. It ca
 - **Assign to** (optional) — the investigation owner
 
 Submitting creates the incident and takes you straight to its detail page, numbered `INC-<year>-<sequence>`.
+
+## Severity from recorded factors
+
+Severity is derived from four factors you record, with a rationale: functional impact, data impact, recoverability and asset criticality. The higher of the two impacts sets the starting level. Extended or impossible recovery raises it one step. A high-criticality asset raises it one step and a low-criticality asset lowers it one step. Confirmed regulated data is never rated below High.
+
+You can record a different level with a reason; both the derived and the recorded level are kept, and every rating is added to the incident timeline. The incident report prints the severity basis. Incidents rated before this change keep their stored severity.
+
+This is your organization's own scale, rated on NIST SP 800-61r3 risk evaluation factors. NIST does not prescribe severity levels.
+
+## Declare an incident from a ticket
+
+A security ticket can become the compliance record. On the ticket, **Declare incident** creates an incident that starts with the ticket's title, description, reporter and opened time. Each ticket can have one incident.
+
+- The incident is recorded in the managed client's compliance record when the ticket's company is a client you manage that has the Compliance module; otherwise in your own.
+- Declaring into a client's record is limited to MSP administrators and is written to both organizations' audit trails.
+- The source ticket's resolution appears on the incident's timeline, and the incident report says which ticket it was declared from.
+- **PSA → Declared Incidents** lists the incidents your organization declared from its tickets, wherever they were recorded, with severity, status and the result against your [incident response targets](/settings/tickets#incident-response-targets). The list is read-only.
+
+A ticket that was reviewed and found not to be an incident is recorded with **Not an incident** instead; see [Security events and incidents](/psa/tickets#security-events-and-incidents).
 
 ## The incident detail page
 
@@ -89,9 +108,8 @@ The Notifications tab proposes who you may need to notify and by when, based on 
 | HIPAA | Media (500+ residents of one state) | 60 days from discovery |
 | FTC Safeguards | FTC (500+ consumers) | 30 days |
 | SEC Regulation S-P | Individuals | 30 days |
-| SEC Regulation S-P | SEC (8-K Item 1.05, public companies) | 4 business days from a materiality determination |
 | GDPR | Supervisory authority | 72 hours |
-| GDPR | Individuals (high risk) | Without undue delay |
+| GDPR | Individuals (high risk) | Without undue delay; Regentra tracks it on the same 72-hour clock |
 | CMMC | DoD | 72 hours |
 | CIRCIA (alongside CMMC) | CISA | 72 hours |
 | PCI DSS | Card brands | Immediately on confirmed compromise |

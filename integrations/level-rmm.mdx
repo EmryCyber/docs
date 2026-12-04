@@ -45,7 +45,7 @@ Each Level.io device maps to a Regentra asset with the following fields:
 
 ## Sync frequency
 
-- **Scheduled sync** runs every **6 hours**, pulling the full device inventory
+- **Scheduled sync** runs **every hour**, pulling the full device inventory
 - **Real-time webhooks** push individual device, group, and alert updates as they occur
 
 ## Webhook setup
@@ -66,8 +66,10 @@ To enable real-time updates:
 
 `alert_active` and `alert_resolved` are handled specially: an active alert opens a PSA ticket (idempotent — Regentra won't open a second ticket for the same still-active alert), and the matching `alert_resolved` event auto-resolves it. The other six event types drive asset sync only.
 
+An alert ticket takes its company and contact from the device's Level group mapping. Map each Level group, including location subgroups, under **Settings → Integrations → Level Mappings**; unmapped groups are listed there with a suggested company and the reason for the suggestion, and a person always confirms the match. When a device's group is not mapped yet, Regentra looks for the same device (by serial number or name) under a company from another source before leaving the ticket without a company. To correct tickets that already arrived without one, select them in the ticket list and use **Set company…**.
+
 <Note>
-  Webhooks are optional. The 6-hour scheduled sync works without them. Webhooks add near-instant asset updates and are the only path for alert-to-ticket creation.
+  Webhooks are optional. The hourly scheduled sync works without them. Webhooks add near-instant asset updates and are the only path for alert-to-ticket creation.
 </Note>
 
 ## Deduplication with Entra/Intune

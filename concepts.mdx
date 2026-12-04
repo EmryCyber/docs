@@ -11,7 +11,6 @@ Every organization in Regentra is a fully isolated **tenant**. Data, configurati
 
 MSPs operate across multiple tenants. As an MSP, you can:
 - Create and manage client tenants from your MSP dashboard
-- Assign technicians and compliance officers to specific client organizations
 - Switch between client tenants without logging out
 - Maintain separate compliance programs, SLA policies, and configurations per client
 
@@ -26,8 +25,8 @@ The **Common Control Framework** is Regentra's internal mapping layer. Instead o
 For example, an "Access Control Policy" might map to:
 - HIPAA § 164.312(a)(1) — Access Control
 - SOC 2 CC6.1 — Logical and Physical Access Controls
-- NIST CSF PR.AC-1 — Identities and credentials
-- ISO 27001 A.9.2.1 — User registration and de-registration
+- NIST CSF 2.0 PR.AA-01 — Identity and credential management
+- ISO 27001:2022 A.5.15 — Access control
 
 When you update the status or evidence for that control, it reflects across every mapped framework simultaneously.
 
@@ -37,7 +36,7 @@ When you update the status or evidence for that control, it reflects across ever
 
 ## Frameworks
 
-A **framework** is a compliance standard you can adopt within your organization. Regentra supports eleven frameworks: HIPAA 2026, NIST CSF 2.0, SOC 2, ISO 27001, CMMC Level 1, CMMC Level 2, PCI DSS, GDPR, FTC Safeguards, SEC Regulation S-P, and FINRA. CMMC Level 1 and Level 2 are adopted independently.
+A **framework** is a compliance standard you can adopt within your organization. Regentra supports 13 frameworks: HIPAA 2026, NIST CSF 2.0, SOC 2, ISO 27001, CMMC Level 1, CMMC Level 2, PCI DSS, GDPR, FTC Safeguards, SEC Regulation S-P, FINRA, CIS Controls and the CIS Microsoft 365 Foundations Benchmark. CMMC Level 1 and Level 2 are adopted independently.
 
 When you adopt a framework:
 1. The full control set is seeded into your organization
@@ -72,9 +71,9 @@ The **Portal** is a customer-facing interface where your clients can:
 - Submit and track support tickets
 - Access the knowledge base
 - Engage in live chat with your team
-- View compliance status dashboards (if enabled)
+- View the devices linked to their company
 
-The portal supports branded login pages with your logo and colors. Each client tenant can have its own portal URL.
+The portal supports branded login pages with your logo and colors. An MSP has one portal, on one address or custom domain, shared by all of its client companies; each contact sees only their own company's tickets.
 
 ## Roles
 
@@ -100,7 +99,7 @@ Regentra uses role-based access control to manage permissions across the platfor
     Approver role focused on technical and security controls, incident response, and security assessments. Same write/approve scope as COMPLIANCE_OFFICER but signals a security specialization. Displayed as **Approver (Security)**.
   </Accordion>
   <Accordion title="EMPLOYEE">
-    Limited access. Can view assigned policies, sign acknowledgment campaigns, and submit basic information. Displayed as **Analyst**.
+    Does compliance work but cannot approve: drafts evidence, runs assessments and acknowledges policies. Displayed as **Analyst**.
   </Accordion>
   <Accordion title="READ_ONLY">
     View-only access across all modules. Cannot modify any data. Useful for auditors or executive stakeholders.
@@ -111,7 +110,7 @@ Regentra uses role-based access control to manage permissions across the platfor
 </AccordionGroup>
 
 <Info>
-  Users can hold different roles in different organizations. An MSP technician in one tenant can be a compliance officer in another.
+  Each user has one account in one organization, with one role. MSP staff reach the clients they manage by switching context from their MSP account, not through a second account.
 </Info>
 
 <Note>
