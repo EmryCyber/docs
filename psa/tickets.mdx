@@ -3,7 +3,7 @@ title: "Managing Tickets"
 description: "Create, triage, and resolve tickets across multiple channels with board and list views, SLA tracking, and AI-assisted replies."
 ---
 
-Tickets are the core unit of work in Regentra's PSA. Every client interaction — whether it starts as an email, portal submission, live chat or Teams message — becomes a ticket that flows through a defined lifecycle.
+Tickets are the core unit of work in Regentra's PSA. Every client interaction — whether it starts as an email, portal submission, live chat, Teams message or SMS — becomes a ticket that flows through a defined lifecycle.
 
 ## Ticket lifecycle
 
@@ -27,7 +27,7 @@ Tickets are the core unit of work in Regentra's PSA. Every client interaction �
     The issue is fixed. The ticket auto-closes after 24 hours if the customer does not reopen it.
   </Step>
   <Step title="Closed">
-    Work is complete and SLA timers stop accruing. A technician can reopen it. A genuine customer reply linked to a Resolved or Closed ticket reopens it across email, portal, Teams and SMS; SMS can create a new ticket when its conversation-matching window has expired. Automatic email replies do not reopen tickets.
+    Work is complete and SLA timers stop accruing. A technician can reopen it. A genuine customer reply linked to a Resolved or Closed ticket reopens it across email, portal, Teams and SMS. Automatic email replies do not reopen tickets.
   </Step>
 </Steps>
 
@@ -45,7 +45,7 @@ Tickets can be created through these channels:
 | **Email inbound** | Emails sent to your support address automatically create tickets |
 | **Portal** | Customers submit tickets through the branded support portal |
 | **Live chat** | Starting a chat in the customer portal creates a ticket immediately, with the opening message as its first reply |
-| **SMS** | Coming soon. Inbound texts will create tickets once the [Twilio SMS](/integrations/twilio-sms) integration can be connected |
+| **SMS** | Inbound SMS messages create tickets (requires the [Twilio SMS](/integrations/twilio-sms) integration) |
 | **Microsoft Teams** | Clients message the [Regentra Bot](/integrations/regentra-bot), which opens a ticket and relays replies |
 
 When a technician creates a ticket manually, a [company](/psa/companies-contacts) is required — pick an existing one or create a new one on the spot (creating a new company counts against the Free-Tier client limit, same as adding one from the Companies page). The only exception is a ticket created from a compliance control's remediation link, which legitimately has no customer company. Typing a contact name and email that doesn't match an existing contact creates a real, findable [portal contact](/psa/companies-contacts) record under the resolved company — it's never a free-text stub on the ticket alone.
