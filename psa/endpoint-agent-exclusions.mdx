@@ -1,0 +1,78 @@
+---
+title: "Regentra Agent: antivirus and EDR allowances"
+description: "What to allow in a client's antivirus or EDR so it does not block Regentra Agent, without turning any protection off."
+---
+
+Regentra Agent is a read-only monitoring service. It reports a computer's security status and lets people chat with IT support. It runs no remote commands. Security tools sometimes flag new software anyway, especially a new release. This page lists what to allow, and how narrowly.
+
+## The rule of thumb
+
+Allow the agent the narrowest way the tool supports, in this order:
+
+1. **Publisher.** Trust Regentra's code-signing publisher, where the tool can and the release is signed.
+2. **Hash.** Allow the release's files by SHA-256 hash. The hashes are published with each release, so repeat this for each one.
+3. **Path.** Allow the installed program files below by their full path. Only administrators can write to those folders.
+
+<Warning>
+  Never turn off real-time protection, set a rule to audit or off, or exclude the Downloads or Temp folder, a whole drive or all of Program Files.
+</Warning>
+
+<Note>
+  Regentra Agent builds are not signed yet. Until they are, use them only on test computers, and don't change a client's security policy to run one.
+</Note>
+
+## Windows
+
+The agent is installed for the whole computer by `regentra-agent.exe` or the install script.
+
+| Item | What it is |
+| --- | --- |
+| `C:\Program Files\Regentra\Agent\regentra-agent.exe` | The service (`RegentraAgent`), running as Local System. Allow this file. |
+| `C:\Program Files\Regentra\Agent\regentra-agent-ui.exe` | The notification-area app and chat window, running as each signed-in person. Allow this file. |
+| `C:\ProgramData\Regentra\Agent\` | The device's key, settings and state. Only SYSTEM and administrators can write to it. It needs nothing unless a tool blocks the service writing there. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run` → `RegentraAgentUser` | Starts the app at sign-in. Tools that alert on new start-up entries may flag it. |
+
+## Microsoft Defender
+
+The attack surface reduction rule "Block executable files from running unless they meet a prevalence, age, or trusted list criterion" (`01443614-cd74-433a-b99e-2ecdc07bfc25`) blocks a release until it has a reputation. You will see one of these:
+
+- Windows Security says "This content is blocked".
+- Setup says that Defender recorded a recent block.
+- Event 1121 names the agent in the `Microsoft-Windows-Windows Defender/Operational` log.
+
+To allow the agent:
+
+- **Defender for Endpoint:** add an Allow indicator for the publisher's certificate, or for each file's SHA-256 (**Settings → Endpoints → Indicators**).
+- **Otherwise:** add an attack surface reduction exclusion for exactly the two program files above (in Intune, the attack surface reduction policy's exclusions). Never exclude the folder the download went to.
+
+## Other antivirus and EDR
+
+This applies to SentinelOne, CrowdStrike Falcon, Sophos, Bitdefender, Huntress and similar tools.
+
+- Add an allowance for the program files above, scoped to the client's site, group or policy.
+- Prefer a trusted publisher, a hash or a path allowance for those files over a monitoring exclusion. A monitoring exclusion stops the tool watching what the files do.
+- Find the block in the tool's alert console by the file name, and release the file from quarantine if needed.
+
+## macOS and Linux
+
+| Item | What it is |
+| --- | --- |
+| `/Library/Regentra/regentra-agent` | macOS: the service (`com.regentra.agent`, as root) and the per-person app. |
+| `/Library/Application Support/Regentra/Agent/` | macOS: the device's key, settings and state. |
+| `/Applications/IT Support Chat.app` | macOS: opens the chat. |
+| `/opt/regentra/regentra-agent` | Linux: the service (`regentra-agent`, systemd, as root). |
+| `/var/lib/regentra-agent/` | Linux: the device's key, settings and state. |
+
+On macOS, install an approved signed and notarized package, and keep the organization's Gatekeeper policy on.
+
+## Network
+
+- Outbound HTTPS (port 443) to `app.regentra.io`, and during an install to the address the download redirects to. Nothing inbound: the agent listens on no network port.
+- Behind a proxy, install from the command line with `--proxy http://host:port`.
+- The agent trusts the operating system's certificates. If you inspect TLS, the inspection certificate must be trusted by the operating system.
+
+## After you allow it
+
+- **Windows:** open `regentra-agent.exe` again. Setup offers Repair or Update. Both keep the computer's enrollment, so no new install token is needed.
+- **macOS and Linux:** restart the service (`sudo launchctl kickstart -k system/com.regentra.agent` or `sudo systemctl restart regentra-agent`). If the tool removed the program, uninstall and install again.
+- The computer appears under **PSA → Endpoint Agent → Devices** within a few minutes.
