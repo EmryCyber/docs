@@ -12,6 +12,79 @@ Every entry starts with anything you need to do, or anything that now looks diff
   Want product news without the marketing emails? In **My account → Notifications**, choose **Changelog only**. You can also follow this page's RSS feed.
 </Info>
 
+<Update label="December 9, 2026" description="December 4 to 9: separate PSA and compliance roles, an exceptions register, vendor questionnaires, live chat tabs and transfers, company ticket prefixes, contacts import" tags={["PSA", "Compliance", "Integrations", "Account"]}>
+  **What to review**
+
+  - **Technicians in client tenants:** an MSP Technician now works in a client tenant only where an MSP Admin assigned them. Until you assign them, technicians cannot switch into any client. Open the person in **Settings → Team Members** and set their **Compliance roles**, or tick **All client tenants**.
+  - **Compliance roles:** Compliance Admin, Approver and Analyst no longer include PSA access, and Compliance Admin and Approver no longer manage billing or organization settings unless the organization has no Admin. Give a PSA role to anyone who still needs PSA. Read Only users in an organization with PSA become PSA Read Only and Compliance Read Only automatically, so they keep reading PSA.
+  - **Live chat timing:** a customer who stops answering is asked "Are you still there?" after 3 idle minutes, and the chat ends 2 minutes later. Before, the warning came at 10 minutes and the chat ended at 15.
+  - **Exceptions and risks:** approving a control exception now adds an entry to the risk register automatically.
+  - **Questionnaire templates:** **SOC 2 Vendor Assessment**, **General Vendor Security** and **NIST CSF Assessment** are no longer offered. Questionnaires already created from them keep their questions.
+  - **Imports:** a contacts row whose company is blank, unknown or shared by two companies is now refused with a message, as is a companies row whose parent cannot be found.
+  - **Opt-in features:** **The technician decides** and the live chat **Automated assistant** are off until you turn them on. Organizations created from now on start with **The technician decides**.
+
+  ### New
+
+  - **Compliance for clients only:** an MSP answers **Who is compliance for?** (own organization, clients only, or both), so a paid MSP with no clients is no longer sent to the add-client form on every visit. [Your own organization as a tenant](/msp/clients#your-own-organization-as-a-tenant)
+  - **Separate PSA and compliance roles:** PSA access (Admin, MSP Admin, Technician, PSA Read Only) and compliance roles (Compliance Admin, Approver, Analyst, Compliance Read Only) are assigned separately, and a Technician or PSA Read Only user can also hold a compliance role. [Roles](/settings/team-management#roles)
+  - **Exceptions register:** record documented exceptions with residual risk, an owner, an expiry, an optional review schedule and opt-in reminders, each linked to its risk register entry. [Exceptions](/compliance/controls#exceptions-and-not-applicable-reasons)
+  - **Vendor questionnaires:** send a questionnaire from **Add Vendor** or the vendor page, with a template for each framework, Yes / No and multiple-choice answers, saved question sets and a CSV import template. Vendors can **Save progress**, and colleagues they add answer on the same link with a one-time code. [Send a questionnaire to a vendor](/compliance/questionnaires#send-a-questionnaire-to-a-vendor)
+  - **Vendor status:** mark a vendor Active, Under Review, Rejected or Inactive. Rejected and Inactive vendors leave the totals, alerts, reports and your trust page but stay on record. [Vendors](/compliance/vendors)
+  - **Company ticket prefixes:** give each company its own 2 to 6 character ticket prefix, and fix shared prefixes in one place with suggestions under **Settings → Tickets → Company Ticket Prefixes**. Renaming a company no longer changes its past ticket IDs. [Ticket numbering](/settings/tickets#ticket-numbering)
+  - **Live chat for technicians:** hold several chats in tabs that survive a reload, offer a chat to a colleague, and let a PSA administrator take over a colleague's chat. Under **Settings → Tickets → Live chat**, choose whether every chat becomes a ticket or **The technician decides**, and turn on an **Automated assistant** that answers from your portal help articles and hands off to a person. [Chat Transcripts](/psa/workspace#chat-transcripts)
+  - **Contacts import:** a Contacts card under **Settings → Import / Export** puts every imported contact under a company, and can fill in the company of contacts that have none. The companies export gains a **Parent Company** column, so it imports back with the same hierarchy. [Importing](/settings/import-export#importing)
+
+  ### Improved
+
+  - Vendors, Incidents and other company-wide tabs show under every framework in the Compliance sidebar. Under HIPAA, **Privacy & Breach** is now **Incidents & Breach**.
+  - The risk register heat map follows the NIST SP 800-30 layout, colors every cell and lists risk IDs in each cell. A score of 3 now reads **Moderate**. [Heat map](/risk-trust/risk-register#heat-map-and-summary-cards)
+  - PHI and BAA fields show on vendor pages only when you have adopted HIPAA or already track PHI or a BAA.
+  - Ticket search finds a ticket by any prefix, old or new, and webhook and API payloads gain a `ticketNumber` field.
+  - Portal chat comes back after a reload or on another device, keeps line breaks and wraps long words inside the bubble.
+
+  ### Fixed
+
+  - Access Reviews no longer crashes when users lack MFA or devices are non-compliant. The MFA and device rings show real percentages, Sign-in Risks lists detections, and an organization connected only through compliance consent sees its data. [Access reviews](/compliance/access-reviews)
+  - **Sync to QuickBooks** on a company shows QuickBooks' own reason instead of "Network error".
+  - The **Incoming Live Chat** alert no longer returns for a chat you already accepted.
+  - Agreements and tickets imports refuse a company name that two companies share, instead of picking one.
+</Update>
+
+<Update label="December 3, 2026" description="November 27 to December 3: Twilio SMS, bulk ticket status and priority, portal service notices, QuickBooks publishing on save, signed policy text kept" tags={["PSA", "Compliance", "Billing", "Integrations"]}>
+  **What to review**
+
+  - **Signature campaigns:** a campaign now sends only approved policies, and every signer signs the text as it was when the campaign was sent. A scheduled or draft campaign that holds a draft, in-review or since-edited policy is refused at send, returns to draft and emails its admins. Publish a new version of the policy and schedule the campaign again.
+  - **Bulk status changes:** changing status from the ticket list sends no status email or survey unless you tick **Email customers**.
+  - **Portal branding:** your custom CSS, colors, favicon and the Approvals and Knowledge Base links now also apply to the portal's New ticket and ticket detail pages. Check any CSS written for the portal home page.
+  - **Asset counts:** assets you added by hand or imported by CSV now count as Active instead of Stale, so the asset tiles change.
+
+  ### New
+
+  - **Twilio SMS:** connect a Twilio number under **Settings → Integrations**. Customers text it to open and update tickets, and technician replies go back by SMS. [Twilio SMS](/integrations/twilio-sms)
+  - **Bulk status and priority:** **Set status…** and **Set priority…** change the selected tickets in the ticket list at once. [Filtering and search](/psa/tickets#filtering-and-search)
+  - **Service notices on the portal:** post notices that appear above every portal page, under **PSA → Support Portal**. [Portal](/psa/portal)
+  - **Catalog items from ticket types:** **Add items from ticket types** builds request catalog items from your existing ticket types. [Request catalog](/psa/request-catalog#build-a-form)
+  - **Monitor and Peripheral asset types**, also offered in the portal's asset picker. [Assets](/psa/assets)
+  - **QuickBooks products publish when saved:** where product publishing is on, a new or edited catalog product is published shortly after you save it, and the invoice review queue shows **Not ready for QuickBooks** under an invoice whose product is not ready. [QuickBooks](/integrations/quickbooks#products-invoice-imports-and-provider-changes)
+
+  ### Improved
+
+  - Ticket and quote CC fields suggest contacts for every address and accept semicolon-separated lists. A quote's semicolon-separated CC addresses now receive its email.
+  - A new ticket preselects the contact's device, and an asset's owner must be an active contact of the asset's company.
+  - Each policy acknowledgment keeps the exact text and version that was signed.
+  - When an invoice is paid in one place, Regentra closes its open Stripe invoice and archives its Alternative Payments copy, retrying until it succeeds.
+  - A catalog request whose last task is finished without emailing the customer stays open for its owner, with an internal note.
+  - Agreement amounts show as currency.
+
+  ### Fixed
+
+  - Releasing an invoice from review names the QuickBooks failure and the product that is not ready, instead of "Release did not complete".
+  - Approving an invoice while products are publishing waits for the publish, and the manual product **Sync** no longer fails when a publish is already running.
+  - Status emails, surveys and rules owed by a status the ticket has since left are no longer sent.
+  - The billing help **?** buttons open and close on every click.
+  - The auditor portal's evidence list, CSV and audit package now list the same evidence.
+</Update>
+
 <Update label="November 26, 2026" description="November 22–26: gap assessments for every framework, one invoice a month, ticket acknowledgment email, policy library" tags={["PSA", "Compliance", "Billing"]}>
   **What to review**
 
