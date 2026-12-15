@@ -15,7 +15,7 @@ Pushed automatically when you generate / send / void invoices in Regentra:
 | Send via QB email | QB emails the customer the invoice from your QB realm (uses BillEmail) |
 | Edit DRAFT invoice (notes, due date) | Sparse update to the QB invoice |
 | Void invoice | QB invoice voided; if also linked to Stripe, Stripe invoice voided too |
-| Mark Paid | QB Payment created applying full balance to the invoice |
+| Record payment or Mark Paid | QB Payment created for the amount received, dated the day received |
 | Customer pays via QB | Local invoice flips to PAID; Stripe invoice voided automatically |
 | Issue credit memo | New QB CreditMemo against the customer |
 
@@ -77,9 +77,9 @@ When both are connected:
 | --- | --- | --- |
 | Pays via Stripe checkout link | Invoice closes, deposit lands in your bank | Regentra automatically creates a QB Payment so the QB ledger reflects the receipt |
 | Pays via QB Pay Now (if enabled) | Regentra attempts to close the linked Stripe collection; inspect any warning | Payment lands, ledger updates |
-| Pays you offline (cash, wire) | — | Click Mark Paid in Regentra → QB Payment created |
+| Pays you offline (cash, wire) | — | Click **Record payment** in Regentra → QB Payment created for that amount |
 
-The bridges are best-effort and idempotent — webhook redeliveries and double-clicks can't double-book.
+Each payment is posted once, so webhook redeliveries and double-clicks can't double-book. A payment QuickBooks did not accept shows the reason on the invoice's **Payments** card, with **Retry**, and appears in your notifications. See [Payments in your accounting system](/psa/invoices-quotes#payments-in-your-accounting-system).
 
 ### Default behavior protects against duplicate charges
 
@@ -159,7 +159,7 @@ QuickBooks and Zoho Books can hold collection and accounting roles. Stripe/AP ca
 
 - **Customers** — the first create/link is an explicit **Sync to QuickBooks** on the company card. Creating a company or Microsoft 365 onboarding does not create a remote customer. Later edits update an existing link; customer-facing billing-name changes keep the linked QuickBooks customer identity.
 - **Invoices** — pushed on **Send to QuickBooks** from the invoice detail page or auto-pushed when "QuickBooks" is checked as a destination on invoice generate.
-- **Payments** — created automatically for settled Stripe or direct Alternative Payments collections and the Mark Paid manual action. AP collection through its own QuickBooks connection posts to QuickBooks through AP instead.
+- **Payments** — created automatically, one per payment, for settled Stripe or direct Alternative Payments collections and for payments recorded with **Record payment** or **Mark Paid**. Reversals and write-offs are not changed automatically; the invoice shows a step to complete in QuickBooks. AP collection through its own QuickBooks connection posts to QuickBooks through AP instead.
 - **Voids** — propagated to QB invoice voids.
 - **Credit Memos** — created via the **Issue Credit Memo** button on PAID/VOID invoices.
 - **Discounts** — a discount line from a quote reaches QuickBooks as a discount line when the QuickBooks company accepts discounts.
