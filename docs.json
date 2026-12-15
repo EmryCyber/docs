@@ -36,6 +36,7 @@
               "compliance/control-tests",
               "compliance/policies",
               "compliance/acknowledgment-campaigns",
+              "compliance/document-signing",
               "compliance/risk-assessment",
               "compliance/gap-analysis",
               "compliance/gap-assessments",

@@ -1,0 +1,135 @@
+---
+title: "Document signing"
+description: "Send agreements and other documents for electronic signature, track who has signed, and file signed copies as evidence on the controls they answer."
+---
+
+Document signing lets you send any document for electronic signature from Regentra: a business associate agreement, a data processing agreement, an NDA, or anything else you need signed. Signers open a link from their email and sign in the browser. When everyone has signed, Regentra keeps the signed copy with a signing record and can file it as evidence on the controls it answers.
+
+Document signing is available in every organization with Compliance.
+
+## Where to find it
+
+In the Compliance sidebar:
+
+- **Documents & Signing** lists every document you have sent or drafted. Search by title or recipient, and open any row to work on it.
+- **Document for Signature** lists the agreements your adopted frameworks ask for, with one page per agreement (for example **Business Associate Agreements** under HIPAA, or **Supplier Agreements** under ISO 27001). See [Agreements your frameworks ask for](#agreements-your-frameworks-ask-for).
+
+## Who can do what
+
+| Role | What they can do |
+| --- | --- |
+| **Admin**, **Compliance Admin**, **Approver** (all three), **MSP Admin** | Send documents, see and work every document in the organization, and link a document to a vendor or a control. |
+| **Analyst**, **MSP Technician** | Send documents and see only the documents they created. |
+| **Read Only** | View documents without changing anything. |
+
+Templates are shared across the organization. Only the person who made a template, or a compliance manager, can rename or delete it.
+
+## Send a document for signature
+
+<Steps>
+  <Step title="Create a draft">
+    Open **Documents & Signing** and click **New document**. Enter what is being signed (for example "Provider Agreement 2027") and click **Create**.
+  </Step>
+  <Step title="Add the document">
+    Under **Documents**, choose one:
+    - **Write a document** to write in the editor. You can **Import a Word or PDF file** into the editor, or **Start from a template**. Read imported text through before sending: the original layout is not kept.
+    - **Upload a PDF** to send a file as it is.
+
+    Add images with the editor's image button (PNG or JPEG). Click **Save document** when you are done.
+  </Step>
+  <Step title="Choose who signs">
+    Under **Who signs**, click **Add a recipient** for each person, or **Add me** to add yourself. Give each recipient a name, an email address and a role:
+    - **Needs to sign** signs, and fills the fields placed for them.
+    - **Needs to approve** approves the documents without signing them.
+    - **Receives a copy** signs nothing and gets the signed copy when everyone is done.
+
+    Everyone who signs or approves is asked at once. To ask them one after another, turn on **Set signing order**. Click **Save recipients**.
+  </Step>
+  <Step title="Place fields">
+    Place fields for each signer on the document: **Signature**, **Initials**, **Date signed**, **Name**, **Title**, **Text** and **Tick box**. Regentra fills signature, initials, date and name fields when the signer signs. Click **Save fields**.
+  </Step>
+  <Step title="Set the subject, message and options">
+    Under **Subject and message**, write the email subject and an optional message. Optionally set the **Last day to sign**. Left empty, the link stays open for 30 days from sending.
+
+    You can also:
+    - Ask each signer for a one-time code emailed to their address before the document opens.
+    - Let a signer pass their part to another person. The history records who they passed it to.
+    - Remind signers and approvers who have not answered, every three days (three reminders at most).
+  </Step>
+  <Step title="Send">
+    Click **Send for signature**. Sending uses what is saved, so save your changes first.
+  </Step>
+</Steps>
+
+After sending, the documents and fields can no longer be changed. A signer who has not answered can still be corrected or replaced. To change anything else, click **Cancel envelope** and use **Duplicate** to send a corrected copy.
+
+### Send to many people separately
+
+To send the same document to a list of people, each with their own copy, choose **Send to many people separately** on a prepared draft. Paste one person per line as a name and an email address. Each person gets their own document, link, history and signed copy, and sees nobody else's. The signer on the draft is the stand-in: each person on the list takes their place, with the fields placed for them. Approvers and copy recipients on the draft are added to every copy.
+
+### Templates and Duplicate
+
+- **Save as a template** keeps a written document for next time. Start a new one from it with **Start from a template**.
+- **Duplicate** makes a new draft from any document, at any stage, with the same documents, recipients, fields, message and settings. Change what you need, such as the recipients, and send it. The original is never changed. If you are not a compliance manager, the vendor and control links are not copied.
+
+## Track and finish
+
+Each document shows a status: **Draft**, **Out for signature**, **Completed**, **Declined**, **Cancelled** or **Expired**. Under **Recipients**, each person shows where they stand, for example **Invited, not opened**, **Opened, not signed** or **Signed**. **History** lists everything that happened to the document.
+
+While a document is out for signature:
+
+- **Remind** emails a signer who has not answered. You can remind each person once every 24 hours, and three times in all, counting automatic reminders.
+- **Send a new link** emails a signer a new link. The link they have stops opening.
+- **Download the signing record so far (PDF)** shows progress to date.
+
+When everyone has signed, **Download the certificate and signed copy (PDF)** gives you the signed documents with their signing record. **Email the signed copy again** emails the signed copy's link to the recipients again.
+
+### What signers see
+
+Signers get an email under your organization's branding with a link to the document. They read it, agree to sign electronically, and type their name to sign (or to approve, for approvers). A signer can decline instead. Recipients are told when a document is cancelled.
+
+## File signed copies as evidence
+
+On a document's page, **What it is and who it's with** sets how the signed copy is filed:
+
+- **What is this document?** Choose the agreement it is. The kinds your adopted frameworks ask for are listed first, under **Asked for by your frameworks**. Regentra suggests a kind from the document's title, and the control follows the kind. To file it somewhere else, use **Choose a control yourself** and search controls by code or words. Choose **None: not filed as evidence** to keep it only with your signed records.
+- **Who is it with?** Choose **Internal** (the default) or a vendor.
+
+Only compliance managers can link a document to a vendor or a control. When everyone has signed, Regentra files the signed copy as evidence on the linked controls. Once it is filed, what the document is stays as it is.
+
+A signed agreement counts only toward the frameworks it applies to. For example, a business associate agreement counts toward HIPAA and the general vendor-contract requirements of frameworks such as SOC 2 and ISO 27001, but not toward GDPR. The control page shows **Counts toward:** under each signed agreement, and the [Evidence Map](/compliance/evidence-collection#cross-framework-evidence-map) and auditors whose audit period is pinned to a framework see it only under the frameworks it counts toward.
+
+## Agreements your frameworks ask for
+
+**Document for Signature** lists each agreement your adopted frameworks ask for, such as business associate agreements, data processing agreements, confidentiality agreements, vendor or supplier agreements, and PCI DSS TPSP agreements. Adopt a framework under **Frameworks** to see the agreements it asks for.
+
+Each agreement page shows where the requirement comes from, the controls a signed copy is filed on, the agreements already sent and drafted, and, for business associate agreements, the vendors that need one. Start a new agreement from the page in one of these ways:
+
+- **Start from our template**: Regentra's own text for that agreement, where one is offered, added as an ordinary, editable document. Fill in the bracketed blanks, then save it.
+- **Upload your own**: open a draft and choose **Upload a PDF**.
+- **Write your own**: in the draft, choose **Write a document**, or start from one of your organization's templates.
+
+<Warning>
+  Our templates are a starting point, not legal advice. Have your own legal counsel review any agreement before you send it.
+</Warning>
+
+### Your clients
+
+MSPs can send their own agreements to their clients from the **Your clients** section of the business associate agreement, data processing agreement, TPSP acknowledgment and service provider agreement pages. Compliance managers see this section.
+
+Click the button on a client's row (for example **Send our BAA**) to start a draft with the client's primary contact as the first signer. Once everyone has signed, the signed copy is filed on your own controls. If the client has its own compliance workspace that you manage, the signed copy is filed there too, once one of the client's own people has signed.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Documents sent per organization in 24 hours | 200, or 5 while Compliance is a trial |
+| People in one **Send to many people separately** list | 50 |
+| Documents in one envelope | 10 |
+| Recipients on one envelope | 50 |
+| Size of an uploaded PDF or image | 10 MB |
+| Images in one written document | 20 |
+| Templates per organization | 200 |
+| Time to sign | 30 days by default, up to 365 days |
+
+Quotes and proposals sent for signature have their own daily budget. See [Invoices & Quotes](/psa/invoices-quotes#send-a-quote-for-signature).
