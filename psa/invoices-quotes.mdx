@@ -182,11 +182,34 @@ The list shows provider status and combined **Not in** filters for connected acc
 
 Accounting-side voids and deletions enter a review queue. Administrators can apply or dismiss them after inspecting local invoices and payments. Review independent accounting receipts before deciding whether a status or payment should change.
 
+## Record and manage payments
+
+A sent or part-paid invoice has a **Payments** card listing every payment, who recorded it and where it stands in your accounting system. An invoice past its due date shows an **Overdue** badge. Payments, reversals, arrangements and client credit are available to PSA admin roles.
+
+- **Record payment** records money the client paid outside Regentra: an amount, **Date received**, **Method** (Check, ACH / bank transfer, Wire, Cash, Card (taken outside Regentra) or Other), a reference and a note. Less than the balance leaves the invoice partially paid. More than the balance pays the invoice and keeps the excess as client credit. **Mark Paid** opens the same dialog with the balance and today's date filled in.
+- **Reverse** on a payment, with a reason, is for a payment recorded by mistake or a check that bounced. The amount is owed again.
+- **Payment arrangement** sets a new due date and a note of what was agreed. The invoice is not overdue before the new date.
+- **Write off** closes a balance the client will not pay, with a reason. Payments already received stay, and every PSA admin is notified.
+- **Client credit** from an overpayment is never applied or refunded automatically. Use **Apply to an invoice** (another open invoice for the same client in the same currency), **Record refund** or **Close**.
+
+Voiding a part-paid invoice asks you to confirm first.
+
+### Technicians recording payments
+
+When an admin turns on **Technicians can record payments** in [Invoice settings](/settings/invoices#payments), Technicians can record a payment from the company page's **Billing** tab under **Record a payment**. They choose an open invoice and record up to its balance, without seeing its lines. Each payment a Technician records is marked on the invoice and notifies the admins.
+
+### Payments in your accounting system
+
+Each payment is posted to your connected accounting system (QuickBooks Online, Xero or Zoho Books) as its own payment, for the amount received and dated the day it was received. This applies to payments you record and to Stripe and Alternative Payments payments. The payment's line in the Payments card shows its status:
+
+- A payment that was not accepted shows the reason, with **Retry** and **Mark done**. Failures also appear in your notifications.
+- Reversals, write-offs, refunds of client credit, and refunds, chargebacks or failed payments from a processor are never changed in your books automatically. Each shows a step such as "Remove this payment in QuickBooks, then mark this done." Make the change in your accounting system, then click **Mark done**.
+
 ## Payments recorded elsewhere
 
 Recording a full or partial payment in the books can update Regentra and close overlapping Stripe/AP collection when appropriate. Split receipts from an accounting system and a processor can settle the same linked invoice; those reads keep provider identities separate.
 
-Bridges are best effort. A local Paid status is not proof every accounting entry or remote collection-close succeeded. Inspect warnings and the provider's current state before manually collecting again. Refunds, disputes and later failed receipts do not automatically reopen invoices.
+A local Paid status is not proof every remote collection-close succeeded. Inspect warnings and the provider's current state before manually collecting again. Refunds, disputes and later failed receipts do not automatically reopen invoices.
 
 ## White-label branding
 

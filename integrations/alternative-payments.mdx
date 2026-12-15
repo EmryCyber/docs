@@ -94,10 +94,21 @@ Retrying a send checks for an existing AP invoice first. If AP's search is incom
 
 - AP invoice and payment records determine financial updates. Notifications prompt a fresh read; their amount fields are not treated as REST dollar amounts.
 - Successful receipts are recorded before a direct invoice is marked paid. If receipt storage fails, or AP's payment listing has not caught up, Regentra retries while keeping the invoice eligible for reconciliation.
-- A settled AP invoice updates its Regentra status. Its payment is posted to the connected QuickBooks, Zoho Books or Xero invoice when available. Check invoice warnings for missing accounting copies or failed posts. Part payments are bridged at settlement, including supported split settlement with recorded accounting payments.
+- A settled AP invoice updates its Regentra status. Each of its AP payments is posted to the connected QuickBooks, Zoho Books or Xero invoice. Check the invoice's **Payments** card for a payment your accounting system did not accept.
+- An AP payment above the invoice's balance is kept as client credit in Regentra. The excess is not posted to your books. See [Record and manage payments](/psa/invoices-quotes#record-and-manage-payments).
 - A **refund notification can mean a refund request**. Regentra waits for a successful refund record before marking the receipt Refunded. Pending or unknown reversal statuses do not establish a completed financial reversal.
-- Refunds, chargebacks and later ACH failures do not automatically reopen the invoice. Review the payment in AP and your books before collecting again. Initiate refunds and handle disputes in AP.
+- Refunds, chargebacks and later ACH failures do not automatically reopen the invoice. The invoice's **Payments** card shows a step to undo the payment in your accounting system, then **Mark done**. Review the payment in AP and your books before collecting again. Initiate refunds and handle disputes in AP.
 - Marking an invoice paid elsewhere or voiding it in Regentra attempts to archive its AP copy. AP payments already present can require manual review; read the invoice's warning.
+
+### Card fees paid by clients
+
+If your AP account passes its card processing fee to clients, Regentra reads that from the client's most recent AP card payment. No extra AP permission is needed.
+
+- The invoice's payment history shows the fee the client paid, for example "Card fee paid by the client: $3.25, charged by Alternative Payments at checkout on top of this payment". The fee is never added to an invoice amount, total or accounting entry.
+- The PDF of an open invoice sent directly to AP, for such a client, includes: "Card payments carry a processing fee, shown at checkout before you pay (credit cards only). Bank (ACH) payments carry none."
+- When such an invoice also has a line that looks like a card fee, the invoice page warns that a client paying by credit card would pay a card fee twice. **Send** asks you to confirm before sending; it does not block. Remove the line, or check the client's fee setting in AP.
+
+Card fee handling applies to Alternative Payments only, not Stripe or QuickBooks Payments.
 
 ### October part-payment correction
 
@@ -120,7 +131,8 @@ AP documents sequential account-wide delivery. After **five unsuccessful deliver
 In **Invoice settings**:
 
 - **Check payments now** queues a payment and reversal check.
-- **Subscribe again** repairs Regentra's subscriptions and refreshes their shared secret.
+- **Subscribe again** repairs Regentra's subscriptions. It keeps the existing notification secret.
+- **Renew secret** replaces the notification secret on Regentra's subscriptions. The previous secret stays accepted for an hour while AP switches over. This is optional.
 - **Resume notifications** asks AP to resume pending and failed delivery. Fix the underlying delivery problem first. AP processes at most ten queued notifications per retry run, so a backlog may take several cycles to drain.
 
 ## Troubleshooting
