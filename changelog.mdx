@@ -12,6 +12,41 @@ Every entry starts with anything you need to do, or anything that now looks diff
   Want product news without the marketing emails? In **My account → Notifications**, choose **Changelog only**. You can also follow this page's RSS feed.
 </Info>
 
+<Update label="December 18, 2026" description="December 10 to 18: document signing for everyone, recording payments, regrouped sidebars, Free Tier limits, campaign signing updates" tags={["PSA", "Compliance", "Billing", "Integrations", "Account"]}>
+  **What to review**
+
+  - **Sidebars regrouped:** the Compliance sidebar has a framework part, which is the only part that changes when you switch frameworks, and a company-wide part. The PSA sidebar has a company part with a company selector and a service desk part (**My Work**, **Service Desk**, **Sales & Billing**, **Reports**, **Setup & Automation**, **Administration**). Groups open and close, and their headings show no count.
+  - **Renamed tabs:** **Configurations** is now **Assets**, **PSA Reports** is **Reports**, each framework's Controls group (for example **HIPAA Controls**) is **Requirements**, **Privacy Rule** is **Privacy Controls**, and the framework dashboard (for example **Dashboard - HIPAA**) is **Dashboard**.
+  - **Fewer billing tabs for technicians:** Technicians and PSA Read Only users no longer see Quotes, Proposals, Agreements, Ready to Bill, Invoices or Automation Value in the sidebar. Those pages already refused them.
+  - **Pages that span frameworks:** with more than one framework adopted, Policies & Procedures, Evidence Collection and Controls open on all frameworks and have their own framework filter.
+  - **Free Tier limits:** an organization on Free Tier alone now has 1 seat, held by its oldest admin, and 1 client. This includes existing organizations. Other users can't sign in. With more than 1 client, **Billing** shows **PSA is paused** until you **Choose the client to keep** or subscribe. [Free Tier](/msp/billing#free-tier)
+  - **Seat limits at Microsoft sign-in:** every organization's seat limit is now also checked when someone signs in with Microsoft, not only with a password.
+  - **Settings by product:** an organization with Compliance only no longer sees the PSA settings pages (AI, API keys, Password vault, Tickets and Webhooks). Search, the calendar and the activity feed show each product's data only to organizations that have that product.
+  - **Evidence Map counts:** deleted and replaced evidence no longer counts, so a framework's coverage percentage can drop. A saved link to a deleted evidence file now shows "This evidence was deleted." [Cross-framework evidence map](/compliance/evidence-collection#cross-framework-evidence-map)
+  - **Opt-in features:** technicians recording payments (**Settings → Invoices**) and campaign signing updates are off until you turn them on.
+
+  ### New
+
+  - **Document signing for every organization:** every user sends documents for signature and sees their own envelopes, and managers see all of them. Choose who signs for each recipient, with a signing order, and **Duplicate** an envelope to send it again. **What is this document?** sets the agreement type and the control it counts toward. Each agreement a framework asks for (BAA, DPA, TPSP and others) has a page with **Start from our template**. Under **Your clients**, an MSP sends agreements to its clients, and they are filed on the client's controls once someone at the client signs. The signing page shows the sender's brand. Trial and Free Tier organizations can send 5 a day.
+  - **Quotes and proposals for signature:** **Send** offers **Send by email** or **Send for signature**. [Quotes](/psa/invoices-quotes#how-to-create-a-quote)
+  - **Recording payments:** **Record payment** on an invoice takes partial payments and keeps an overpayment as client credit. You can also **Reverse payment**, set a **Payment arrangement**, **Write off** a balance, and apply, refund or close client credit. Each invoice has a Payments panel. Admins can let technicians record payments under **Settings → Invoices**. [Invoices](/psa/invoices-quotes#payments-recorded-elsewhere)
+  - **Card fees through Alternative Payments:** the card fee a client paid shows in the payment history, open Alternative Payments invoice PDFs carry a card-fee notice, and you are warned when an invoice has a card-fee line that would charge the fee twice. [Alternative Payments](/integrations/alternative-payments)
+  - **Campaign signing updates:** have a policy campaign email its status so far, a daily digest of new signatures and an "everyone has signed" note. Recipients are **Email me** plus up to 10 addresses on your organization's domains. [Acknowledgment campaigns](/compliance/acknowledgment-campaigns)
+
+  ### Improved
+
+  - Invoices generated before noon now reach Stripe. A failed push shows a **Stripe push failed** or **Not in Stripe** badge with Stripe's reason, and an invoice paid elsewhere shows as Paid in Stripe instead of Void. [Payment processors](/psa/invoices-quotes#payment-processors)
+  - QuickBooks payments, fee expenses and credit memos are dated by your organization's day, not the UTC day.
+  - The guided tour opens the sidebar group it points at, and the module switcher offers **Start a free 14-day trial**.
+  - The live chat assistant answers only from articles that are currently published.
+
+  ### Fixed
+
+  - Billing fixes for refunds, QuickBooks reconnects, Stripe copy recovery past 25 invoices, Zoho Books numeric references and Xero **Re-check**.
+  - Portal customers no longer see "Too many requests" after typing for a while in a live chat.
+  - After you move into Compliance from another module, the sidebar shows the selected framework's tabs again.
+</Update>
+
 <Update label="December 9, 2026" description="December 4 to 9: separate PSA and compliance roles, an exceptions register, vendor questionnaires, live chat tabs and transfers, company ticket prefixes, contacts import" tags={["PSA", "Compliance", "Integrations", "Account"]}>
   **What to review**
 
