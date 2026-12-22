@@ -34,6 +34,8 @@ Acknowledgment Campaigns let you send one or more [Policies](/compliance/policie
   </Step>
   <Step title="Set a due date">
     Pick the date by which you need all acknowledgments — typically 2-4 weeks from send date.
+
+    On the same step, you can turn on **Signing updates (optional)** to get emails as people sign. See [Get signing updates by email](#get-signing-updates-by-email).
   </Step>
   <Step title="Send the campaign">
     Under **When to Send**, choose **Send immediately** or **Schedule for later**, then click **Create & Send**. The system emails each recipient a personalized link.
@@ -50,6 +52,28 @@ Acknowledgment Campaigns let you send one or more [Policies](/compliance/policie
 | **Sent** | All emails delivered; awaiting sign-offs |
 | **Completed** | Every recipient has signed |
 | **Cancelled** | Abandoned before sending; links invalidated |
+
+## Get signing updates by email
+
+Signing updates email you a list of who has signed a campaign, so you don't have to open it to check. They are off unless a compliance manager turns them on. You can turn them on in two places:
+
+- In the new-campaign wizard, under **Signing updates (optional)** on the same step as the due date.
+- On the campaign's page, in the **Signing updates** card. Click **Turn on** (or **Edit** once it is on). This works for any campaign that isn't cancelled, including one already sent.
+
+Choose who receives them:
+
+- **Email me** adds you.
+- **Other addresses (optional)** takes up to 10 addresses, separated by commas. Each must be on an email domain your organization (or its managed service provider) uses.
+
+Once the campaign is sent, the emails go out in this order:
+
+1. **Signing status so far**, the first time.
+2. At most one digest a day, only when someone new has signed.
+3. One **Everyone has signed** email, after which no more updates are sent.
+
+The first email and the daily digests are sent between 8 AM and 6 PM in your organization's time zone. The final email can go out at any hour. Someone you add to a list that is already on gets the next digest, not a new status-so-far email. On a draft or scheduled campaign, the setting is saved and updates start once the campaign is sent.
+
+The card marks a recipient **No longer receives updates** when they have been deactivated or are no longer a compliance manager in the organization, or when a typed address's domain is no longer one your organization uses. Updates don't go to them while that lasts.
 
 ## Recipient flow
 
