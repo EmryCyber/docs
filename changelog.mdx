@@ -12,6 +12,36 @@ Every entry starts with anything you need to do, or anything that now looks diff
   Want product news without the marketing emails? In **My account → Notifications**, choose **Changelog only**. You can also follow this page's RSS feed.
 </Info>
 
+<Update label="December 25, 2026" description="December 19 to 25: corrected compliance scores, Trust Center tied to Compliance, held-back time on monthly invoices, quote link protection" tags={["PSA", "Compliance", "Billing", "Security"]}>
+  **What to review**
+
+  - **Compliance scores move:** controls marked Not applicable no longer add to the score. For example, 40 done, 40 not applicable and 20 open was 80% and is now 67%. PCI DSS gains three controls as Not started, so PCI DSS scores drop a few points until you complete them. HIPAA business associates that answered no to being a covered entity can rise by up to 7 points. A note on the Compliance dashboard explains the changed figures. [Compliance dashboard](/compliance/overview#compliance-dashboard)
+  - **Corrected evidence checks:** a check that was corrected against the framework or vendor documentation warns first, and counts as a failure only after 30 days.
+  - **Policy templates:** policies you already adopted keep their text and show **Template update** where the template changed.
+  - **Trust Center needs Compliance:** a public trust page, its data feed and NDA grant links are available only while your organization holds Compliance. Without it, visitors see a not found page or "This trust center is no longer available". **Settings → Trust Center** shows a notice and keeps your content. [Trust Center](/risk-trust/trust-center)
+  - **Compliance-only roles:** Compliance Admin, Approver, Analyst and Compliance Read Only can no longer open PSA pages by address and no longer receive ticket emails. Approvers can now open, comment on and mark audit requests ready. [Roles](/settings/team-management#roles)
+  - **Monthly invoices:** time whose ticket or project moved to another company stays out of the monthly drafts and is marked **Held back** on Ready to Bill. [Ready to Bill](/psa/time-tracking#billing-review-ready-to-bill)
+
+  ### Improved
+
+  - **Quotes:** replacing or removing an address a quote was sent to ends the customer's link, and the page asks you first. Adding a CC, linking a company or correcting a name keeps the link working. A failed quote email stays marked as failed until a send succeeds. [Quotes](/psa/invoices-quotes#how-to-create-a-quote)
+  - **Client credit:** credit held after a disputed refund or chargeback can be released with **Release hold**, next to **Close credit** on the invoice's Payments panel.
+  - **Seat changes:** **Settings → Billing** shows the subscription's recurring subtotal when you change seats. A subscription with two PSA items can't change seats there and tells you to contact billing. [Reading the billing page](/msp/billing#reading-the-billing-page)
+  - **Time entry:** the **Log time** window keeps Save in view on small screens, new-notification pop-ups no longer cover a dialog's buttons, and Submit and View entries stay in view on **Timesheets**. [Logging time](/psa/time-tracking#logging-time)
+  - **Compliance reports:** a refused change on **Compliance → Reports** shows the reason and keeps what you typed. A scheduled report reaches each person once per period, and a paused report you turn back on goes out on its next date. [Reports](/compliance/reports)
+  - **Exports:** dates use your organization's time zone, and exports gain a Currency column and UTF-8 marks for Excel. [Import and export](/settings/import-export)
+
+  ### Fixed
+
+  - Portal tickets waiting on the customer, or resolved, no longer show as overdue.
+  - SLA counts a reply in the last minute as on time.
+  - Recurring tickets and reports keep their day and hour across time zones and short months.
+  - Invoice numbers take the year in your organization's time zone, and currencies other than the dollar show their own symbol.
+  - Password rotation reminders go out at 30 days, 7 days and on the last morning, then weekly, instead of daily.
+  - Email replies to tickets are no longer cut off.
+  - Enter, cut and lists work as expected in the text editor.
+</Update>
+
 <Update label="December 18, 2026" description="December 10 to 18: document signing for everyone, recording payments, regrouped sidebars, Free Tier limits, campaign signing updates" tags={["PSA", "Compliance", "Billing", "Integrations", "Account"]}>
   **What to review**
 
