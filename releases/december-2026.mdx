@@ -1,0 +1,105 @@
+---
+title: "December 2026 Release Notes"
+sidebarTitle: "December 2026 release"
+description: "Everything that shipped in Regentra during December 2026: separate PSA and compliance roles, document signing, recording payments, regrouped sidebars, corrected compliance scores, ticket watchers, control assignment, Twilio SMS and more."
+---
+
+December separated PSA and compliance roles, opened document signing to every organization, added recorded payments and client credit, and corrected how compliance scores are counted. This page rounds up the month's releases, grouped by area. For dated changes and anything you need to do, see the [Changelog](/changelog).
+
+<Note>
+  **Things to check after this release**
+
+  - **Roles:** PSA access and compliance roles are assigned separately. Compliance Admin, Approver and Analyst no longer include PSA access, and MSP Technicians work in a client tenant only where an MSP Admin assigned them under **Settings → Team Members**.
+  - **Compliance scores:** controls marked Not applicable no longer add to the score, and ISO/IEC 27001 clauses 4 to 10, CMMC 3.12.4 and FTC §314.3 can no longer be left out. PCI DSS gained three controls as Not started. A note on the Compliance dashboard explains the changed figures.
+  - **Sidebars and tab names:** the Compliance and PSA sidebars are regrouped, **Configurations** is now **Assets**, **PSA Reports** is **Reports**, and each framework's Controls group is **Requirements**.
+  - **Free Tier limits:** an organization on Free Tier alone has 1 seat and 1 client, including existing organizations.
+  - **Trust Center:** a public trust page is available only while your organization holds Compliance.
+  - **SLA while your team approves:** the SLA clock now runs while a ticket's approval waits for someone at your MSP.
+  - **Staff email subjects:** alert, SLA and Monday emails to staff have their own subjects. Check any mail rules that matched the old ones.
+</Note>
+
+Technicians recording payments, campaign signing updates, the live chat **Automated assistant** and **The technician decides** are all off until you turn them on. Availability also depends on your products, role and connected providers.
+
+## Ticketing
+
+- **Ticket watchers**: **Watch** a ticket to hear about its replies, internal notes and status changes, add colleagues as watchers, and use the **Watching** view in the ticket list.
+- **Bulk status and priority**: **Set status…** and **Set priority…** change the selected tickets at once. A bulk status change emails customers only when you tick **Email customers**.
+- **Company ticket prefixes**: give each company its own 2 to 6 character prefix under **Settings → Tickets → Company Ticket Prefixes**. Renaming a company no longer changes its past ticket IDs.
+- **Live chat for technicians**: several chats in tabs, offering a chat to a colleague, an admin taking over a chat, and the opt-in **Automated assistant** that answers from your portal help articles.
+- **Twilio SMS**: customers text your Twilio number to open and update tickets, and technician replies go back by SMS.
+- **SLA**: the clock runs while an approval waits for your MSP, and a reply in the last minute counts as on time. Portal tickets waiting on the customer, or resolved, no longer show as overdue.
+- **Portal**: service notices above every portal page, your branding on the New ticket and ticket detail pages, all of a customer's tickets listed with open ones first, and images in earlier technician replies that load again after a sign-in email change.
+- **Notices**: every announcement and reminder card can be closed and is gone 5 days after you first see it. **What's New** in the help menu opens a page in the app.
+
+[Tickets](/psa/tickets) · [Ticket settings](/settings/tickets) · [Portal](/psa/portal) · [Twilio SMS](/integrations/twilio-sms)
+
+## Roles and access
+
+- **Separate PSA and compliance roles**: PSA access (Admin, MSP Admin, Technician, PSA Read Only) and compliance roles (Compliance Admin, Approver, Analyst, Compliance Read Only) are assigned separately.
+- **Technicians in client tenants**: an MSP Technician works only in the client tenants an MSP Admin assigned them, or in **All client tenants**.
+- **Compliance-only roles** can no longer open PSA pages or receive ticket emails. Approvers can open, comment on and mark audit requests ready.
+- **Regrouped sidebars**: a framework part and a company-wide part in Compliance, and company and service desk parts in PSA, with groups that open and close.
+- **Settings by product**: an organization with Compliance only no longer sees the PSA settings pages.
+
+[Team management](/settings/team-management#roles) · [Managing clients](/msp/clients)
+
+## Compliance
+
+- **Corrected scores**: Not applicable controls no longer add to the score, PCI DSS gained three controls, HIPAA business associates that are not covered entities can score higher, and corrected evidence checks warn for 30 days before they count as a failure.
+- **Exceptions register**: documented exceptions with residual risk, an owner, an expiry and reminders, each linked to its risk register entry.
+- **Assign controls** to people and groups, including people in a client's directory and Microsoft 365 groups. Newly assigned people get an email and a bell notification.
+- **Gap analysis over time**: **Progress over time** shows which controls closed, moved or slipped back, and a completed gap assessment shows **Since this assessment**. Gap assessment questions can be sent whole, by section or one at a time.
+- **Fill in the blanks**: new control documents fill in your organization's name and dates, and one form lists the rest.
+- **Document signing for every organization**: signing order, **Duplicate**, agreement types tied to controls, templates for each agreement a framework asks for, and agreements sent to your clients.
+- **Campaign signing updates** (opt-in): status emails, a daily digest and an "everyone has signed" note. A campaign sends only approved policies, and each signer signs the text as it was sent.
+- **Evidence Map** no longer counts deleted or replaced evidence.
+- **Compliance reports** show the reason a change was refused, and a scheduled report reaches each person once per period.
+
+[Controls](/compliance/controls) · [Gap analysis](/compliance/gap-analysis) · [Gap assessments](/compliance/gap-assessments) · [Acknowledgment campaigns](/compliance/acknowledgment-campaigns) · [Reports](/compliance/reports)
+
+## Vendors, risk and trust
+
+- **Vendor questionnaires**: send from **Add Vendor** or the vendor page, with a template for each framework, saved question sets, **Save progress** for vendors and colleagues on the same link. An unconfirmed invitation can be sent again.
+- **Vendor status**: Active, Under Review, Rejected or Inactive. Rejected and Inactive vendors leave totals, alerts, reports and your trust page.
+- **Risk register heat map** follows the NIST SP 800-30 layout, and approving a control exception adds a risk register entry.
+- **Trust Center** pages and NDA grant links need Compliance. **Settings → Trust Center** keeps your content.
+
+[Vendors](/compliance/vendors) · [Questionnaires](/compliance/questionnaires) · [Risk register](/risk-trust/risk-register) · [Trust Center](/risk-trust/trust-center)
+
+## Invoicing and quotes
+
+- **Recording payments**: **Record payment** takes partial payments and keeps an overpayment as client credit, with **Reverse payment**, **Payment arrangement**, **Write off** and a Payments panel on each invoice. Credit held after a dispute can be released with **Release hold**.
+- **Quotes and proposals for signature**: **Send** offers **Send by email** or **Send for signature**. Changing an address a quote went to ends its link, and the page asks first.
+- **Card fees through Alternative Payments** show in the payment history and on open invoice PDFs.
+- **Stripe**: invoices generated before noon reach Stripe, and a failed push shows its reason.
+- **Accounting sync**: QuickBooks products publish when saved, QuickBooks payments are dated by your organization's day, and an invoice from an accepted quote with sales tax reaches QuickBooks, Xero and Zoho Books without their tax added again.
+- **Invoice numbers and currencies** use your organization's time zone for the year and each currency's own symbol.
+
+[Invoices & quotes](/psa/invoices-quotes) · [Alternative Payments](/integrations/alternative-payments) · [QuickBooks](/integrations/quickbooks)
+
+## Agreements and time
+
+- **Monthly invoices**: time whose ticket or project moved to another company is held back, hours logged on a month's last evening go on that month's invoice, and a billing schedule change that would leave a closed month unbilled asks first.
+- **Ended default agreements**: new time goes on the renewal instead of another running agreement.
+- **Time entry**: the **Log time** window keeps Save in view on small screens, and Submit and View entries stay in view on **Timesheets**.
+- **Exports** use your organization's time zone and include a Currency column.
+
+[Projects & agreements](/psa/projects-agreements) · [Time tracking](/psa/time-tracking) · [Import and export](/settings/import-export)
+
+## MSP management and billing
+
+- **Free Tier**: 1 seat and 1 client, with **Choose the client to keep** when you have more. An organization on Free Tier always opens PSA, and an ended trial offers **Extend by 7 days** or a plan.
+- **Compliance for clients only**: answer **Who is compliance for?** so an MSP with no clients of its own is not sent to the add-client form.
+- **Employee overage**: no charge for client employees above 50 while your own Compliance is on a free trial, and no double charge for MSPs that pay for PSA and Compliance separately.
+- **Seat changes** on **Settings → Billing** show the subscription's recurring subtotal, and seat limits also apply at Microsoft sign-in.
+- **Contacts import** puts every imported contact under a company, and the companies export gains a **Parent Company** column.
+
+[Billing](/msp/billing) · [Managing clients](/msp/clients) · [Import and export](/settings/import-export)
+
+## Sign-in and security
+
+- **Connections from another organization's tab** are refused, with **Switch back**.
+- **Microsoft sign-in** for people filed under a client's location.
+- **Password rotation reminders** go out at 30 days, 7 days and on the last morning, then weekly.
+
+[MFA](/settings/mfa) · [Sessions](/settings/sessions) · [SSO](/settings/sso)

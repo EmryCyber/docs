@@ -6,11 +6,59 @@ rss: true
 
 What's shipped in Regentra, newest first. Entries group related releases by date or period, with monthly summaries for earlier releases. Use the filters to show only the areas you care about.
 
-Every entry starts with anything you need to do, or anything that now looks different, and then lists what's **New**, **Improved** and **Fixed**. For a monthly overview, see the [November 2026](/releases/november-2026), [October 2026](/releases/october-2026) or [September 2026](/releases/september-2026) release notes.
+Every entry starts with anything you need to do, or anything that now looks different, and then lists what's **New**, **Improved** and **Fixed**. For a monthly overview, see the [December 2026](/releases/december-2026), [November 2026](/releases/november-2026), [October 2026](/releases/october-2026) or [September 2026](/releases/september-2026) release notes.
 
 <Info>
   Want product news without the marketing emails? In **My account → Notifications**, choose **Changelog only**. You can also follow this page's RSS feed.
 </Info>
+
+<Update label="January 1, 2027" description="December 26 to January 1: labor terms on agreements, time reviewed before billing, ticket watchers, control assignment, gap progress over time, closable notices" tags={["PSA", "Compliance", "Billing", "Integrations", "Security", "Account"]}>
+  **What to review**
+
+  - **No Billable box for technicians:** technicians and managers below PSA admin no longer see a Billable box on **Log time** or in Workspace. They see what the agreement makes of the entry instead. They can still mark an entry as not to be billed, or ask an admin to bill it with a note. [Logging time](/psa/time-tracking#logging-time)
+  - **Included work needs an admin's answer:** when a PSA admin approves or invoices time that the customer's agreement includes but that is set to be billed, Regentra asks first, with **Use the agreement (no charge)** or a button such as **Bill $150.00 anyway** that shows the entry's amount. The same question covers time under no agreement for a customer whose default agreement charges $0 an hour. [Approval workflow](/psa/time-tracking#approval-workflow)
+  - **New wording for billed time:** **Unbilled** and **Billed** on tickets and timesheets are now **To invoice** and **Invoiced**, and count only what the customer is charged for. A ticket whose time is all included or not billable reads **No charge**. Time summaries show non-billable time at $0, so **Approved** and **Total** can read lower. The time export gains Work Type, Agreement Term, Charge, Currency and Billing columns.
+  - **Ticket types:** an organization that only had **General** now has ten everyday types. No existing ticket changes type. [Types, templates and custom statuses](/psa/tickets#types-templates-and-custom-statuses)
+  - **SLA while your team approves:** the SLA clock now runs while a ticket's approval waits for someone at your MSP, and still stops while the customer has to answer. Warnings and breach notices can go out for those tickets.
+  - **Billing schedule changes:** changing or switching off a billing schedule in a way that would leave a closed month unbilled now stops, names the month and links its invoice. Choose **Save anyway** only if you bill that month yourself. [Monthly billing and schedules](/psa/projects-agreements#monthly-billing-and-schedules)
+  - **Month-end time:** the monthly invoice run bills to the end of the month in your organization's time zone, so hours logged on the last evening of a month go on that month's invoice.
+  - **Not applicable marks that stop counting:** ISO/IEC 27001 clauses 4 to 10, CMMC 3.12.4 and FTC §314.3 can no longer be left out as not applicable. If you had one approved, coverage drops by about one point a clause. The Exceptions page and the framework page say why the mark no longer counts.
+  - **Notices:** every announcement and reminder card can be closed and is gone 5 days after you first see it. At most one announcement and one reminder show at a time. **What's New** in the help menu now opens a page in the app.
+  - **Staff email subjects:** alert, SLA and Monday emails to staff now have their own subjects, so a mail rule that matched the old subject stops matching.
+
+  ### New
+
+  - **Labor terms on agreements:** set what each kind of work (remote, onsite, project and others) costs in business hours, after hours, at weekends and on holidays. Each term is included, an hourly rate, a multiple of the normal rate or a flat fee, with optional monthly hours, a minimum and rounding. **Log time** shows what the agreement makes of each entry and recognizes holidays from your business calendar. [Service agreements](/psa/projects-agreements#service-agreements)
+  - **Review time before billing:** Ready to Bill splits time into **To invoice**, **No charge** and **Not billable**, and lists every entry with links to its ticket and timesheet. An admin can edit an entry or **Send back** it to the technician with a reason. **Don't bill** and **Make billable** move time in and out of Not billable. **Team Timesheets** under **Sales & Billing** shows every technician's weeks. [Billing review](/psa/time-tracking#billing-review-ready-to-bill)
+  - **One-time charges:** add a one-time charge, such as a laptop, to an agreement or a draft invoice. Adding the first one to a flat-fee agreement keeps its monthly fee.
+  - **Ticket watchers:** **Watch** a ticket to hear about its replies, internal notes and status changes, whoever it is assigned to. Technicians and admins can add colleagues as watchers, and the ticket list has a **Watching** view. Each person can turn watched-ticket updates off in their notification settings. [Replies, notifications and evidence](/psa/tickets#replies-notifications-and-evidence)
+  - **Assign controls to people and groups:** assign a control to accounts, your MSP's staff, people in a client's directory, technician or Microsoft 365 groups, or a typed address. Newly assigned people get an email and a bell notification. On Remediation, **Assign to people or groups** searches for them. [Assignment](/compliance/controls#assignment)
+  - **Fill in the blanks:** new control documents fill in your organization's name, dates and other placeholders. **Fill in the blanks** lists the rest in one form.
+  - **Send single gap assessment questions:** send a whole assessment, some sections or single questions to people and groups. You get a bell notification when they finish. [Send to people to fill out](/compliance/gap-assessments#send-to-people-to-fill-out)
+  - **Gap analysis over time:** **Progress over time** compares today with the first gap analysis or any recorded day, and shows which controls closed, moved or slipped back. A completed gap assessment shows **Since this assessment**, with the gaps your controls cover today. [Gap analysis](/compliance/gap-analysis)
+  - **Time saved by automations:** an automation rule can carry the minutes one ticket saves. A rule that closes seven tickets at 10 minutes each puts 70 minutes on the client's report. [Automation Value](/psa/automations-and-ai#automation-value)
+
+  ### Improved
+
+  - **Client report:** top requesters are people from that client, not device names or no-reply mailboxes. New sections cover work the agreement includes, work outside business hours, a comparison with the previous period, the devices with the most alerts and time by kind of work. Figures in the emailed monthly report can differ from last month's. [PSA reports](/psa/reports)
+  - **Ended trials:** an organization on Free Tier always opens PSA, including accounts that were locked out after a trial. An ended trial opens a page that offers **Extend by 7 days** (once, within 30 days) or a plan. [Extending your trial](/msp/billing#extending-your-trial)
+  - **Accepted quote tax:** an invoice from an accepted quote with sales tax reaches QuickBooks, Xero and Zoho Books without their own tax added, so the copy asks for the accepted total.
+  - The compliance calendar also lists notices, audit requests, certificates, campaigns and questionnaires. Pages and audit periods show dates and times in your organization's time zone.
+  - People filed under a client's location can sign in with the client's Microsoft organization.
+  - The portal lists all of a customer's tickets, open ones first, and accepts short requests such as "No wifi".
+  - An unconfirmed vendor questionnaire invitation can be sent again, and an address the email provider refused can be corrected.
+
+  ### Fixed
+
+  - MSPs that pay for PSA and Compliance separately are no longer charged the employee overage twice, and no MSP is charged for client employees above 50 while its own Compliance is on a free trial.
+  - Connecting QuickBooks, Xero, Zoho Books, Teams chat or a client's Microsoft 365 from a tab opened for another organization is refused, with **Switch back**.
+  - New time for a client whose default agreement has ended goes on its renewal, not on another running agreement.
+  - Moving a ticket to another client no longer completes its approval with the first client's answer.
+  - A new stale device, MFA or training case opens its ticket even within 30 days of the last one closing.
+  - A former employee's open policy signing requests are no longer sent to a new hire who was given their Microsoft 365 address.
+  - Images in a technician's earlier portal replies load again after their sign-in email changes.
+  - HIPAA checklist lines answered in a recent assessment show again, and a refused save says why at the top of the form.
+</Update>
 
 <Update label="December 25, 2026" description="December 19 to 25: corrected compliance scores, Trust Center tied to Compliance, held-back time on monthly invoices, quote link protection" tags={["PSA", "Compliance", "Billing", "Security"]}>
   **What to review**
